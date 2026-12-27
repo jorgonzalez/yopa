@@ -1,7 +1,21 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Release signing: the key file is kept outside the repo. local.properties points at its
+// properties file (yopa.signing.properties=...). Without it, the release build is unsigned.
+val signingProps = Properties()
+rootProject.file("local.properties").takeIf { it.exists() }?.let { localFile ->
+    val local = Properties().apply { localFile.inputStream().use { load(it) } }
+    local.getProperty("yopa.signing.properties")?.let { path ->
+        val keyFile = File(path)
+        if (keyFile.exists()) keyFile.inputStream().use { signingProps.load(it) }
+    }
 }
 
 android {
@@ -16,9 +30,23 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        create("release") {
+            if (signingProps.isNotEmpty()) {
+                storeFile = file(signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (signingProps.isNotEmpty()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

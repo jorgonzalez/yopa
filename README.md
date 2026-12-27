@@ -1,5 +1,7 @@
 # yopa
 
+The name comes from *yo-pa(pa)* and *y-opa*.
+
 A picture-naming quiz for Android. The player sees a photo of an everyday object or
 animal and names it. It is designed for older people and people with cognitive
 impairment: large text and buttons, high contrast, no timers, and gentle hints
@@ -40,13 +42,21 @@ Status: first version (0.1.0). See [CHANGELOG.md](CHANGELOG.md).
 
    Android Studio creates this file for you when you open the project.
 
-3. Build the debug APK:
+3. Build the debug APK (or the release APK, see below):
 
    ```sh
    ./gradlew assembleDebug
    ```
 
    The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+### Release build
+
+`./gradlew assembleRelease` produces `app/build/outputs/apk/release/app-release.apk`.
+It is signed only if `local.properties` contains `yopa.signing.properties=<path>`,
+pointing to a properties file with `storeFile`, `storePassword`, `keyAlias` and
+`keyPassword`. Without it the release build is unsigned. Keep the key and the
+properties file out of the repository.
 
 ### Install it on a phone or tablet
 
