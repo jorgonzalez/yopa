@@ -6,6 +6,10 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- 15 items per topic (135 in total), up from 10. Runs of 20 still repeat items.
+
 ## [0.1.0] - 2026-12-27
 
 First playable version.
