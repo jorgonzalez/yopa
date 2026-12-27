@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yopa</string>
+    <string name="main_title">Valitse aihe</string>
+    <string name="options">Asetukset</string>
+    <string name="back_to_main">Takaisin etusivulle</string>
+    <string name="settings_language">Kieli</string>
+    <string name="settings_count">Kohteita per peli</string>
+    <string name="settings_answer">Vastaustapa</string>
+    <string name="answer_typing">Kirjoita nimi</string>
+    <string name="answer_choices">Valitse 4:stä</string>
+    <string name="settings_dark">Tumma tila</string>
+    <string name="settings_sound">Ääni</string>
+    <string name="settings_haptics">Värinä</string>
+    <string name="game_question">Mikä tämä on?</string>
+    <string name="type_name">Kirjoita nimi tähän</string>
+    <string name="check">Tarkista</string>
+    <string name="clear_text">Tyhjennä teksti</string>
+    <string name="wrong_try">Melkein. Yritä uudelleen.</string>
+    <string name="hint_label">Vihje: %1$s</string>
+    <string name="correct_banner">Oikein!</string>
+    <string name="next">Seuraava</string>
+    <string name="answer_was">Oikea vastaus oli: %1$s</string>
+    <string name="prev_image">Edellinen kuva</string>
+    <string name="next_image">Seuraava kuva</string>
+    <string name="image_page">Kuva %1$d / %2$d</string>
+    <string name="image_missing">Kuva tulossa</string>
+    <string name="leave">Lopeta</string>
+    <string name="leave_title">Lopetetaanko peli?</string>
+    <string name="leave_text">Tämän pelin edistyminen katoaa.</string>
+    <string name="stay">Jatka pelaamista</string>
+    <string name="summary_title">Hienoa!</string>
+    <string name="summary_score">Oikein %1$d / %2$d</string>
+    <string name="play_again">Pelaa uudelleen</string>
+    <string name="item_counter">Kohde %1$d / %2$d</string>
+</resources>

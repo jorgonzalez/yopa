@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yopa</string>
+    <string name="main_title">Choisis un thème</string>
+    <string name="options">Options</string>
+    <string name="back_to_main">Retour à l\'accueil</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_count">Éléments par partie</string>
+    <string name="settings_answer">Comment répondre</string>
+    <string name="answer_typing">Écrire le nom</string>
+    <string name="answer_choices">Choisir parmi 4</string>
+    <string name="settings_dark">Mode sombre</string>
+    <string name="settings_sound">Son</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="game_question">Comment ça s\'appelle ?</string>
+    <string name="type_name">Écris le nom ici</string>
+    <string name="check">Vérifier</string>
+    <string name="clear_text">Effacer le texte</string>
+    <string name="wrong_try">Presque. Réessaie.</string>
+    <string name="hint_label">Indice : %1$s</string>
+    <string name="correct_banner">Bravo !</string>
+    <string name="next">Suivant</string>
+    <string name="answer_was">La réponse était : %1$s</string>
+    <string name="prev_image">Photo précédente</string>
+    <string name="next_image">Photo suivante</string>
+    <string name="image_page">Photo %1$d sur %2$d</string>
+    <string name="image_missing">Photo bientôt disponible</string>
+    <string name="leave">Quitter</string>
+    <string name="leave_title">Quitter la partie ?</string>
+    <string name="leave_text">Ta progression dans cette partie sera perdue.</string>
+    <string name="stay">Continuer</string>
+    <string name="summary_title">Bravo !</string>
+    <string name="summary_score">Tu as trouvé %1$d sur %2$d</string>
+    <string name="play_again">Rejouer</string>
+    <string name="item_counter">Élément %1$d sur %2$d</string>
+</resources>
