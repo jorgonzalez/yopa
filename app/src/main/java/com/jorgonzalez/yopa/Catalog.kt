@@ -64,6 +64,12 @@ object Catalog {
         item("sweater", "male", "jersey", "sweater", "pull", "Pullover", "neule", "maglione", "camisola", "pulover"),
         item("belt", "male", "cinturón", "belt", "ceinture", "Gürtel", "vyö", "cintura", "cinto", "curea"),
 
+        item("pajamas", "male", "pijama", "pajamas", "pyjama", "Schlafanzug", "pyjama", "pigiama", "pijama", "pijama"),
+        item("vest", "male", "chaleco", "vest", "gilet sans manches", "Weste", "liivi", "gilet", "colete", "vestă"),
+        item("raincoat", "male", "impermeable", "raincoat", "imperméable", "Regenmantel", "sadetakki", "impermeabile", "impermeável", "impermeabil"),
+        item("cap", "male", "gorra", "cap", "casquette", "Mütze", "lakki", "berretto", "boné", "șapcă"),
+        item("jeans", "male", "vaqueros", "jeans", "jean", "Jeans", "farkut", "jeans", "calças de ganga", "blugi"),
+
         // Women's clothing
         item("dress", "female", "vestido", "dress", "robe", "Kleid", "mekko", "vestito", "vestido", "rochie"),
         item("skirt", "female", "falda", "skirt", "jupe", "Rock", "hame", "gonna", "saia", "fustă"),
@@ -75,6 +81,12 @@ object Catalog {
         item("gloves", "female", "guantes", "gloves", "gants", "Handschuhe", "käsineet", "guanti", "luvas", "mănuși"),
         item("boots", "female", "botas", "boots", "bottes", "Stiefel", "saappaat", "stivali", "botas", "cizme"),
         item("stockings", "female", "medias", "stockings", "bas", "Strümpfe", "sukkahousut", "calze", "meias-calças", "ciorapi"),
+
+        item("nightgown", "female", "camisón", "nightgown", "chemise de nuit", "Nachthemd", "yöpaita", "camicia da notte", "camisa de noite", "cămașă de noapte"),
+        item("bikini", "female", "bikini", "bikini", "bikini", "Bikini", "bikini", "bikini", "biquíni", "bikini"),
+        item("slippers", "female", "zapatillas", "slippers", "chaussons", "Hausschuhe", "tossut", "pantofole", "chinelos", "papuci"),
+        item("jumpsuit", "female", "mono", "jumpsuit", "combinaison", "Overall", "haalari", "tuta", "macacão", "salopetă"),
+        item("shawl", "female", "chal", "shawl", "châle", "Umschlagtuch", "sali", "scialle", "xaile", "șal"),
 
         // Fruits
         item("apple", "fruits", "manzana", "apple", "pomme", "Apfel", "omena", "mela", "maçã", "măr"),
@@ -88,6 +100,12 @@ object Catalog {
         item("cherry", "fruits", "cereza", "cherry", "cerise", "Kirsche", "kirsikka", "ciliegia", "cereja", "cireașă"),
         item("watermelon", "fruits", "sandía", "watermelon", "pastèque", "Wassermelone", "vesimeloni", "anguria", "melancia", "pepene verde"),
 
+        item("pineapple", "fruits", "piña", "pineapple", "ananas", "Ananas", "ananas", "ananas", "ananás", "ananas"),
+        item("kiwi", "fruits", "kiwi", "kiwi", "kiwi", "Kiwi", "kiivi", "kiwi", "kiwi", "kiwi"),
+        item("plum", "fruits", "ciruela", "plum", "prune", "Pflaume", "luumu", "prugna", "ameixa", "prună"),
+        item("mango", "fruits", "mango", "mango", "mangue", "Mango", "mango", "mango", "manga", "mango"),
+        item("melon", "fruits", "melón", "melon", "melon", "Melone", "meloni", "melone", "melão", "pepene galben"),
+
         // Vegetables
         item("carrot", "vegetables", "zanahoria", "carrot", "carotte", "Karotte", "porkkana", "carota", "cenoura", "morcov"),
         item("potato", "vegetables", "patata", "potato", "pomme de terre", "Kartoffel", "peruna", "patata", "batata", "cartof"),
@@ -99,6 +117,12 @@ object Catalog {
         item("garlic", "vegetables", "ajo", "garlic", "ail", "Knoblauch", "valkosipuli", "aglio", "alho", "usturoi"),
         item("cabbage", "vegetables", "col", "cabbage", "chou", "Kohl", "kaali", "cavolo", "couve", "varză"),
         item("eggplant", "vegetables", "berenjena", "eggplant", "aubergine", "Aubergine", "munakoiso", "melanzana", "beringela", "vinete"),
+
+        item("zucchini", "vegetables", "calabacín", "zucchini", "courgette", "Zucchini", "kesäkurpitsa", "zucchina", "courgette", "dovlecel"),
+        item("spinach", "vegetables", "espinacas", "spinach", "épinard", "Spinat", "pinaatti", "spinaci", "espinafre", "spanac"),
+        item("mushroom", "vegetables", "champiñón", "mushroom", "champignon", "Pilz", "sieni", "fungo", "cogumelo", "ciuperci"),
+        item("leek", "vegetables", "puerro", "leek", "poireau", "Lauch", "purjo", "porro", "alho-francês", "praz"),
+        item("broccoli", "vegetables", "brócoli", "broccoli", "brocoli", "Brokkoli", "parsakaali", "broccoli", "brócolos", "broccoli"),
 
         // Legumes
         item("lentils", "legumes", "lentejas", "lentils", "lentilles", "Linsen", "linssit", "lenticchie", "lentilhas", "linte"),
@@ -112,6 +136,12 @@ object Catalog {
         item("black_beans", "legumes", "alubias negras", "black beans", "haricots noirs", "schwarze Bohnen", "mustat pavut", "fagioli neri", "feijão-preto", "fasole neagră"),
         item("lupins", "legumes", "altramuces", "lupins", "lupins", "Lupinen", "lupiini", "lupini", "tremoços", "lupin"),
 
+        item("peanuts", "legumes", "cacahuete", "peanuts", "cacahuète", "Erdnüsse", "maapähkinä", "arachidi", "amendoim", "arahide"),
+        item("lima_beans", "legumes", "judías de Lima", "lima beans", "haricots de Lima", "Limabohnen", "limapavut", "fagioli di Lima", "feijão-lima", "fasole lima"),
+        item("mung_beans", "legumes", "judías mungo", "mung beans", "haricots mungo", "Mungbohnen", "mungpavut", "fagioli mung", "feijão-mungo", "fasole mung"),
+        item("split_peas", "legumes", "guisantes partidos", "split peas", "pois cassés", "Splitterbsen", "halkoherneet", "piselli secchi", "ervilhas partidas", "mazăre uscată"),
+        item("pinto_beans", "legumes", "alubias pintas", "pinto beans", "haricots pinto", "Pintobohnen", "pinto-pavut", "fagioli pinto", "feijão-carioca", "fasole pinto"),
+
         // Liquids
         item("olive_oil", "liquids", "aceite de oliva", "olive oil", "huile d'olive", "Olivenöl", "oliiviöljy", "olio d'oliva", "azeite", "ulei de măsline"),
         item("water", "liquids", "agua", "water", "eau", "Wasser", "vesi", "acqua", "água", "apă"),
@@ -123,6 +153,12 @@ object Catalog {
         item("orange_juice", "liquids", "zumo de naranja", "orange juice", "jus d'orange", "Orangensaft", "appelsiinimehu", "succo d'arancia", "sumo de laranja", "suc de portocale"),
         item("coffee", "liquids", "café", "coffee", "café", "Kaffee", "kahvi", "caffè", "café", "cafea"),
         item("tea", "liquids", "té", "tea", "thé", "Tee", "tee", "tè", "chá", "ceai"),
+
+        item("sparkling_water", "liquids", "agua con gas", "sparkling water", "eau gazeuse", "Sprudelwasser", "kivennäisvesi", "acqua frizzante", "água com gás", "apă minerală"),
+        item("apple_juice", "liquids", "zumo de manzana", "apple juice", "jus de pomme", "Apfelsaft", "omenamehu", "succo di mela", "sumo de maçã", "suc de mere"),
+        item("soup", "liquids", "sopa", "soup", "soupe", "Suppe", "keitto", "zuppa", "sopa", "supă"),
+        item("lemonade", "liquids", "limonada", "lemonade", "limonade", "Limonade", "limonadi", "limonata", "limonada", "limonadă"),
+        item("soy_milk", "liquids", "leche de soja", "soy milk", "lait de soja", "Sojamilch", "soijamaito", "latte di soia", "leite de soja", "lapte de soia"),
 
         // Kitchen appliances
         item("fridge", "appliances", "nevera", "fridge", "réfrigérateur", "Kühlschrank", "jääkaappi", "frigorifero", "frigorífico", "frigider"),
@@ -136,6 +172,12 @@ object Catalog {
         item("coffee_maker", "appliances", "cafetera", "coffee maker", "cafetière", "Kaffeemaschine", "kahvinkeitin", "caffettiera", "máquina de café", "espressor"),
         item("food_processor", "appliances", "robot de cocina", "food processor", "robot de cuisine", "Küchenmaschine", "keittiökone", "robot da cucina", "robot de cozinha", "robot de bucătărie"),
 
+        item("iron", "appliances", "plancha", "iron", "fer à repasser", "Bügeleisen", "silitysrauta", "ferro da stiro", "ferro de engomar", "fier de călcat"),
+        item("vacuum_cleaner", "appliances", "aspiradora", "vacuum cleaner", "aspirateur", "Staubsauger", "imuri", "aspirapolvere", "aspirador", "aspirator"),
+        item("hair_dryer", "appliances", "secador", "hair dryer", "sèche-cheveux", "Föhn", "hiustenkuivaaja", "asciugacapelli", "secador de cabelo", "uscător de păr"),
+        item("fan", "appliances", "ventilador", "fan", "ventilateur", "Ventilator", "tuuletin", "ventilatore", "ventoinha", "ventilator"),
+        item("pressure_cooker", "appliances", "olla a presión", "pressure cooker", "autocuiseur", "Schnellkochtopf", "painekeitin", "pentola a pressione", "panela de pressão", "oală sub presiune"),
+
         // Means of transport
         item("car", "transport", "coche", "car", "voiture", "Auto", "auto", "automobile", "carro", "mașină"),
         item("bicycle", "transport", "bicicleta", "bicycle", "vélo", "Fahrrad", "polkupyörä", "bicicletta", "bicicleta", "bicicletă"),
@@ -148,6 +190,12 @@ object Catalog {
         item("taxi", "transport", "taxi", "taxi", "taxi", "Taxi", "taksi", "taxi", "táxi", "taxi"),
         item("tram", "transport", "tranvía", "tram", "tramway", "Straßenbahn", "raitiovaunu", "tram", "elétrico", "tramvai"),
 
+        item("scooter", "transport", "patinete", "scooter", "trottinette", "Roller", "potkulauta", "monopattino", "trotinete", "trotinetă"),
+        item("subway", "transport", "metro", "subway", "métro", "U-Bahn", "metro", "metropolitana", "metro", "metrou"),
+        item("helicopter", "transport", "helicóptero", "helicopter", "hélicoptère", "Hubschrauber", "helikopteri", "elicottero", "helicóptero", "elicopter"),
+        item("ambulance", "transport", "ambulancia", "ambulance", "ambulance", "Krankenwagen", "ambulanssi", "ambulanza", "ambulância", "ambulanță"),
+        item("van", "transport", "furgoneta", "van", "camionnette", "Transporter", "pakettiauto", "furgone", "carrinha", "dubă"),
+
         // Animals
         item("cat", "animals", "gato", "cat", "chat", "Katze", "kissa", "gatto", "gato", "pisică"),
         item("dog", "animals", "perro", "dog", "chien", "Hund", "koira", "cane", "cão", "câine"),
@@ -159,6 +207,11 @@ object Catalog {
         item("sheep", "animals", "oveja", "sheep", "mouton", "Schaf", "lammas", "pecora", "ovelha", "oaie"),
         item("duck", "animals", "pato", "duck", "canard", "Ente", "ankka", "anatra", "pato", "rață"),
         item("chicken", "animals", "gallina", "chicken", "poule", "Huhn", "kana", "gallina", "galinha", "găină"),
+        item("horse", "animals", "caballo", "horse", "cheval", "Pferd", "hevonen", "cavallo", "cavalo", "cal"),
+        item("rabbit", "animals", "conejo", "rabbit", "lapin", "Kaninchen", "kani", "coniglio", "coelho", "iepure"),
+        item("goat", "animals", "cabra", "goat", "chèvre", "Ziege", "vuohi", "capra", "cabra", "capră"),
+        item("turkey", "animals", "pavo", "turkey", "dinde", "Truthahn", "kalkkuna", "tacchino", "peru", "curcan"),
+        item("goose", "animals", "oca", "goose", "oie", "Gans", "hanhi", "oca", "ganso", "gâscă"),
     )
 
     fun itemsIn(categoryId: String): List<Item> =

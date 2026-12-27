@@ -33,10 +33,9 @@ class CatalogTest {
     }
 
     @Test
-    fun everyCategoryHasEnoughItemsForTheLargestRun() {
+    fun everyTopicHasFifteenItems() {
         Catalog.categories.filter { it.id != Catalog.MIX }.forEach { category ->
-            val count = Catalog.itemsIn(category.id).size
-            assertTrue("${category.id} has $count items", count >= 5)
+            assertEquals(category.id, 15, Catalog.itemsIn(category.id).size)
         }
     }
 
