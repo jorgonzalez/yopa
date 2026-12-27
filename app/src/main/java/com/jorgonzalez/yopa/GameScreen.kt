@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -138,9 +137,7 @@ fun GameScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(
@@ -157,18 +154,30 @@ fun GameScreen(
             )
         }
 
-        PictureViewer(
-            paths = paths,
-            page = page,
-            onPage = { page = it },
-        )
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            PictureViewer(
+                paths = paths,
+                page = page,
+                onPage = { page = it },
+            )
 
-        Text(
-            text = stringResource(R.string.game_question),
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center,
-        )
+            Text(
+                text = stringResource(R.string.game_question),
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
 
+        // The answer panel stays at the bottom of the screen, above the keyboard.
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         when (state.phase) {
             Phase.ASKING -> {
                 if (settings.answerByChoice) {
@@ -264,7 +273,7 @@ fun GameScreen(
 
             Phase.FINISHED -> Unit
         }
-        Spacer(Modifier.height(24.dp))
+        }
     }
 
     if (askLeave) {
@@ -308,7 +317,7 @@ private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit)
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .aspectRatio(1f)
+                    .height(300.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .pointerInput(page, slots) {
