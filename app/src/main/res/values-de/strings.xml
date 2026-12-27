@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yopa</string>
+    <string name="main_title">Wähle ein Thema</string>
+    <string name="options">Optionen</string>
+    <string name="back_to_main">Zurück zum Start</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_count">Objekte pro Spiel</string>
+    <string name="settings_answer">Antwortweise</string>
+    <string name="answer_typing">Namen eintippen</string>
+    <string name="answer_choices">Aus 4 wählen</string>
+    <string name="settings_dark">Dunkler Modus</string>
+    <string name="settings_sound">Ton</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="game_question">Wie heißt das?</string>
+    <string name="type_name">Namen hier eintippen</string>
+    <string name="check">Prüfen</string>
+    <string name="clear_text">Text löschen</string>
+    <string name="wrong_try">Fast. Versuch es noch einmal.</string>
+    <string name="hint_label">Tipp: %1$s</string>
+    <string name="correct_banner">Richtig!</string>
+    <string name="next">Weiter</string>
+    <string name="answer_was">Die Antwort war: %1$s</string>
+    <string name="prev_image">Vorheriges Bild</string>
+    <string name="next_image">Nächstes Bild</string>
+    <string name="image_page">Bild %1$d von %2$d</string>
+    <string name="image_missing">Bild folgt bald</string>
+    <string name="leave">Verlassen</string>
+    <string name="leave_title">Spiel verlassen?</string>
+    <string name="leave_text">Dein Fortschritt in diesem Spiel geht verloren.</string>
+    <string name="stay">Weiterspielen</string>
+    <string name="summary_title">Gut gemacht!</string>
+    <string name="summary_score">Du hast %1$d von %2$d richtig</string>
+    <string name="play_again">Nochmal spielen</string>
+    <string name="item_counter">Objekt %1$d von %2$d</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">yopa</string>
+    <string name="main_title">Alege o temă</string>
+    <string name="options">Opțiuni</string>
+    <string name="back_to_main">Înapoi la început</string>
+    <string name="settings_language">Limbă</string>
+    <string name="settings_count">Elemente pe joc</string>
+    <string name="settings_answer">Cum răspunzi</string>
+    <string name="answer_typing">Scrie numele</string>
+    <string name="answer_choices">Alege din 4</string>
+    <string name="settings_dark">Mod întunecat</string>
+    <string name="settings_sound">Sunet</string>
+    <string name="settings_haptics">Vibrații</string>
+    <string name="game_question">Cum se numește?</string>
+    <string name="type_name">Scrie numele aici</string>
+    <string name="check">Verifică</string>
+    <string name="clear_text">Șterge textul</string>
+    <string name="wrong_try">Aproape. Încearcă din nou.</string>
+    <string name="hint_label">Indiciu: %1$s</string>
+    <string name="correct_banner">Corect!</string>
+    <string name="next">Următorul</string>
+    <string name="answer_was">Răspunsul era: %1$s</string>
+    <string name="prev_image">Poza anterioară</string>
+    <string name="next_image">Poza următoare</string>
+    <string name="image_page">Poza %1$d din %2$d</string>
+    <string name="image_missing">Poza urmează</string>
+    <string name="leave">Ieși</string>
+    <string name="leave_title">Ieși din joc?</string>
+    <string name="leave_text">Progresul din acest joc se va pierde.</string>
+    <string name="stay">Continuă jocul</string>
+    <string name="summary_title">Bravo!</string>
+    <string name="summary_score">Ai ghicit %1$d din %2$d</string>
+    <string name="play_again">Joacă din nou</string>
+    <string name="item_counter">Element %1$d din %2$d</string>
+</resources>
