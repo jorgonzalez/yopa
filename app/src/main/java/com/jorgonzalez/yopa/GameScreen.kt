@@ -1,0 +1,415 @@
+package com.jorgonzalez.yopa
+
+import android.media.AudioManager
+import android.media.ToneGenerator
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.random.Random
+
+@Composable
+fun GameScreen(
+    settings: Settings,
+    categoryId: String,
+    onFinished: (correct: Int, total: Int) -> Unit,
+    onQuit: () -> Unit,
+) {
+    val context = LocalContext.current
+    val lang = settings.language
+    val haptic = LocalHapticFeedback.current
+    val tone = remember { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 80) }.getOrNull() }
+    DisposableEffect(Unit) { onDispose { tone?.release() } }
+
+    var state by remember(categoryId) {
+        mutableStateOf(GameState(RunBuilder.pick(Catalog.itemsIn(categoryId), settings.itemsPerGame)))
+    }
+    var askLeave by remember { mutableStateOf(false) }
+    BackHandler { askLeave = true }
+
+    val item = state.current
+    val pool = remember(categoryId) { Catalog.itemsIn(categoryId) }
+    val paths = remember(state.index) { Pictures.itemPaths(context, item) }
+    val displayName = Catalog.itemName(item, lang)
+    val answers = remember(state.index, lang) { Catalog.acceptedAnswers(item, lang) }
+    val options = remember(state.index, lang) {
+        if (settings.answerByChoice) Choices.build(item, pool, lang) else emptyList()
+    }
+    var page by remember(state.index) { mutableIntStateOf(0) }
+    var typed by remember(state.index) { mutableStateOf("") }
+    var tried by remember(state.index) { mutableStateOf(emptySet<String>()) }
+
+    fun answer(correct: Boolean) {
+        state = state.attempt(correct)
+        if (correct) {
+            if (settings.sound) tone?.startTone(ToneGenerator.TONE_PROP_ACK, 200)
+            if (settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        } else if (settings.haptics) {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+    }
+
+    fun submitTyped() {
+        val correct = Answers.matches(typed, answers, lang)
+        typed = ""
+        answer(correct)
+    }
+
+    fun pick(option: Item) {
+        if (option.id == item.id) {
+            answer(true)
+        } else {
+            tried = tried + option.id
+            answer(false)
+        }
+    }
+
+    fun advance() {
+        val next = state.next()
+        state = next
+        if (next.phase == Phase.FINISHED) onFinished(next.correct, next.items.size)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(onClick = { askLeave = true }, modifier = Modifier.heightIn(min = 64.dp)) {
+                Text("← " + stringResource(R.string.leave), style = MaterialTheme.typography.labelLarge)
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = stringResource(R.string.item_counter, state.index + 1, state.items.size),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+
+        PictureViewer(
+            paths = paths,
+            page = page,
+            onPage = { page = it },
+        )
+
+        Text(
+            text = stringResource(R.string.game_question),
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center,
+        )
+
+        when (state.phase) {
+            Phase.ASKING -> {
+                if (settings.answerByChoice) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        options.forEach { option ->
+                            OptionBox(
+                                text = Catalog.itemName(option, lang),
+                                selected = false,
+                                enabled = option.id !in tried,
+                                onClick = { pick(option) },
+                            )
+                        }
+                    }
+                } else {
+                    OutlinedTextField(
+                        value = typed,
+                        onValueChange = { typed = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        textStyle = TextStyle(fontSize = 26.sp),
+                        singleLine = true,
+                        placeholder = {
+                            Text(stringResource(R.string.type_name), style = MaterialTheme.typography.bodyLarge)
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.None,
+                            autoCorrect = false,
+                            imeAction = ImeAction.Done,
+                        ),
+                        keyboardActions = KeyboardActions(onDone = { submitTyped() }),
+                        trailingIcon = {
+                            if (typed.isNotEmpty()) {
+                                IconButton(onClick = { typed = "" }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Clear,
+                                        contentDescription = stringResource(R.string.clear_text),
+                                    )
+                                }
+                            }
+                        },
+                    )
+                    BigButton(text = stringResource(R.string.check), onClick = { submitTyped() })
+                }
+
+                if (state.hintLevel > 0) {
+                    val hint = if (state.hintLevel == 2) Hints.firstAndLast(displayName) else Hints.firstLetter(displayName)
+                    Text(
+                        text = stringResource(R.string.hint_label, hint),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                if (state.wrong > 0) {
+                    Text(
+                        text = stringResource(R.string.wrong_try),
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+
+            Phase.SOLVED -> {
+                Box(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Confetti(modifier = Modifier.matchParentSize())
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        BigCheck()
+                        Text(
+                            text = stringResource(R.string.correct_banner),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(displayName, style = MaterialTheme.typography.titleLarge)
+                    }
+                }
+                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+            }
+
+            Phase.REVEALED -> {
+                Text(
+                    text = stringResource(R.string.answer_was, displayName),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Center,
+                )
+                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+            }
+
+            Phase.FINISHED -> Unit
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+
+    if (askLeave) {
+        AlertDialog(
+            onDismissRequest = { askLeave = false },
+            title = { Text(stringResource(R.string.leave_title), style = MaterialTheme.typography.titleLarge) },
+            text = { Text(stringResource(R.string.leave_text), style = MaterialTheme.typography.bodyLarge) },
+            confirmButton = {
+                TextButton(onClick = onQuit, modifier = Modifier.heightIn(min = 56.dp)) {
+                    Text(stringResource(R.string.leave), style = MaterialTheme.typography.labelLarge)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { askLeave = false }, modifier = Modifier.heightIn(min = 56.dp)) {
+                    Text(stringResource(R.string.stay), style = MaterialTheme.typography.labelLarge)
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit) {
+    val slots = paths.size.coerceAtLeast(1)
+    val bitmap = rememberAsset(paths.getOrNull(page)).value
+    var dragged by remember { mutableFloatStateOf(0f) }
+
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+                onClick = { onPage(page - 1) },
+                enabled = page > 0,
+                modifier = Modifier.size(64.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.prev_image),
+                    modifier = Modifier.size(40.dp),
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White)
+                    .pointerInput(page, slots) {
+                        detectHorizontalDragGestures(
+                            onDragStart = { dragged = 0f },
+                            onHorizontalDrag = { _, amount -> dragged += amount },
+                            onDragEnd = {
+                                when {
+                                    dragged < -80f && page < slots - 1 -> onPage(page + 1)
+                                    dragged > 80f && page > 0 -> onPage(page - 1)
+                                }
+                            },
+                        )
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (bitmap != null) {
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = stringResource(R.string.image_page, page + 1, slots),
+                        modifier = Modifier.fillMaxSize().padding(8.dp),
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.image_missing),
+                        color = Color(0xFF111111),
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+            IconButton(
+                onClick = { onPage(page + 1) },
+                enabled = page < slots - 1,
+                modifier = Modifier.size(64.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = stringResource(R.string.next_image),
+                    modifier = Modifier.size(40.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            repeat(slots) { i ->
+                Box(
+                    modifier = Modifier
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (i == page) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                        ),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BigCheck() {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+    val scale by animateFloatAsState(
+        targetValue = if (shown) 1f else 0.2f,
+        animationSpec = spring(dampingRatio = 0.5f),
+        label = "check",
+    )
+    Icon(
+        imageVector = Icons.Filled.Check,
+        contentDescription = null,
+        tint = Color(0xFF1B6E2E),
+        modifier = Modifier.size(120.dp).scale(scale),
+    )
+}
+
+/** Coloured dots falling over the success box; decorative only. */
+@Composable
+private fun Confetti(modifier: Modifier = Modifier) {
+    val colors = listOf(
+        Color(0xFFE53935), Color(0xFF1E88E5), Color(0xFFFDD835), Color(0xFF43A047), Color(0xFF8E24AA),
+    )
+    val particles = remember {
+        List(36) { Triple(Random.nextFloat(), Random.nextFloat(), Random.nextInt(colors.size)) }
+    }
+    val progress by rememberInfiniteTransition(label = "confetti").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 2400, easing = LinearEasing)),
+        label = "fall",
+    )
+    Canvas(modifier = modifier) {
+        particles.forEach { (x, y0, colour) ->
+            val y = (y0 + progress) % 1f
+            drawCircle(
+                color = colors[colour],
+                radius = 8.dp.toPx(),
+                center = Offset(x * size.width, y * size.height),
+            )
+        }
+    }
+}
