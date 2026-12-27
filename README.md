@@ -1,29 +1,100 @@
 # yopa
 
-> **Status:** repository set up; the project description is still to be written.
+A picture-naming quiz for Android. The player sees a photo of an everyday object or
+animal and names it. It is designed for older people and people with cognitive
+impairment: large text and buttons, high contrast, no timers, and gentle hints
+instead of penalties.
 
-## What it is
+- **Topics:** men's and women's clothing, fruits, vegetables, legumes, liquids,
+  kitchen appliances, means of transport, animals, and a mixed run.
+- **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
+  Portuguese, Romanian.
+- **Answering:** type the name, or pick it from four names.
+- **Offline:** no ads, no purchases, no external links, no network permission.
 
-yopa is a public project hosted at https://github.com/jorgonzalez/yopa and
-released under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-
-A short description of what yopa does, who it is for and its main features
-will go here.
+Status: first version (0.1.0). See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
-Requirements, build or download steps, and install or run steps will be added
-once the project has code to run.
+### Requirements
+
+- Android 8.0 (API 26) or newer.
+- To build it yourself: JDK 17 or newer and the Android SDK (platform 35). Android
+  Studio installs both.
+
+### Build the app
+
+1. Clone the repository:
+
+   ```sh
+   git clone https://github.com/jorgonzalez/yopa.git
+   cd yopa
+   ```
+
+2. Tell Gradle where the Android SDK is. Create a file named `local.properties` in
+   the project folder with one line (use your own path):
+
+   ```properties
+   sdk.dir=/path/to/Android/sdk
+   ```
+
+   Android Studio creates this file for you when you open the project.
+
+3. Build the debug APK:
+
+   ```sh
+   ./gradlew assembleDebug
+   ```
+
+   The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+### Install it on a phone or tablet
+
+1. On the device, enable developer options and USB debugging.
+2. Connect the device and run:
+
+   ```sh
+   ./gradlew installDebug
+   ```
+
+   Or copy `app-debug.apk` to the device and open it. Your device may ask you to allow
+   installs from unknown sources.
 
 ## Develop
 
-### Requirements
-
-To be defined with the first code.
-
 ### Build and test
 
-To be defined with the first code.
+```sh
+./gradlew testDebugUnitTest   # unit tests (answer checking, hints, game logic, catalogue)
+./gradlew assembleDebug       # debug APK
+./gradlew lintDebug           # Android lint
+```
+
+Run the tests before each commit that changes code.
+
+### Content
+
+- Items, categories and translations live in
+  `app/src/main/java/com/jorgonzalez/yopa/Catalog.kt`. Each item has a name in all
+  eight languages. Synonyms are listed in `Catalog.SYNONYMS`.
+- Photos go in `app/src/main/assets/images/` and are named
+  `{category}_{item}_{index}.webp`, for example `fruits_apple_1.webp` (up to four per
+  item, index 1 to 4). Category thumbnails go in `app/src/main/assets/images/categories/`
+  as `{category}.webp`. Missing files show a placeholder.
+- The user-interface text is in `app/src/main/res/values*/strings.xml`.
+
+### Code map
+
+| Path | What it holds |
+| --- | --- |
+| `MainActivity.kt` | Starts the app and applies the chosen language |
+| `App.kt` | Navigation between screens, theme, shared buttons |
+| `MainScreen.kt`, `OptionsScreen.kt`, `GameScreen.kt`, `SummaryScreen.kt` | The four screens |
+| `GameLogic.kt` | Run state, hint levels, run building, four-choice options |
+| `Answers.kt` | Answer checking and hint text |
+| `Catalog.kt` | Categories, items, translations, synonyms |
+| `Settings.kt` | Saved settings (SharedPreferences) |
+| `Pictures.kt` | Loading photos from the assets |
 
 ## License
 
