@@ -1,0 +1,28 @@
+package com.jorgonzalez.yopa
+
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+
+    /** Applies the language chosen in Options before any resource is read. */
+    override fun attachBaseContext(newBase: Context) {
+        val locale = Locale.forLanguageTag(Settings(newBase).language)
+        Locale.setDefault(locale)
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val settings = Settings(this)
+        setContent {
+            YopaApp(settings = settings, onLanguageChanged = { recreate() })
+        }
+    }
+}

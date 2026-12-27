@@ -16,6 +16,18 @@ node_modules/
 coverage/
 target/
 
+# Android / Gradle
+.gradle/
+.cxx/
+captures/
+.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.hprof
+# local.properties holds this machine's SDK path: never commit
+local.properties
+
 # Local config and secrets: never commit
 .env
 .env.*

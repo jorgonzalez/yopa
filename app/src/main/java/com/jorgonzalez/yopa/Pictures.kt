@@ -1,0 +1,57 @@
+package com.jorgonzalez.yopa
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Picture files bundled in `assets/images/`. Missing files are simply skipped. */
+object Pictures {
+    /** Up to four photos per item, named `{category}_{item}_{index}.webp`. */
+    const val SLOTS = 4
+
+    /** Asset paths of the photos for one item that exist, in order. */
+    fun itemPaths(context: Context, item: Item): List<String> {
+        val available = context.assets.list(DIR)?.toSet().orEmpty()
+        return (1..SLOTS)
+            .map { "${item.category}_${item.id}_$it.webp" }
+            .filter { it in available }
+            .map { "$DIR/$it" }
+    }
+
+    /** Asset path of a category thumbnail, or null when there is none yet. */
+    fun categoryPath(context: Context, categoryId: String): String? {
+        val file = "$categoryId.webp"
+        val available = context.assets.list("$DIR/categories")?.toSet().orEmpty()
+        return if (file in available) "$DIR/categories/$file" else null
+    }
+
+    private const val DIR = "images"
+}
+
+/** Decodes an asset image off the main thread. Null while loading, or when [path] is null or missing. */
+@Composable
+fun rememberAsset(path: String?): State<ImageBitmap?> {
+    val context = LocalContext.current
+    val picture = remember(path) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(path) {
+        picture.value = if (path == null) {
+            null
+        } else {
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+                }.getOrNull()
+            }
+        }
+    }
+    return picture
+}
