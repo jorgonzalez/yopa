@@ -1,0 +1,35 @@
+# Temporary files (see CLAUDE.md)
+.tmp/
+
+# Build outputs
+build/
+dist/
+out/
+*.o
+*.so
+*.dylib
+*.exe
+*.class
+*.pyc
+__pycache__/
+node_modules/
+coverage/
+target/
+
+# Local config and secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+credentials.json
+secrets.*
+.claude/settings.local.json
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
