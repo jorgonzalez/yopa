@@ -80,6 +80,7 @@ Each file is `{category}_{item}_1.webp`. The ARASAAC pictogram id is given below
 | `liquids_orange_juice_1.webp` | <https://arasaac.org/pictograms/2624> |
 | `liquids_soup_1.webp` | <https://arasaac.org/pictograms/2573> |
 | `liquids_sparkling_water_1.webp` | <https://arasaac.org/pictograms/6510> |
+| `liquids_oil_1.webp` | <https://arasaac.org/pictograms/2246> (same as olive oil) |
 | `liquids_sunflower_oil_1.webp` | <https://arasaac.org/pictograms/8481> |
 | `liquids_tea_1.webp` | <https://arasaac.org/pictograms/29802> |
 | `liquids_vinegar_1.webp` | <https://arasaac.org/pictograms/5605> |
@@ -241,6 +242,7 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/liquids_orange_juice_3.webp` | wikiimages-orange-juice-67556_1920_orange_juice | wikiimages | Pixabay licence (no attribution required) | pixabay.com |
 
 | `photos/legumes_white_beans_3.webp` | 5558721-bean-8451254_1920_white_beans | 5558721 | Pixabay licence (no attribution required) | pixabay.com |
+| `photos/liquids_oil_3.webp` | pexels-laura-530106433-16486887_olive_oil | Pexels contributor (Laura) | Pexels licence (no attribution required) | pexels.com |
 | `photos/liquids_sunflower_oil_3.webp` | bru-no-sunflower-2759779_1920_sunflower_oil | bru-no | Pixabay licence (no attribution required) | pixabay.com |
 | `photos/vegetables_zucchini_3.webp` | furbymama-vegetables-4791290_1920_zuccini | furbymama | Pixabay licence (no attribution required) | pixabay.com |
 | `photos/vegetables_spinach_3.webp` | kost9n4-spinach-1248955_1920_spinach | kost9n4 | Pixabay licence (no attribution required) | pixabay.com |
