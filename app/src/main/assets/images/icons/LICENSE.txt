@@ -1,0 +1,5 @@
+Icons and illustrations in this folder are NOT part of yopa's GPL-3.0 code.
+
+Each file has its own licence and credit, listed in IMAGE-LICENSES.md at the root of the repository:
+- vegetables_zucchini_1.webp: Flaticon icon by max.icons, attribution required.
+- fruits_orange_1.webp: CC0 (public domain), from Openverse, via rawpixel.
