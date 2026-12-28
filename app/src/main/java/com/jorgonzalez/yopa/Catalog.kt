@@ -139,6 +139,7 @@ object Catalog {
         item("wine", "liquids", "vino", "wine", "vin", "Wein", "viini", "vino", "vinho", "vin"),
         item("vinegar", "liquids", "vinagre", "vinegar", "vinaigre", "Essig", "etikka", "aceto", "vinagre", "oțet"),
         item("sunflower_oil", "liquids", "aceite de girasol", "sunflower oil", "huile de tournesol", "Sonnenblumenöl", "auringonkukkaöljy", "olio di girasole", "óleo de girassol", "ulei de floarea-soarelui"),
+        item("oil", "liquids", "aceite", "oil", "huile", "Öl", "öljy", "olio", "óleo", "ulei"),
         item("milk", "liquids", "leche", "milk", "lait", "Milch", "maito", "latte", "leite", "lapte"),
         item("beer", "liquids", "cerveza", "beer", "bière", "Bier", "olut", "birra", "cerveja", "bere"),
         item("orange_juice", "liquids", "zumo de naranja", "orange juice", "jus d'orange", "Orangensaft", "appelsiinimehu", "succo d'arancia", "sumo de laranja", "suc de portocale"),
