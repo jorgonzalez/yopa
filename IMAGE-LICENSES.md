@@ -155,7 +155,6 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/male_tie_3.webp` | 40+39 Tie | bark | CC BY 2.0 | <https://www.flickr.com/photos/49503168860@N01/4171183856> |
 | `photos/male_socks_3.webp` | Socks | milele | CC BY 2.0 | <https://www.flickr.com/photos/48744022@N00/7393632874> |
 | `photos/male_sweater_3.webp` | Kris's New Lopi Sweater | LollyKnit | CC BY 2.0 | <https://www.flickr.com/photos/96466040@N00/347924509> |
-| `photos/male_pajamas_3.webp` | My fancy new silk pajamas from China | skyfaller | CC BY-SA 2.0 | <https://www.flickr.com/photos/41894169422@N01/75757495> |
 
 | `photos/male_hat_3.webp` | irina_kukuts-straw-hat-6380330_1920 | irina_kukuts | Pexels or Pixabay licence (no attribution required) | pixabay.com |
 | `photos/male_shoes_4.webp` | tylermike525-oxford-6078993_1920 | tylermike525 | Pexels or Pixabay licence (no attribution required) | pixabay.com |
