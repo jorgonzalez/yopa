@@ -70,12 +70,15 @@ object Catalog {
 
         item("pajamas", "male", "pijama", "pajamas", "pyjama", "Schlafanzug", "pyjama", "pigiama", "pijama", "pijama"),
         item("vest", "male", "chaleco", "vest", "gilet sans manches", "Weste", "liivi", "gilet", "colete", "vestă"),
+        item("calzoncillo", "male", "calzoncillo", "underpants", "caleçon", "Unterhose", "bokserit", "mutande", "cuecas", "chiloți"),
+        item("camiseta_interior", "male", "camiseta interior", "undershirt", "maillot de corps", "Unterhemd", "aluspaita", "canottiera", "camisola interior", "maiou"),
         item("raincoat", "male", "impermeable", "raincoat", "imperméable", "Regenmantel", "sadetakki", "impermeabile", "impermeável", "impermeabil"),
         item("cap", "male", "gorro", "cap", "casquette", "Mütze", "lakki", "berretto", "boné", "șapcă"),
         item("gorra", "male", "gorra", "flat cap", "casquette plate", "Schiebermütze", "lippalakki", "coppola", "boina", "bereta"),
 
         // Women's clothing
         item("dress", "female", "vestido", "dress", "robe", "Kleid", "mekko", "vestito", "vestido", "rochie"),
+        item("bragas", "female", "bragas", "knickers", "culotte", "Slip", "alushousut", "mutandine", "calcinha", "chiloței"),
         item("skirt", "female", "falda", "skirt", "jupe", "Rock", "hame", "gonna", "saia", "fustă"),
         item("blouse", "female", "blusa", "blouse", "chemisier", "Bluse", "pusero", "camicetta", "blusa", "bluză"),
         item("scarf", "female", "bufanda", "scarf", "écharpe", "Schal", "huivi", "sciarpa", "cachecol", "fular"),
