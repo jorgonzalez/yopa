@@ -12,6 +12,10 @@
     <string name="settings_dark">Modo oscuro</string>
     <string name="settings_sound">Sonido</string>
     <string name="settings_haptics">Vibración</string>
+    <string name="settings_advanced">Modo avanzado</string>
+    <string name="choose_items">Elegir elementos</string>
+    <string name="back_to_options">Volver a opciones</string>
+    <string name="items_hint">Desactiva los elementos que no quieres ver. Los desactivados no aparecen en ningún juego.</string>
     <string name="game_question">¿Cómo se llama?</string>
     <string name="type_name">Escribe el nombre aquí</string>
     <string name="check">Comprobar</string>
@@ -33,4 +37,5 @@
     <string name="summary_score">Has acertado %1$d de %2$d</string>
     <string name="play_again">Jugar otra vez</string>
     <string name="item_counter">Elemento %1$d de %2$d</string>
+    <string name="options_version">%1$s %2$s · compilación %3$d</string>
 </resources>

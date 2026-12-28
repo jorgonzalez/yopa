@@ -1,0 +1,8 @@
+Pictograms in this folder are NOT part of yopa's GPL-3.0 code.
+
+Source: ARASAAC (https://arasaac.org), a project of the Government of Aragon (Spain).
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Attribution: each file is named {category}_{item}_1.webp and its ARASAAC pictogram id is listed in IMAGE-LICENSES.md.
+Use is non-commercial; derivatives must keep the same licence.

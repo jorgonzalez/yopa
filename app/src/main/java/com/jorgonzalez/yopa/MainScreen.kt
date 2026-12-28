@@ -62,7 +62,7 @@ fun MainScreen(settings: Settings, onCategory: (String) -> Unit, onOptions: () -
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(Catalog.categories, key = { it.id }) { category ->
+            items(Catalog.categories.filter { settings.visibleItems(it.id).isNotEmpty() }, key = { it.id }) { category ->
                 CategoryCard(category = category, lang = lang, onClick = { onCategory(category.id) })
             }
         }

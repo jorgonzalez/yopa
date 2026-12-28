@@ -1,0 +1,4 @@
+Photographs in this folder are NOT part of yopa's GPL-3.0 code.
+
+Each photo has its own Creative Commons or public-domain licence.
+Title, author, licence and source for every file are listed in IMAGE-LICENSES.md at the root of the repository.

@@ -38,6 +38,14 @@ class Settings(context: Context) {
     var haptics by mutableStateOf(prefs.getBoolean(KEY_HAPTICS, true))
         private set
 
+    /** Advanced mode shows the "Choose items" screen in Options. */
+    var advancedMode by mutableStateOf(prefs.getBoolean(KEY_ADVANCED, false))
+        private set
+
+    /** Ids of items the player has switched off. They never appear in a game. */
+    var hiddenItems by mutableStateOf(prefs.getStringSet(KEY_HIDDEN, emptySet()).orEmpty().toSet())
+        private set
+
     fun updateLanguage(code: String) {
         prefs.edit { putString(KEY_LANGUAGE, code) }
         language = code
@@ -68,6 +76,21 @@ class Settings(context: Context) {
         haptics = enabled
     }
 
+    fun updateAdvancedMode(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_ADVANCED, enabled) }
+        advancedMode = enabled
+    }
+
+    fun updateItemHidden(itemId: String, hidden: Boolean) {
+        val next = if (hidden) hiddenItems + itemId else hiddenItems - itemId
+        prefs.edit { putStringSet(KEY_HIDDEN, next) }
+        hiddenItems = next
+    }
+
+    /** The items of a topic (or of all topics for MIX) that the player has not switched off. */
+    fun visibleItems(categoryId: String): List<Item> =
+        Catalog.itemsIn(categoryId).filter { it.id !in hiddenItems }
+
     companion object {
         const val DEFAULT_ITEMS = 10
         val ITEM_COUNTS = listOf(5, 10, 15, 20)
@@ -78,6 +101,8 @@ class Settings(context: Context) {
         private const val KEY_DARK = "dark_mode"
         private const val KEY_SOUND = "sound"
         private const val KEY_HAPTICS = "haptics"
+        private const val KEY_ADVANCED = "advanced_mode"
+        private const val KEY_HIDDEN = "hidden_items"
 
         /** The device language when the app supports it, otherwise English. */
         fun systemLanguage(): String =

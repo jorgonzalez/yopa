@@ -1,6 +1,10 @@
 package com.jorgonzalez.yopa
 
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.core.content.pm.PackageInfoCompat
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,6 +34,7 @@ fun OptionsScreen(
     settings: Settings,
     onBack: () -> Unit,
     onLanguageChanged: () -> Unit,
+    onChooseItems: () -> Unit,
 ) {
     val lang = settings.language
     Column(
@@ -90,19 +96,40 @@ fun OptionsScreen(
         SwitchRow(stringResource(R.string.settings_dark), settings.darkMode, settings::updateDarkMode)
         SwitchRow(stringResource(R.string.settings_sound), settings.sound, settings::updateSound)
         SwitchRow(stringResource(R.string.settings_haptics), settings.haptics, settings::updateHaptics)
+        SwitchRow(stringResource(R.string.settings_advanced), settings.advancedMode, settings::updateAdvancedMode)
+        if (settings.advancedMode) {
+            OutlinedButton(
+                onClick = onChooseItems,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+            ) {
+                Text(stringResource(R.string.choose_items), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
 
         Spacer(Modifier.height(24.dp))
+
+        // Which version this is, as in yohunt: app name, version name and build number.
+        val context = LocalContext.current
+        val info = remember { context.packageManager.getPackageInfo(context.packageName, 0) }
+        val build = remember { PackageInfoCompat.getLongVersionCode(info) }
+        Text(
+            text = stringResource(R.string.options_version, stringResource(R.string.app_name), info.versionName ?: "?", build),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        )
     }
 }
 
 @Composable
-private fun SectionTitle(text: String) {
+internal fun SectionTitle(text: String) {
     if (text.isEmpty()) return
     Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
