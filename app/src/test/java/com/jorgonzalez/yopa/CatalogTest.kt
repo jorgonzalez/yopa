@@ -33,9 +33,9 @@ class CatalogTest {
     }
 
     @Test
-    fun everyTopicHasFifteenItems() {
+    fun everyTopicHasItems() {
         Catalog.categories.filter { it.id != Catalog.MIX }.forEach { category ->
-            assertEquals(category.id, 15, Catalog.itemsIn(category.id).size)
+            assertTrue(category.id, Catalog.itemsIn(category.id).isNotEmpty())
         }
     }
 

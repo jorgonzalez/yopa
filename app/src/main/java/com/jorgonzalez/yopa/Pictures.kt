@@ -15,16 +15,16 @@ import kotlinx.coroutines.withContext
 
 /** Picture files bundled in `assets/images/`. Missing files are simply skipped. */
 object Pictures {
-    /** Up to four photos per item, named `{category}_{item}_{index}.webp`. */
+    /** Up to four pictures per item, named `{category}_{item}_{slot}.webp`, in `arasaac/`, `icons/`, `photos/` or `images/`. */
     const val SLOTS = 4
 
     /** Asset paths of the photos for one item that exist, in order. */
     fun itemPaths(context: Context, item: Item): List<String> {
-        val available = context.assets.list(DIR)?.toSet().orEmpty()
-        return (1..SLOTS)
-            .map { "${item.category}_${item.id}_$it.webp" }
-            .filter { it in available }
-            .map { "$DIR/$it" }
+        val listed = PICTURE_DIRS.associateWith { dir -> context.assets.list(dir)?.toSet().orEmpty() }
+        return (1..SLOTS).mapNotNull { slot ->
+            val file = "${item.category}_${item.id}_$slot.webp"
+            PICTURE_DIRS.firstOrNull { dir -> file in listed.getValue(dir) }?.let { "$it/$file" }
+        }
     }
 
     /** Asset path of a category thumbnail, or null when there is none yet. */
@@ -35,6 +35,9 @@ object Pictures {
     }
 
     private const val DIR = "images"
+
+    /** Folders searched for each slot. Each has its own licence: see IMAGE-LICENSES.md. */
+    private val PICTURE_DIRS = listOf("$DIR/arasaac", "$DIR/icons", "$DIR/photos", DIR)
 }
 
 /** Decodes an asset image off the main thread. Null while loading, or when [path] is null or missing. */
