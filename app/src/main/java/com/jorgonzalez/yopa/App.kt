@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.Row
 sealed interface Screen {
     data object Main : Screen
     data object Options : Screen
+    data object ItemPicker : Screen
     data class Game(val categoryId: String) : Screen
     data class Summary(val categoryId: String, val correct: Int, val total: Int) : Screen
 }
@@ -61,6 +62,11 @@ fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
                     settings = settings,
                     onBack = { screen = Screen.Main },
                     onLanguageChanged = onLanguageChanged,
+                    onChooseItems = { screen = Screen.ItemPicker },
+                )
+                Screen.ItemPicker -> ItemPickerScreen(
+                    settings = settings,
+                    onBack = { screen = Screen.Options },
                 )
                 is Screen.Game -> GameScreen(
                     settings = settings,

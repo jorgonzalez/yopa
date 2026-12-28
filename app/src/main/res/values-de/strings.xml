@@ -12,6 +12,10 @@
     <string name="settings_dark">Dunkler Modus</string>
     <string name="settings_sound">Ton</string>
     <string name="settings_haptics">Vibration</string>
+    <string name="settings_advanced">Erweiterter Modus</string>
+    <string name="choose_items">Begriffe auswählen</string>
+    <string name="back_to_options">Zurück zu den Optionen</string>
+    <string name="items_hint">Schalte die Begriffe aus, die du nicht sehen möchtest. Ausgeschaltete erscheinen nie im Spiel.</string>
     <string name="game_question">Wie heißt das?</string>
     <string name="type_name">Namen hier eintippen</string>
     <string name="check">Prüfen</string>
@@ -33,4 +37,5 @@
     <string name="summary_score">Du hast %1$d von %2$d richtig</string>
     <string name="play_again">Nochmal spielen</string>
     <string name="item_counter">Objekt %1$d von %2$d</string>
+    <string name="options_version">%1$s %2$s · Build %3$d</string>
 </resources>
