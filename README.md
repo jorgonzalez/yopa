@@ -50,6 +50,12 @@ Status: first version (0.1.0). See [CHANGELOG.md](CHANGELOG.md).
 
    The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+### Pictures and licences
+
+The app ships pictures under several licences. The code is GPL-3.0, but the images are not.
+Every image and its licence are listed in [IMAGE-LICENSES.md](IMAGE-LICENSES.md), and each
+folder under `app/src/main/assets/images/` has its own `LICENSE.txt`.
+
 ### Release build
 
 `./gradlew assembleRelease` produces `app/build/outputs/apk/release/app-release.apk`.
@@ -99,13 +105,14 @@ Run the tests before each commit that changes code.
 | --- | --- |
 | `MainActivity.kt` | Starts the app and applies the chosen language |
 | `App.kt` | Navigation between screens, theme, shared buttons |
-| `MainScreen.kt`, `OptionsScreen.kt`, `GameScreen.kt`, `SummaryScreen.kt` | The four screens |
+| `MainScreen.kt`, `OptionsScreen.kt`, `GameScreen.kt`, `SummaryScreen.kt` | The main screens |
+| `ItemPickerScreen.kt` | Advanced mode: switch items off (opened from Options) |
 | `GameLogic.kt` | Run state, hint levels, run building, four-choice options |
 | `Answers.kt` | Answer checking and hint text |
 | `Catalog.kt` | Categories, items, translations, synonyms |
-| `Settings.kt` | Saved settings (SharedPreferences) |
+| `Settings.kt` | Saved settings, advanced mode and hidden items (SharedPreferences) |
 | `Pictures.kt` | Loading photos from the assets |
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+Code: GPL-3.0. See [LICENSE](LICENSE). Images have their own licences: see [IMAGE-LICENSES.md](IMAGE-LICENSES.md).
