@@ -6,6 +6,25 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Items: calzoncillo (underpants), camiseta interior (undershirt) and bragas (knickers),
+  with ARASAAC pictograms and photos.
+- Oil: an "oil" (aceite) item that uses the olive oil pictures. Olive oil and sunflower oil
+  stay as they are.
+- Orange: an ARASAAC pictogram as the first picture, with the CC0 illustration second.
+
+### Changed
+
+- Spanish: "chubasquero" is accepted for raincoat (impermeable).
+- Belt, male pajamas, jacket, hat, socks, sweater, tie, shoes, raincoat, coat and shirt have
+  one or two photos each, as chosen by the project owner.
+
+### Removed
+
+- The seatbelt pictogram from belt, a female pajamas photo, and the first female dress
+  pictogram.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
