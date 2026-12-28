@@ -44,7 +44,6 @@ Each file is `{category}_{item}_1.webp`. The ARASAAC pictogram id is given below
 | `female_bikini_1.webp` | <https://arasaac.org/pictograms/2279> |
 | `female_blouse_1.webp` | <https://arasaac.org/pictograms/2280> |
 | `female_boots_1.webp` | <https://arasaac.org/pictograms/2287> |
-| `female_dress_1.webp` | <https://arasaac.org/pictograms/6627> |
 | `female_gloves_1.webp` | <https://arasaac.org/pictograms/2415> |
 | `female_handbag_1.webp` | <https://arasaac.org/pictograms/2284> |
 | `female_nightgown_1.webp` | <https://arasaac.org/pictograms/2311> |
