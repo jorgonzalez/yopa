@@ -37,6 +37,7 @@ object Catalog {
         "pig" to mapOf("es" to listOf("puerco")),
         "bird" to mapOf("es" to listOf("ave")),
         "goose" to mapOf("es" to listOf("oca")),
+        "raincoat" to mapOf("es" to listOf("chubasquero")),
         "sweater" to mapOf("es" to listOf("suéter")),
         "broccoli" to mapOf("es" to listOf("brocoli")),
     )
