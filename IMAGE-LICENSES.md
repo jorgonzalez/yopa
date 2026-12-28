@@ -87,6 +87,9 @@ Each file is `{category}_{item}_1.webp`. The ARASAAC pictogram id is given below
 | `liquids_water_1.webp` | <https://arasaac.org/pictograms/32464> |
 | `liquids_wine_1.webp` | <https://arasaac.org/pictograms/2614> |
 | `male_belt_1.webp` | <https://arasaac.org/pictograms/2336> |
+| `male_calzoncillo_1.webp` | <https://arasaac.org/pictograms/2303> |
+| `male_camiseta_interior_1.webp` | <https://arasaac.org/pictograms/2310> |
+| `female_bragas_1.webp` | <https://arasaac.org/pictograms/2289> |
 | `male_cap_1.webp` | <https://arasaac.org/pictograms/39395> |
 | `male_hat_1.webp` | <https://arasaac.org/pictograms/2572> |
 | `male_jacket_1.webp` | <https://arasaac.org/pictograms/4872> |
