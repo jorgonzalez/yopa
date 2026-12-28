@@ -144,7 +144,8 @@ Not ARASAAC and not GPL-3.0. Attribution required.
 
 | File | Credit |
 |---|---|
-| `icons/fruits_orange_1.webp` | CC0 illustration "Orange fruit illustration vector", rawpixel, via Openverse (https://www.rawpixel.com/image/7714859/vector-plant-people-logo). No attribution required. |
+| `arasaac/fruits_orange_1.webp` | <https://arasaac.org/pictograms/2483> |
+| `icons/fruits_orange_2.webp` | CC0 illustration "Orange fruit illustration vector", rawpixel, via Openverse (https://www.rawpixel.com/image/7714859/vector-plant-people-logo). No attribution required. |
 | `icons/vegetables_zucchini_1.webp` | Icon by max.icons on Flaticon, https://www.flaticon.com/free-icon/zucchini_3944047 (Flaticon free licence, attribution required) |
 
 | `male_coat_2.webp` | <https://arasaac.org/pictograms/9197> |
@@ -310,6 +311,12 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/male_coat_3.webp` | familieportraet-man-7518890_1920_male_coat | familieportraet | Pixabay licence (no attribution required) | pixabay.com |
 
 | `photos/male_shirt_3.webp` | pexels-nadiye-odabasi-3668408-10529038_shirt | Pexels contributor (Nadiye Odabasi) | Pexels licence (no attribution required) | pexels.com |
+
+| `photos/male_calzoncillo_3.webp` | pexels-armin-rimoldi-5301656_imderwear_,man | Pexels contributor (Armin Rimoldi) | Pexels licence (no attribution required) | pexels.com |
+
+| `photos/female_bragas_3.webp` | pexels-karola-g-7282009_underwear_woman | Pexels contributor (Karola G) | Pexels licence (no attribution required) | pexels.com |
+
+| `photos/male_camiseta_interior_3.webp` | pexels-sharon-snider-2339082-15072827_underwear_shirt | Pexels contributor (Sharon Snider) | Pexels licence (no attribution required) | pexels.com |
 
 ## Illustrations (`images/`)
 
