@@ -6,6 +6,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-28
+
 ### Added
 
 - Items: calzoncillo (underpants), camiseta interior (undershirt) and bragas (knickers),
