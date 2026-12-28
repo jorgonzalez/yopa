@@ -67,6 +67,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,13 +87,13 @@ fun GameScreen(
     DisposableEffect(Unit) { onDispose { tone?.release() } }
 
     var state by remember(categoryId) {
-        mutableStateOf(GameState(RunBuilder.pick(Catalog.itemsIn(categoryId), settings.itemsPerGame)))
+        mutableStateOf(GameState(RunBuilder.pick(settings.visibleItems(categoryId), settings.itemsPerGame)))
     }
     var askLeave by remember { mutableStateOf(false) }
     BackHandler { askLeave = true }
 
     val item = state.current
-    val pool = remember(categoryId) { Catalog.itemsIn(categoryId) }
+    val pool = remember(categoryId) { settings.visibleItems(categoryId) }
     val paths = remember(state.index) { Pictures.itemPaths(context, item) }
     val displayName = Catalog.itemName(item, lang)
     val answers = remember(state.index, lang) { Catalog.acceptedAnswers(item, lang) }
@@ -159,6 +160,13 @@ fun GameScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            Text(
+                text = Catalog.category(categoryId).let { Catalog.categoryName(it, lang) },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+
             PictureViewer(
                 paths = paths,
                 page = page,

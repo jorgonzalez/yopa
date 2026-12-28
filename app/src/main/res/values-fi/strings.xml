@@ -12,6 +12,10 @@
     <string name="settings_dark">Tumma tila</string>
     <string name="settings_sound">Ääni</string>
     <string name="settings_haptics">Värinä</string>
+    <string name="settings_advanced">Edistynyt tila</string>
+    <string name="choose_items">Valitse kohteet</string>
+    <string name="back_to_options">Takaisin asetuksiin</string>
+    <string name="items_hint">Poista käytöstä kohteet, joita et halua nähdä. Pois kytketyt eivät näy pelissä.</string>
     <string name="game_question">Mikä tämä on?</string>
     <string name="type_name">Kirjoita nimi tähän</string>
     <string name="check">Tarkista</string>
@@ -33,4 +37,5 @@
     <string name="summary_score">Oikein %1$d / %2$d</string>
     <string name="play_again">Pelaa uudelleen</string>
     <string name="item_counter">Kohde %1$d / %2$d</string>
+    <string name="options_version">%1$s %2$s · koontiversio %3$d</string>
 </resources>
