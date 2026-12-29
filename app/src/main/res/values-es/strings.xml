@@ -25,6 +25,7 @@
     <string name="hint_label">Pista: %1$s</string>
     <string name="correct_banner">¡Correcto!</string>
     <string name="next">Siguiente</string>
+    <string name="finish_round">Terminar</string>
     <string name="answer_was">La respuesta era: %1$s</string>
     <string name="prev_image">Foto anterior</string>
     <string name="next_image">Foto siguiente</string>

@@ -25,6 +25,7 @@
     <string name="hint_label">Indiciu: %1$s</string>
     <string name="correct_banner">Corect!</string>
     <string name="next">Următorul</string>
+    <string name="finish_round">Termină</string>
     <string name="answer_was">Răspunsul era: %1$s</string>
     <string name="prev_image">Poza anterioară</string>
     <string name="next_image">Poza următoare</string>

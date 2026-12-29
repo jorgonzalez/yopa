@@ -6,6 +6,10 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Sound (when switched on): a "ta-da" after a correct answer, and a fanfare when a round is completed. Replaces the single beep.
+
 ## [0.3.0] - 2026-12-29
 
 ### Added
