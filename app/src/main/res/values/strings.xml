@@ -14,6 +14,7 @@
     <string name="settings_haptics">Vibration</string>
     <string name="settings_advanced">Advanced mode</string>
     <string name="choose_items">Choose items</string>
+    <string name="credits">Credits</string>
     <string name="back_to_options">Back to options</string>
     <string name="items_hint">Switch off the items you do not want to see. Switched-off items never appear in a game.</string>
     <string name="game_question">What is it called?</string>

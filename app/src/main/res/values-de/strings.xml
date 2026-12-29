@@ -14,6 +14,7 @@
     <string name="settings_haptics">Vibration</string>
     <string name="settings_advanced">Erweiterter Modus</string>
     <string name="choose_items">Begriffe auswählen</string>
+    <string name="credits">Quellen und Lizenzen</string>
     <string name="back_to_options">Zurück zu den Optionen</string>
     <string name="items_hint">Schalte die Begriffe aus, die du nicht sehen möchtest. Ausgeschaltete erscheinen nie im Spiel.</string>
     <string name="game_question">Wie heißt das?</string>
