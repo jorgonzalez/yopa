@@ -25,6 +25,7 @@
     <string name="hint_label">Vihje: %1$s</string>
     <string name="correct_banner">Oikein!</string>
     <string name="next">Seuraava</string>
+    <string name="finish_round">Valmis</string>
     <string name="answer_was">Oikea vastaus oli: %1$s</string>
     <string name="prev_image">Edellinen kuva</string>
     <string name="next_image">Seuraava kuva</string>

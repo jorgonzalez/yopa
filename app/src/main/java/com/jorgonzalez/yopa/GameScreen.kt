@@ -1,7 +1,5 @@
 package com.jorgonzalez.yopa
 
-import android.media.AudioManager
-import android.media.ToneGenerator
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -83,8 +81,6 @@ fun GameScreen(
     val context = LocalContext.current
     val lang = settings.language
     val haptic = LocalHapticFeedback.current
-    val tone = remember { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 80) }.getOrNull() }
-    DisposableEffect(Unit) { onDispose { tone?.release() } }
 
     var state by remember(categoryId) {
         mutableStateOf(GameState(RunBuilder.pick(settings.visibleItems(categoryId), settings.itemsPerGame)))
@@ -107,7 +103,7 @@ fun GameScreen(
     fun answer(correct: Boolean) {
         state = state.attempt(correct)
         if (correct) {
-            if (settings.sound) tone?.startTone(ToneGenerator.TONE_PROP_ACK, 200)
+            if (settings.sound) GameSounds.playSuccess()
             if (settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         } else if (settings.haptics) {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -129,10 +125,16 @@ fun GameScreen(
         }
     }
 
+    // On the last item the button finishes the round instead of going to a next item.
+    val nextLabel = if (state.index == state.items.size - 1) R.string.finish_round else R.string.next
+
     fun advance() {
         val next = state.next()
         state = next
-        if (next.phase == Phase.FINISHED) onFinished(next.correct, next.items.size)
+        if (next.phase == Phase.FINISHED) {
+            if (settings.sound) GameSounds.playFanfare()
+            onFinished(next.correct, next.items.size)
+        }
     }
 
     Column(
@@ -266,7 +268,7 @@ fun GameScreen(
                         Text(displayName, style = MaterialTheme.typography.titleLarge)
                     }
                 }
-                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+                BigButton(text = stringResource(nextLabel), onClick = { advance() })
             }
 
             Phase.REVEALED -> {
@@ -276,7 +278,7 @@ fun GameScreen(
                     color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Center,
                 )
-                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+                BigButton(text = stringResource(nextLabel), onClick = { advance() })
             }
 
             Phase.FINISHED -> Unit
