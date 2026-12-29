@@ -74,6 +74,8 @@ Changes: each pictogram was placed on a white background and resized to 1024 pix
 | `female_skirt_1.webp` | <https://arasaac.org/pictograms/2391> |
 | `female_slippers_1.webp` | <https://arasaac.org/pictograms/2620> |
 | `female_slippers_2.webp` | <https://arasaac.org/pictograms/24230> |
+| `fruits_blueberry_1.webp` | <https://arasaac.org/pictograms/13034> |
+| `fruits_raspberry_1.webp` | <https://arasaac.org/pictograms/13084> |
 | `fruits_apple_1.webp` | <https://arasaac.org/pictograms/2462> |
 | `fruits_apple_2.webp` | <https://arasaac.org/pictograms/13645> |
 | `fruits_banana_1.webp` | <https://arasaac.org/pictograms/2530> |

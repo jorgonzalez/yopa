@@ -13,6 +13,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -60,6 +62,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -94,7 +97,7 @@ fun GameScreen(
     val displayName = Catalog.itemName(item, lang)
     val answers = remember(state.index, lang) { Catalog.acceptedAnswers(item, lang) }
     val options = remember(state.index, lang) {
-        if (settings.answerByChoice) Choices.build(item, pool, lang) else emptyList()
+        if (settings.answerByChoice || settings.reverseMode) Choices.build(item, pool, lang) else emptyList()
     }
     var page by remember(state.index) { mutableIntStateOf(0) }
     var typed by remember(state.index) { mutableStateOf("") }
@@ -137,6 +140,30 @@ fun GameScreen(
         }
     }
 
+    // Keep the screen on while playing: the player should not have to unlock the phone mid-round.
+    val view = LocalView.current
+    DisposableEffect(Unit) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+
+    // Hints the player asked for with the hint button (they do not count as wrong answers).
+    var manualHint by remember(state.index) { mutableIntStateOf(0) }
+    val hintLevel = maxOf(state.hintLevel, manualHint)
+
+    // Automatic mode: after a success or a reveal, move on by itself after a few seconds.
+    LaunchedEffect(state.index, state.phase, settings.autoNext) {
+        if (settings.autoNext && (state.phase == Phase.SOLVED || state.phase == Phase.REVEALED)) {
+            delay(AUTO_NEXT_DELAY_MS)
+            advance()
+        }
+    }
+
+    val slots = paths.size.coerceAtLeast(1)
+    val reverseTiles = remember(state.index, lang) {
+        options.map { it to Pictures.itemPaths(context, it).firstOrNull() }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -157,6 +184,7 @@ fun GameScreen(
             )
         }
 
+        // The middle of the screen: the picture, then what happens next (hint, success, reveal, Next).
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -169,28 +197,109 @@ fun GameScreen(
                 textAlign = TextAlign.Center,
             )
 
-            PictureViewer(
-                paths = paths,
-                page = page,
-                onPage = { page = it },
-            )
+            if (settings.reverseMode && state.phase == Phase.ASKING) {
+                // Reverse mode: the name is the question, the pictures below are the answers.
+                Text(
+                    text = stringResource(R.string.reverse_question),
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    text = displayName,
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(vertical = 24.dp),
+                )
+            } else {
+                PictureViewer(
+                    paths = paths,
+                    page = page,
+                    onPage = { page = it },
+                    // Tapping the picture shows the next one, and goes back to the first after the last.
+                    onTap = { page = if (page + 1 < slots) page + 1 else 0 },
+                )
+            }
 
-            Text(
-                text = stringResource(R.string.game_question),
-                style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center,
-            )
+            when (state.phase) {
+                Phase.ASKING -> {
+                    if (!settings.reverseMode) {
+                        if (hintLevel > 0) {
+                            val hint = if (hintLevel == 2) Hints.firstAndLast(displayName) else Hints.firstLetter(displayName)
+                            HintBlock(stringResource(R.string.hint_label, hint))
+                        }
+                        if (settings.hintButton && hintLevel < 2) {
+                            BigButton(
+                                text = stringResource(R.string.hint_button),
+                                onClick = { manualHint = minOf(2, hintLevel + 1) },
+                            )
+                        }
+                    }
+                    if (state.wrong > 0) {
+                        Text(
+                            text = stringResource(R.string.wrong_try),
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+
+                Phase.SOLVED -> {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Confetti(modifier = Modifier.matchParentSize())
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            BigCheck()
+                            Text(
+                                text = stringResource(R.string.correct_banner),
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(displayName, style = MaterialTheme.typography.titleLarge)
+                        }
+                    }
+                    BigButton(text = stringResource(nextLabel), onClick = { advance() })
+                }
+
+                Phase.REVEALED -> {
+                    Text(
+                        text = stringResource(R.string.answer_was, displayName),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                    )
+                    BigButton(text = stringResource(nextLabel), onClick = { advance() })
+                }
+
+                Phase.FINISHED -> Unit
+            }
         }
 
-        // The answer panel stays at the bottom of the screen, above the keyboard.
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-        when (state.phase) {
-            Phase.ASKING -> {
-                if (settings.answerByChoice) {
+        // The answer panel at the bottom: typing, the four names, or the four pictures (reverse mode).
+        if (state.phase == Phase.ASKING) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (settings.reverseMode) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        reverseTiles.chunked(2).forEach { pair ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                pair.forEach { (option, path) ->
+                                    ImageTile(
+                                        path = path,
+                                        enabled = option.id !in tried,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = { pick(option) },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else if (settings.answerByChoice) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -233,56 +342,7 @@ fun GameScreen(
                     )
                     BigButton(text = stringResource(R.string.check), onClick = { submitTyped() })
                 }
-
-                if (state.hintLevel > 0) {
-                    val hint = if (state.hintLevel == 2) Hints.firstAndLast(displayName) else Hints.firstLetter(displayName)
-                    Text(
-                        text = stringResource(R.string.hint_label, hint),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-                if (state.wrong > 0) {
-                    Text(
-                        text = stringResource(R.string.wrong_try),
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                    )
-                }
             }
-
-            Phase.SOLVED -> {
-                Box(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Confetti(modifier = Modifier.matchParentSize())
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        BigCheck()
-                        Text(
-                            text = stringResource(R.string.correct_banner),
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(displayName, style = MaterialTheme.typography.titleLarge)
-                    }
-                }
-                BigButton(text = stringResource(nextLabel), onClick = { advance() })
-            }
-
-            Phase.REVEALED -> {
-                Text(
-                    text = stringResource(R.string.answer_was, displayName),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center,
-                )
-                BigButton(text = stringResource(nextLabel), onClick = { advance() })
-            }
-
-            Phase.FINISHED -> Unit
-        }
         }
     }
 
@@ -305,8 +365,51 @@ fun GameScreen(
     }
 }
 
+/** Waiting time before automatic mode moves on to the next item. */
+private const val AUTO_NEXT_DELAY_MS = 4000L
+
+/** A picture the player can tap in reverse mode. */
 @Composable
-private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit) {
+private fun ImageTile(path: String?, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val bitmap = rememberAsset(path).value
+    Box(
+        modifier = modifier
+            .heightIn(min = 140.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White)
+            .border(3.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bitmap != null) {
+            Image(bitmap = bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
+        }
+    }
+}
+
+/** The hint, in a clear box in the middle of the screen. */
+@Composable
+private fun HintBlock(text: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit, onTap: () -> Unit) {
     val slots = paths.size.coerceAtLeast(1)
     val bitmap = rememberAsset(paths.getOrNull(page)).value
     var dragged by remember { mutableFloatStateOf(0f) }
@@ -330,6 +433,7 @@ private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit)
                     .height(300.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
+                    .clickable(onClick = onTap)
                     .pointerInput(page, slots) {
                         detectHorizontalDragGestures(
                             onDragStart = { dragged = 0f },

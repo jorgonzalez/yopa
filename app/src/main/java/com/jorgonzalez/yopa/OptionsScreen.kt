@@ -98,6 +98,9 @@ fun OptionsScreen(
         SwitchRow(stringResource(R.string.settings_sound), settings.sound, settings::updateSound)
         SwitchRow(stringResource(R.string.settings_haptics), settings.haptics, settings::updateHaptics)
         SwitchRow(stringResource(R.string.settings_advanced), settings.advancedMode, settings::updateAdvancedMode)
+        SwitchRow(stringResource(R.string.settings_auto_next), settings.autoNext, settings::updateAutoNext)
+        SwitchRow(stringResource(R.string.settings_reverse), settings.reverseMode, settings::updateReverseMode)
+        SwitchRow(stringResource(R.string.settings_hint_button), settings.hintButton, settings::updateHintButton)
         if (settings.advancedMode) {
             OutlinedButton(
                 onClick = onChooseItems,

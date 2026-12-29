@@ -6,6 +6,19 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Options: automatic next (moves on a few seconds after each success or reveal), reverse mode
+  (the name is shown and the player taps the picture), and an always-visible hint button.
+- Blueberries (arándanos) and raspberries (frambuesas).
+
+### Changed
+
+- The screen stays on during a game.
+- Tapping the picture shows the next picture (and starts again after the last one).
+- Hints appear in a clear box in the middle of the screen.
+- Success and the Next button are in the middle of the screen, not at the bottom.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added

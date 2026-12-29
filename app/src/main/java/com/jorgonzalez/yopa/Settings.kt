@@ -42,6 +42,18 @@ class Settings(context: Context) {
     var advancedMode by mutableStateOf(prefs.getBoolean(KEY_ADVANCED, false))
         private set
 
+    /** Move on by itself a few seconds after a success or a reveal. */
+    var autoNext by mutableStateOf(prefs.getBoolean(KEY_AUTO_NEXT, false))
+        private set
+
+    /** Show the name and let the player tap the picture, instead of naming the picture. */
+    var reverseMode by mutableStateOf(prefs.getBoolean(KEY_REVERSE, false))
+        private set
+
+    /** Always show a hint button, which gives the first letter and then the first and last letter. */
+    var hintButton by mutableStateOf(prefs.getBoolean(KEY_HINT_BUTTON, false))
+        private set
+
     /** Ids of items the player has switched off. They never appear in a game. */
     var hiddenItems by mutableStateOf(prefs.getStringSet(KEY_HIDDEN, emptySet()).orEmpty().toSet())
         private set
@@ -76,6 +88,21 @@ class Settings(context: Context) {
         haptics = enabled
     }
 
+    fun updateAutoNext(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_AUTO_NEXT, enabled) }
+        autoNext = enabled
+    }
+
+    fun updateReverseMode(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_REVERSE, enabled) }
+        reverseMode = enabled
+    }
+
+    fun updateHintButton(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_HINT_BUTTON, enabled) }
+        hintButton = enabled
+    }
+
     fun updateAdvancedMode(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_ADVANCED, enabled) }
         advancedMode = enabled
@@ -102,6 +129,9 @@ class Settings(context: Context) {
         private const val KEY_SOUND = "sound"
         private const val KEY_HAPTICS = "haptics"
         private const val KEY_ADVANCED = "advanced_mode"
+        private const val KEY_AUTO_NEXT = "auto_next"
+        private const val KEY_REVERSE = "reverse_mode"
+        private const val KEY_HINT_BUTTON = "hint_button"
         private const val KEY_HIDDEN = "hidden_items"
 
         /** The device language when the app supports it, otherwise English. */
