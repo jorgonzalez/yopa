@@ -104,6 +104,8 @@ object Catalog {
         item("lemon", "fruits", "limón", "lemon", "citron", "Zitrone", "sitruuna", "limone", "limão", "lămâie"),
         item("peach", "fruits", "melocotón", "peach", "pêche", "Pfirsich", "persikka", "pesca", "pêssego", "piersică"),
         item("cherry", "fruits", "cereza", "cherry", "cerise", "Kirsche", "kirsikka", "ciliegia", "cereja", "cireașă"),
+        item("blueberry", "fruits", "arándanos", "blueberries", "myrtilles", "Blaubeeren", "mustikat", "mirtilli", "mirtilos", "afine"),
+        item("raspberry", "fruits", "frambuesas", "raspberries", "framboises", "Himbeeren", "vadelmat", "lamponi", "framboesas", "zmeură"),
         item("watermelon", "fruits", "sandía", "watermelon", "pastèque", "Wassermelone", "vesimeloni", "anguria", "melancia", "pepene verde"),
 
         item("pineapple", "fruits", "piña", "pineapple", "ananas", "Ananas", "ananas", "ananas", "ananás", "ananas"),

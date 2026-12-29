@@ -26,6 +26,11 @@
     <string name="correct_banner">Bravo !</string>
     <string name="next">Suivant</string>
     <string name="finish_round">Terminer</string>
+    <string name="settings_auto_next">Suivant automatique</string>
+    <string name="settings_reverse">Mode inverse : trouver l\'image</string>
+    <string name="settings_hint_button">Bouton d\'indice toujours visible</string>
+    <string name="reverse_question">Trouve l\'image de :</string>
+    <string name="hint_button">Indice</string>
     <string name="answer_was">La réponse était : %1$s</string>
     <string name="prev_image">Photo précédente</string>
     <string name="next_image">Photo suivante</string>

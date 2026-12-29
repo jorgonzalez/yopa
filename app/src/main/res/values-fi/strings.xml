@@ -26,6 +26,11 @@
     <string name="correct_banner">Oikein!</string>
     <string name="next">Seuraava</string>
     <string name="finish_round">Valmis</string>
+    <string name="settings_auto_next">Automaattinen eteneminen</string>
+    <string name="settings_reverse">Käänteinen tila: etsi kuva</string>
+    <string name="settings_hint_button">Näytä vihjepainike aina</string>
+    <string name="reverse_question">Etsi kuva:</string>
+    <string name="hint_button">Vihje</string>
     <string name="answer_was">Oikea vastaus oli: %1$s</string>
     <string name="prev_image">Edellinen kuva</string>
     <string name="next_image">Seuraava kuva</string>

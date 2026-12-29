@@ -26,6 +26,11 @@
     <string name="correct_banner">Correct!</string>
     <string name="next">Next</string>
     <string name="finish_round">Finish</string>
+    <string name="settings_auto_next">Automatic next</string>
+    <string name="settings_reverse">Reverse mode: find the picture</string>
+    <string name="settings_hint_button">Always show a hint button</string>
+    <string name="reverse_question">Find the picture of:</string>
+    <string name="hint_button">Hint</string>
     <string name="answer_was">The answer was: %1$s</string>
     <string name="prev_image">Previous picture</string>
     <string name="next_image">Next picture</string>
