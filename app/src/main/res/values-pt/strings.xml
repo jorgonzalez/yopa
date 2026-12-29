@@ -25,6 +25,7 @@
     <string name="hint_label">Dica: %1$s</string>
     <string name="correct_banner">Correto!</string>
     <string name="next">Seguinte</string>
+    <string name="finish_round">Terminar</string>
     <string name="answer_was">A resposta era: %1$s</string>
     <string name="prev_image">Foto anterior</string>
     <string name="next_image">Foto seguinte</string>

@@ -25,6 +25,7 @@
     <string name="hint_label">Indice : %1$s</string>
     <string name="correct_banner">Bravo !</string>
     <string name="next">Suivant</string>
+    <string name="finish_round">Terminer</string>
     <string name="answer_was">La réponse était : %1$s</string>
     <string name="prev_image">Photo précédente</string>
     <string name="next_image">Photo suivante</string>
