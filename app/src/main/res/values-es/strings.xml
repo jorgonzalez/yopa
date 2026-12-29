@@ -14,6 +14,7 @@
     <string name="settings_haptics">Vibración</string>
     <string name="settings_advanced">Modo avanzado</string>
     <string name="choose_items">Elegir elementos</string>
+    <string name="credits">Créditos</string>
     <string name="back_to_options">Volver a opciones</string>
     <string name="items_hint">Desactiva los elementos que no quieres ver. Los desactivados no aparecen en ningún juego.</string>
     <string name="game_question">¿Cómo se llama?</string>

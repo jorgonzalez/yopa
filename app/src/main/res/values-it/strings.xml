@@ -14,6 +14,7 @@
     <string name="settings_haptics">Vibrazione</string>
     <string name="settings_advanced">Modalità avanzata</string>
     <string name="choose_items">Scegli gli elementi</string>
+    <string name="credits">Crediti</string>
     <string name="back_to_options">Torna alle opzioni</string>
     <string name="items_hint">Disattiva gli elementi che non vuoi vedere. Quelli disattivati non compaiono mai nel gioco.</string>
     <string name="game_question">Come si chiama?</string>

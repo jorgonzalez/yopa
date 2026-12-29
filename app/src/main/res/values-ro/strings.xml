@@ -14,6 +14,7 @@
     <string name="settings_haptics">Vibrații</string>
     <string name="settings_advanced">Mod avansat</string>
     <string name="choose_items">Alege elementele</string>
+    <string name="credits">Credite</string>
     <string name="back_to_options">Înapoi la opțiuni</string>
     <string name="items_hint">Dezactivează elementele pe care nu vrei să le vezi. Cele dezactivate nu apar în joc.</string>
     <string name="game_question">Cum se numește?</string>
