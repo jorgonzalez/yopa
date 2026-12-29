@@ -374,6 +374,9 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/female_bragas_3.webp` | pexels-karola-g-7282009_underwear_woman | Pexels contributor (Karola G) | Pexels licence (no attribution required) | pexels.com |
 
 | `photos/male_camiseta_interior_3.webp` | pexels-sharon-snider-2339082-15072827_underwear_shirt | Pexels contributor (Sharon Snider) | Pexels licence (no attribution required) | pexels.com |
+| `fruits_blueberry_3.webp` | Blueberries | Oven Fresh, USDA Agricultural Research Service | Public domain | <https://commons.wikimedia.org/wiki/File:Blueberries.jpg> |
+| `fruits_raspberry_3.webp` | Raspberry - whole (Rubus idaeus) | Ivar Leidus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:Raspberry_-_whole_(Rubus_idaeus).jpg> |
+
 
 ## Illustrations (`images/`)
 

@@ -20,6 +20,7 @@ object Pictures {
 
     /** Asset paths of the photos for one item that exist, in order. */
     fun itemPaths(context: Context, item: Item): List<String> {
+        if (CustomContent.isOwn(item.id)) return CustomContent.photoPaths(item.category, item.id)
         val listed = PICTURE_DIRS.associateWith { dir -> context.assets.list(dir)?.toSet().orEmpty() }
         return (1..SLOTS).mapNotNull { slot ->
             val file = "${item.category}_${item.id}_$slot.webp"
@@ -51,7 +52,11 @@ fun rememberAsset(path: String?): State<ImageBitmap?> {
         } else {
             withContext(Dispatchers.IO) {
                 runCatching {
-                    context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+                    if (path.startsWith(CustomContent.FILE_PREFIX)) {
+                        BitmapFactory.decodeFile(path.removePrefix(CustomContent.FILE_PREFIX))?.asImageBitmap()
+                    } else {
+                        context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+                    }
                 }.getOrNull()
             }
         }

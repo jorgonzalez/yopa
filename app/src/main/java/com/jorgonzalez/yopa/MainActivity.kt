@@ -21,6 +21,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         GameSounds.init(applicationContext)
+        Speech.init(applicationContext)
+        CustomContent.init(applicationContext)
         val settings = Settings(this)
         setContent {
             YopaApp(settings = settings, onLanguageChanged = { recreate() })
