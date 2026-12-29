@@ -6,7 +6,7 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
-## [3.0.0] - 2026-12-28
+## [0.3.0] - 2026-12-29
 
 ### Added
 
