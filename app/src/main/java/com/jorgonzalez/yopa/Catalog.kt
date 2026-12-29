@@ -43,7 +43,7 @@ object Catalog {
         "broccoli" to mapOf("es" to listOf("brocoli")),
     )
 
-    val categories: List<Category> = listOf(
+    private val builtinCategories: List<Category> = listOf(
         Category("male", "👔", names("Ropa de hombre", "Men's clothing", "Vêtements pour hommes", "Herrenkleidung", "Miesten vaatteet", "Abbigliamento da uomo", "Roupa de homem", "Îmbrăcăminte bărbați")),
         Category("female", "👗", names("Ropa de mujer", "Women's clothing", "Vêtements pour femmes", "Damenkleidung", "Naisten vaatteet", "Abbigliamento da donna", "Roupa de mulher", "Îmbrăcăminte femei")),
         Category("fruits", "🍎", names("Frutas", "Fruits", "Fruits", "Obst", "Hedelmät", "Frutta", "Frutas", "Fructe")),
@@ -56,7 +56,7 @@ object Catalog {
         Category(MIX, "🎲", names("Mezcla", "Mix", "Mélange", "Mix", "Sekoitus", "Misto", "Mistura", "Amestec")),
     )
 
-    val items: List<Item> = listOf(
+    private val builtinItems: List<Item> = listOf(
         // Men's clothing
         item("shirt", "male", "camisa", "shirt", "chemise", "Hemd", "paita", "camicia", "camisa", "cămașă"),
         item("trousers", "male", "pantalón", "trousers", "pantalon", "Hose", "housut", "pantaloni", "calças", "pantaloni"),
@@ -212,6 +212,18 @@ object Catalog {
         item("goose", "animals", "ganso", "goose", "oie", "Gans", "hanhi", "oca", "ganso", "gâscă"),
     )
 
+    /** Built-in topics, then the topics the player made. */
+    val categories: List<Category>
+        get() = builtinCategories + CustomContent.topics.map { topic: OwnTopic ->
+            Category(topic.id, topic.emoji, CustomContent.LANGUAGES_ALL.associateWith { topic.name })
+        }
+
+    /** Built-in items, then the items the player made. */
+    val items: List<Item>
+        get() = builtinItems + CustomContent.items.map { item: OwnItem ->
+            Item(item.id, item.topic, CustomContent.LANGUAGES_ALL.associateWith { item.name })
+        }
+
     fun itemsIn(categoryId: String): List<Item> =
         if (categoryId == MIX) items else items.filter { it.category == categoryId }
 
@@ -225,7 +237,7 @@ object Catalog {
 
     /** Every answer the player may give for [item] in [lang]: the name plus its synonyms. */
     fun acceptedAnswers(item: Item, lang: String): List<String> =
-        listOf(itemName(item, lang)) + SYNONYMS[item.id]?.get(lang).orEmpty()
+        listOf(itemName(item, lang)) + SYNONYMS[item.id]?.get(lang).orEmpty() + CustomContent.synonymsOf(item.id)
 
     private fun names(
         es: String, en: String, fr: String, de: String,
