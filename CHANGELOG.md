@@ -6,19 +6,11 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Credits screen (Options): who made each picture and under which licence.
-
-### Changed
-
-- Shoes: the first (female) pictogram is removed.
-- Plum: the cluster-of-fruit picture is removed.
-
-## [3.0.0] - 2026-12-28
+## [0.3.0] - 2026-12-29
 
 ### Added
 
+- Credits screen (Options): who made each picture and under which licence, with links.
 - Items: calzoncillo (underpants), camiseta interior (undershirt) and bragas (knickers),
   with ARASAAC pictograms and photos.
 - Oil: an "oil" (aceite) item that uses the olive oil pictures. Olive oil and sunflower oil
@@ -27,6 +19,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ### Changed
 
+- Shoes: the first (female) pictogram is removed.
+- Plum: the cluster-of-fruit picture is removed.
 - Spanish: "chubasquero" is accepted for raincoat (impermeable).
 - Belt, male pajamas, jacket, hat, socks, sweater, tie, shoes, raincoat, coat and shirt have
   one or two photos each, as chosen by the project owner.
