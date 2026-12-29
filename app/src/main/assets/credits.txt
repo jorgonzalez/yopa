@@ -66,6 +66,8 @@ Changes: each pictogram was placed on a white background and resized to 1024 pix
 - female_skirt_1.webp · https://arasaac.org/pictograms/2391
 - female_slippers_1.webp · https://arasaac.org/pictograms/2620
 - female_slippers_2.webp · https://arasaac.org/pictograms/24230
+- fruits_blueberry_1.webp · https://arasaac.org/pictograms/13034
+- fruits_raspberry_1.webp · https://arasaac.org/pictograms/13084
 - fruits_apple_1.webp · https://arasaac.org/pictograms/2462
 - fruits_apple_2.webp · https://arasaac.org/pictograms/13645
 - fruits_banana_1.webp · https://arasaac.org/pictograms/2530
@@ -318,6 +320,8 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 - photos/male_calzoncillo_3.webp · pexels-armin-rimoldi-5301656_imderwear_,man · Pexels contributor (Armin Rimoldi) · Pexels licence (no attribution required) · pexels.com
 - photos/female_bragas_3.webp · pexels-karola-g-7282009_underwear_woman · Pexels contributor (Karola G) · Pexels licence (no attribution required) · pexels.com
 - photos/male_camiseta_interior_3.webp · pexels-sharon-snider-2339082-15072827_underwear_shirt · Pexels contributor (Sharon Snider) · Pexels licence (no attribution required) · pexels.com
+- fruits_blueberry_3.webp · Blueberries · Oven Fresh, USDA Agricultural Research Service · Public domain · https://commons.wikimedia.org/wiki/File:Blueberries.jpg
+- fruits_raspberry_3.webp · Raspberry - whole (Rubus idaeus) · Ivar Leidus · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized · https://commons.wikimedia.org/wiki/File:Raspberry_-_whole_(Rubus_idaeus).jpg
 
 ## Illustrations (images/)
 The vegetable illustrations were replaced by ARASAAC pictograms and removed from the app.

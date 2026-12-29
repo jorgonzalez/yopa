@@ -8,10 +8,12 @@ impairment: large text and buttons, high contrast, no timers, and gentle hints
 instead of penalties.
 
 - **Topics:** men's and women's clothing, fruits, vegetables, legumes, liquids,
-  kitchen appliances, means of transport, animals, and a mixed run.
+  kitchen appliances, means of transport, animals, and a mixed run. In advanced mode you can also
+  add your own topics and items, with up to four pictures each.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
-- **Answering:** type the name, or pick it from four names.
+- **Answering:** type the name, pick it from four names, or pick it from four pictures.
+  Names can be read aloud with the phone's voice.
 - **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.
 
 ## Screenshots
@@ -20,7 +22,7 @@ instead of penalties.
 | --- | --- | --- |
 | ![Main screen](docs/screenshots/main.png) | ![Game](docs/screenshots/game.png) | ![Options](docs/screenshots/options.png) |
 
-Status: version 0.3.0. See [CHANGELOG.md](CHANGELOG.md).
+Status: version 0.5.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -112,11 +114,14 @@ Run the tests before each commit that changes code.
 | `MainActivity.kt` | Starts the app and applies the chosen language |
 | `App.kt` | Navigation between screens, theme, shared buttons |
 | `MainScreen.kt`, `OptionsScreen.kt`, `GameScreen.kt`, `SummaryScreen.kt` | The main screens |
-| `ItemPickerScreen.kt` | Advanced mode: switch items off (opened from Options) |
+| `ItemPickerScreen.kt` | Advanced mode: switch items and whole sections off (opened from Options) |
+| `OwnContentScreen.kt` | Advanced mode: add and edit your own topics, items and pictures |
+| `CustomContent.kt` | Saves your own topics, items and pictures in the app's private storage |
+| `Speech.kt` | Reads names aloud with the phone's text-to-speech voice |
 | `GameLogic.kt` | Run state, hint levels, run building, four-choice options |
 | `Answers.kt` | Answer checking and hint text |
 | `Catalog.kt` | Categories, items, translations, synonyms |
-| `Settings.kt` | Saved settings, advanced mode and hidden items (SharedPreferences) |
+| `Settings.kt` | Saved settings, advanced mode, hidden items and sections (SharedPreferences) |
 | `Pictures.kt` | Loading photos from the assets |
 
 ## License
