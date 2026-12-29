@@ -101,11 +101,9 @@ fun GameScreen(
     var tried by remember(state.index) { mutableStateOf(emptySet<String>()) }
 
     fun answer(correct: Boolean) {
-        val lastItem = state.index == state.items.size - 1
         state = state.attempt(correct)
         if (correct) {
-            // The last item of a round plays the fanfare when the round ends instead.
-            if (settings.sound && !lastItem) GameSounds.playSuccess()
+            if (settings.sound) GameSounds.playSuccess()
             if (settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         } else if (settings.haptics) {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
