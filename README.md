@@ -12,9 +12,15 @@ instead of penalties.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
 - **Answering:** type the name, or pick it from four names.
-- **Offline:** no ads, no purchases, no external links, no network permission.
+- **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.
 
-Status: first version (0.1.0). See [CHANGELOG.md](CHANGELOG.md).
+## Screenshots
+
+| Main screen | Game | Options |
+| --- | --- | --- |
+| ![Main screen](docs/screenshots/main.png) | ![Game](docs/screenshots/game.png) | ![Options](docs/screenshots/options.png) |
+
+Status: version 0.3.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
