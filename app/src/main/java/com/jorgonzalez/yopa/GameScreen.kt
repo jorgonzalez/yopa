@@ -1,7 +1,5 @@
 package com.jorgonzalez.yopa
 
-import android.media.AudioAttributes
-import android.media.SoundPool
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -83,20 +81,6 @@ fun GameScreen(
     val context = LocalContext.current
     val lang = settings.language
     val haptic = LocalHapticFeedback.current
-    val soundPool = remember {
-        SoundPool.Builder()
-            .setMaxStreams(2)
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build(),
-            )
-            .build()
-    }
-    val successSound = remember { soundPool.load(context, R.raw.sfx_success, 1) }
-    val fanfareSound = remember { soundPool.load(context, R.raw.sfx_fanfare, 1) }
-    DisposableEffect(Unit) { onDispose { soundPool.release() } }
 
     var state by remember(categoryId) {
         mutableStateOf(GameState(RunBuilder.pick(settings.visibleItems(categoryId), settings.itemsPerGame)))
@@ -121,7 +105,7 @@ fun GameScreen(
         state = state.attempt(correct)
         if (correct) {
             // The last item of a round plays the fanfare when the round ends instead.
-            if (settings.sound && !lastItem) soundPool.play(successSound, 1f, 1f, 1, 0, 1f)
+            if (settings.sound && !lastItem) GameSounds.playSuccess()
             if (settings.haptics) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         } else if (settings.haptics) {
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -147,7 +131,7 @@ fun GameScreen(
         val next = state.next()
         state = next
         if (next.phase == Phase.FINISHED) {
-            if (settings.sound) soundPool.play(fanfareSound, 1f, 1f, 1, 0, 1f)
+            if (settings.sound) GameSounds.playFanfare()
             onFinished(next.correct, next.items.size)
         }
     }
