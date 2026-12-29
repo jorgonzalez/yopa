@@ -127,6 +127,9 @@ fun GameScreen(
         }
     }
 
+    // On the last item the button finishes the round instead of going to a next item.
+    val nextLabel = if (state.index == state.items.size - 1) R.string.finish_round else R.string.next
+
     fun advance() {
         val next = state.next()
         state = next
@@ -267,7 +270,7 @@ fun GameScreen(
                         Text(displayName, style = MaterialTheme.typography.titleLarge)
                     }
                 }
-                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+                BigButton(text = stringResource(nextLabel), onClick = { advance() })
             }
 
             Phase.REVEALED -> {
@@ -277,7 +280,7 @@ fun GameScreen(
                     color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Center,
                 )
-                BigButton(text = stringResource(R.string.next), onClick = { advance() })
+                BigButton(text = stringResource(nextLabel), onClick = { advance() })
             }
 
             Phase.FINISHED -> Unit

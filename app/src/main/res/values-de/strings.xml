@@ -25,6 +25,7 @@
     <string name="hint_label">Tipp: %1$s</string>
     <string name="correct_banner">Richtig!</string>
     <string name="next">Weiter</string>
+    <string name="finish_round">Fertig</string>
     <string name="answer_was">Die Antwort war: %1$s</string>
     <string name="prev_image">Vorheriges Bild</string>
     <string name="next_image">Nächstes Bild</string>
