@@ -6,6 +6,15 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Credits screen (Options): who made each picture and under which licence.
+
+### Changed
+
+- Shoes: the first (female) pictogram is removed.
+- Plum: the cluster-of-fruit picture is removed.
+
 ## [3.0.0] - 2026-12-28
 
 ### Added

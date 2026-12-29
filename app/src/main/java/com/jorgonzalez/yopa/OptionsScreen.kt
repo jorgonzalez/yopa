@@ -35,6 +35,7 @@ fun OptionsScreen(
     onBack: () -> Unit,
     onLanguageChanged: () -> Unit,
     onChooseItems: () -> Unit,
+    onCredits: () -> Unit,
 ) {
     val lang = settings.language
     Column(
@@ -107,6 +108,13 @@ fun OptionsScreen(
         }
 
         Spacer(Modifier.height(24.dp))
+
+        OutlinedButton(
+            onClick = onCredits,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 64.dp),
+        ) {
+            Text(stringResource(R.string.credits), style = MaterialTheme.typography.bodyLarge)
+        }
 
         // Which version this is, as in yohunt: app name, version name and build number.
         val context = LocalContext.current
