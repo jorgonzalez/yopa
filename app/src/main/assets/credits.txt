@@ -2,8 +2,8 @@ The code in this repository is licensed under GPL-3.0 (see LICENSE).
 The images are not GPL-3.0. Each folder under app/src/main/assets/images/ has its own licence file, and the author or source of each image is named here.
 
 ## Pictograms: ARASAAC (images/arasaac/)
-Created for ARASAAC (https://arasaac.org/), a project of the Government of Aragon (Spain). Licensed CC BY-NC-SA 4.0: non-commercial use only, attribution required, and derivatives under the same licence. See images/arasaac/LICENSE.txt.
-Each file is {category}_{item}_1.webp. The ARASAAC pictogram id is given below so each can be credited (https://arasaac.org/pictograms/{id}).
+Created by ARASAAC (https://arasaac.org/), a project of the Government of Aragon (Spain). Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, attribution required, and derivatives under the same licence. See images/arasaac/LICENSE.txt.
+Changes: each pictogram was placed on a white background and resized to 1024 pixels. Each file is {category}_{item}_1.webp. The ARASAAC pictogram id is given below so each can be credited (https://arasaac.org/pictograms/{id}).
 - animals_bird_1.webp · https://arasaac.org/pictograms/2490
 - animals_bird_2.webp · https://arasaac.org/pictograms/6923
 - animals_bull_1.webp · https://arasaac.org/pictograms/2595
@@ -177,7 +177,7 @@ Each file is {category}_{item}_1.webp. The ARASAAC pictogram id is given below s
 - vegetables_tomato_1.webp · https://arasaac.org/pictograms/2594
 - appliances_stove_1.webp · https://arasaac.org/pictograms/2341
 - appliances_cooker_hood_1.webp · https://arasaac.org/pictograms/26077
-- transport_subway_1.webp · Twemoji metro emoji 🚇 (Twitter), CC BY 4.0, https://github.com/jdecked/twemoji
+- transport_subway_1.webp · Twemoji metro emoji 🚇 (Twitter), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://github.com/jdecked/twemoji, resized
 - fruits_mandarin_1.webp · https://arasaac.org/pictograms/11298
 
 ## Icons (images/icons/)
@@ -191,10 +191,10 @@ Not ARASAAC and not GPL-3.0. Attribution required.
 
 ## Photographs (images/photos/)
 Photos with their own licences, listed below. Pexels and Pixabay photos are under their own licences, which allow free use without attribution; the author name is given where the file name includes it. Attribution is shown in the app's attribution screen.
-- photos/male_jacket_3.webp · Easton Men's Baseball Sport Jacket · warrantedarrest · CC BY 2.0 · https://www.flickr.com/photos/90235707@N00/75860910
-- photos/male_tie_3.webp · 40+39 Tie · bark · CC BY 2.0 · https://www.flickr.com/photos/49503168860@N01/4171183856
-- photos/male_socks_3.webp · Socks · milele · CC BY 2.0 · https://www.flickr.com/photos/48744022@N00/7393632874
-- photos/male_sweater_3.webp · Kris's New Lopi Sweater · LollyKnit · CC BY 2.0 · https://www.flickr.com/photos/96466040@N00/347924509
+- photos/male_jacket_3.webp · Easton Men's Baseball Sport Jacket · warrantedarrest · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and resized · https://www.flickr.com/photos/90235707@N00/75860910
+- photos/male_tie_3.webp · 40+39 Tie · bark · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and resized · https://www.flickr.com/photos/49503168860@N01/4171183856
+- photos/male_socks_3.webp · Socks · milele · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and resized · https://www.flickr.com/photos/48744022@N00/7393632874
+- photos/male_sweater_3.webp · Kris's New Lopi Sweater · LollyKnit · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and resized · https://www.flickr.com/photos/96466040@N00/347924509
 - photos/male_hat_3.webp · irina_kukuts-straw-hat-6380330_1920 · irina_kukuts · Pexels or Pixabay licence (no attribution required) · pixabay.com
 - photos/male_shoes_4.webp · tylermike525-oxford-6078993_1920 · tylermike525 · Pexels or Pixabay licence (no attribution required) · pixabay.com
 - photos/male_belt_4.webp · ralphs_fotos-belt-2735438_1920 · ralphs_fotos · Pexels or Pixabay licence (no attribution required) · pixabay.com
@@ -307,7 +307,7 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 - photos/vegetables_cabbage_3.webp · pexels-zacharie-dusingizimana-2157421831-34973888_cabbage · Pexels contributor · Pexels licence (no attribution required) · pexels.com
 - photos/vegetables_onion_3.webp · pexels-magda-ehlers-pexels-4163411_onion · Pexels contributor (Magda Ehlers) · Pexels licence (no attribution required) · pexels.com
 - photos/male_trousers_3.webp · pexels-cottonbro-7716960_trousers · Pexels contributor (cottonbro studio) · Pexels licence (no attribution required) · pexels.com
-- photos/female_stockings_3.webp · 10 Denier Stockings · ptxdview · CC BY 2.0 · https://www.flickr.com/photos/30708162@N04/5601722994
+- photos/female_stockings_3.webp · 10 Denier Stockings · ptxdview · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and resized · https://www.flickr.com/photos/30708162@N04/5601722994
 - photos/animals_rabbit_3.webp · martadorotamagdalena-bunny-9423909_1920_rabbit · martadorotamagdalena · Pixabay licence (no attribution required) · pixabay.com
 - photos/animals_hamster_3.webp · mordilla-net-hamster-3161014_1920_hamster · mordilla-net · Pixabay licence (no attribution required) · pixabay.com
 - photos/liquids_coffee_3.webp · shixugang-coffee-563797_1920_cafe · shixugang · Pixabay licence (no attribution required) · pixabay.com

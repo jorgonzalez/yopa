@@ -76,6 +76,8 @@ fun CreditsScreen(onBack: () -> Unit) {
                 )
             }
         }
-        Text("", modifier = Modifier.padding(bottom = 32.dp))
+        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 16.dp, bottom = 32.dp)) {
+            Text("← " + stringResource(R.string.back_to_options), style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
