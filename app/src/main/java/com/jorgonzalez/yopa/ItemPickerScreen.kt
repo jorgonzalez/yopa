@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 fun ItemPickerScreen(settings: Settings, onBack: () -> Unit) {
     val lang = settings.language
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
     ) {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 64.dp)) {
             Text("← " + stringResource(R.string.back_to_options), style = MaterialTheme.typography.labelLarge)
@@ -35,6 +35,11 @@ fun ItemPickerScreen(settings: Settings, onBack: () -> Unit) {
         Catalog.categories.filter { it.id != Catalog.MIX }.forEach { category ->
             Spacer(Modifier.height(32.dp))
             SectionTitle(Catalog.categoryName(category, lang))
+            SwitchRow(
+                label = stringResource(R.string.settings_show_section),
+                checked = category.id !in settings.hiddenTopics,
+                onChange = { on -> settings.updateTopicHidden(category.id, hidden = !on) },
+            )
             Spacer(Modifier.height(8.dp))
             Catalog.itemsIn(category.id).forEach { item ->
                 SwitchRow(

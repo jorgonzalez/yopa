@@ -48,7 +48,7 @@ fun CreditsScreen(onBack: () -> Unit) {
         context.assets.open("credits.txt").bufferedReader().use { it.readLines() }
     }
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
     ) {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 64.dp)) {
             Text("← " + stringResource(R.string.back_to_options), style = MaterialTheme.typography.labelLarge)

@@ -35,6 +35,7 @@ fun OptionsScreen(
     onBack: () -> Unit,
     onLanguageChanged: () -> Unit,
     onChooseItems: () -> Unit,
+    onEditOwn: () -> Unit,
     onCredits: () -> Unit,
 ) {
     val lang = settings.language
@@ -45,8 +46,15 @@ fun OptionsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 64.dp)) {
-            Text("← " + stringResource(R.string.back_to_main), style = MaterialTheme.typography.labelLarge)
+        // Back and Credits share the top row, with the same height and text style.
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 64.dp)) {
+                Text("← " + stringResource(R.string.back_to_main), style = MaterialTheme.typography.labelLarge)
+            }
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onCredits, modifier = Modifier.heightIn(min = 64.dp)) {
+                Text(stringResource(R.string.credits), style = MaterialTheme.typography.labelLarge)
+            }
         }
         Text(stringResource(R.string.options), style = MaterialTheme.typography.headlineMedium)
 
@@ -84,20 +92,28 @@ fun OptionsScreen(
         SectionTitle(stringResource(R.string.settings_answer))
         OptionBox(
             text = stringResource(R.string.answer_typing),
-            selected = !settings.answerByChoice,
-            onClick = { settings.updateAnswerByChoice(false) },
+            selected = settings.answerMode == AnswerMode.TYPE,
+            onClick = { settings.updateAnswerMode(AnswerMode.TYPE) },
         )
         OptionBox(
             text = stringResource(R.string.answer_choices),
-            selected = settings.answerByChoice,
-            onClick = { settings.updateAnswerByChoice(true) },
+            selected = settings.answerMode == AnswerMode.NAMES,
+            onClick = { settings.updateAnswerMode(AnswerMode.NAMES) },
+        )
+        OptionBox(
+            text = stringResource(R.string.answer_pictures),
+            selected = settings.answerMode == AnswerMode.PICTURES,
+            onClick = { settings.updateAnswerMode(AnswerMode.PICTURES) },
         )
 
         SectionTitle("")
         SwitchRow(stringResource(R.string.settings_dark), settings.darkMode, settings::updateDarkMode)
         SwitchRow(stringResource(R.string.settings_sound), settings.sound, settings::updateSound)
-        SwitchRow(stringResource(R.string.settings_haptics), settings.haptics, settings::updateHaptics)
         SwitchRow(stringResource(R.string.settings_advanced), settings.advancedMode, settings::updateAdvancedMode)
+        SwitchRow(stringResource(R.string.settings_auto_next), settings.autoNext, settings::updateAutoNext)
+        SwitchRow(stringResource(R.string.settings_hint_button), settings.hintButton, settings::updateHintButton)
+        SwitchRow(stringResource(R.string.settings_keep_screen), settings.keepScreenOn, settings::updateKeepScreenOn)
+        SwitchRow(stringResource(R.string.settings_speak), settings.speakNames, settings::updateSpeakNames)
         if (settings.advancedMode) {
             OutlinedButton(
                 onClick = onChooseItems,
@@ -105,16 +121,15 @@ fun OptionsScreen(
             ) {
                 Text(stringResource(R.string.choose_items), style = MaterialTheme.typography.bodyLarge)
             }
+            OutlinedButton(
+                onClick = onEditOwn,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+            ) {
+                Text(stringResource(R.string.settings_edit_own), style = MaterialTheme.typography.bodyLarge)
+            }
         }
 
         Spacer(Modifier.height(24.dp))
-
-        OutlinedButton(
-            onClick = onCredits,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 64.dp),
-        ) {
-            Text(stringResource(R.string.credits), style = MaterialTheme.typography.bodyLarge)
-        }
 
         // Which version this is, as in yohunt: app name, version name and build number.
         val context = LocalContext.current

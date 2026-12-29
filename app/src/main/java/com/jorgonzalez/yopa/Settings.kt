@@ -25,8 +25,22 @@ class Settings(context: Context) {
     )
         private set
 
-    /** false = type the name; true = pick from four names. */
-    var answerByChoice by mutableStateOf(prefs.getBoolean(KEY_CHOICES, false))
+    /** How the player answers: type the name, pick one of four names, or pick one of four pictures. */
+    var answerMode by mutableStateOf(
+        answerModeFrom(
+            stored = prefs.getString(KEY_ANSWER_MODE, null),
+            legacyReverse = prefs.getBoolean(KEY_REVERSE, false),
+            legacyChoice = prefs.getBoolean(KEY_CHOICES, false),
+        ),
+    )
+        private set
+
+    /** Show a button that reads the name aloud in the choose-from-four modes. */
+    var speakNames by mutableStateOf(prefs.getBoolean(KEY_SPEAK, true))
+        private set
+
+    /** Keep the screen on while a game is open, so it does not dim, turn off or lock mid-round. */
+    var keepScreenOn by mutableStateOf(prefs.getBoolean(KEY_KEEP_SCREEN, true))
         private set
 
     var darkMode by mutableStateOf(prefs.getBoolean(KEY_DARK, false))
@@ -35,11 +49,20 @@ class Settings(context: Context) {
     var sound by mutableStateOf(prefs.getBoolean(KEY_SOUND, false))
         private set
 
-    var haptics by mutableStateOf(prefs.getBoolean(KEY_HAPTICS, true))
-        private set
-
     /** Advanced mode shows the "Choose items" screen in Options. */
     var advancedMode by mutableStateOf(prefs.getBoolean(KEY_ADVANCED, false))
+        private set
+
+    /** Move on by itself a few seconds after a success or a reveal. */
+    var autoNext by mutableStateOf(prefs.getBoolean(KEY_AUTO_NEXT, false))
+        private set
+
+    /** Always show a hint button, which gives the first letter and then the first and last letter. */
+    var hintButton by mutableStateOf(prefs.getBoolean(KEY_HINT_BUTTON, false))
+        private set
+
+    /** Ids of topics the player has hidden as a whole. Their items never appear in a game. */
+    var hiddenTopics by mutableStateOf(prefs.getStringSet(KEY_HIDDEN_TOPICS, emptySet()).orEmpty().toSet())
         private set
 
     /** Ids of items the player has switched off. They never appear in a game. */
@@ -56,9 +79,19 @@ class Settings(context: Context) {
         itemsPerGame = count
     }
 
-    fun updateAnswerByChoice(enabled: Boolean) {
-        prefs.edit { putBoolean(KEY_CHOICES, enabled) }
-        answerByChoice = enabled
+    fun updateAnswerMode(mode: AnswerMode) {
+        prefs.edit { putString(KEY_ANSWER_MODE, mode.name) }
+        answerMode = mode
+    }
+
+    fun updateSpeakNames(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_SPEAK, enabled) }
+        speakNames = enabled
+    }
+
+    fun updateKeepScreenOn(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_KEEP_SCREEN, enabled) }
+        keepScreenOn = enabled
     }
 
     fun updateDarkMode(enabled: Boolean) {
@@ -71,14 +104,25 @@ class Settings(context: Context) {
         sound = enabled
     }
 
-    fun updateHaptics(enabled: Boolean) {
-        prefs.edit { putBoolean(KEY_HAPTICS, enabled) }
-        haptics = enabled
+    fun updateAutoNext(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_AUTO_NEXT, enabled) }
+        autoNext = enabled
+    }
+
+    fun updateHintButton(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_HINT_BUTTON, enabled) }
+        hintButton = enabled
     }
 
     fun updateAdvancedMode(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_ADVANCED, enabled) }
         advancedMode = enabled
+    }
+
+    fun updateTopicHidden(topicId: String, hidden: Boolean) {
+        val next = if (hidden) hiddenTopics + topicId else hiddenTopics - topicId
+        prefs.edit { putStringSet(KEY_HIDDEN_TOPICS, next) }
+        hiddenTopics = next
     }
 
     fun updateItemHidden(itemId: String, hidden: Boolean) {
@@ -89,7 +133,7 @@ class Settings(context: Context) {
 
     /** The items of a topic (or of all topics for MIX) that the player has not switched off. */
     fun visibleItems(categoryId: String): List<Item> =
-        Catalog.itemsIn(categoryId).filter { it.id !in hiddenItems }
+        Catalog.itemsIn(categoryId).filter { it.id !in hiddenItems && it.category !in hiddenTopics }
 
     companion object {
         const val DEFAULT_ITEMS = 10
@@ -100,12 +144,33 @@ class Settings(context: Context) {
         private const val KEY_CHOICES = "answer_by_choice"
         private const val KEY_DARK = "dark_mode"
         private const val KEY_SOUND = "sound"
-        private const val KEY_HAPTICS = "haptics"
         private const val KEY_ADVANCED = "advanced_mode"
+        private const val KEY_AUTO_NEXT = "auto_next"
+        private const val KEY_REVERSE = "reverse_mode"
+        private const val KEY_ANSWER_MODE = "answer_mode"
+        private const val KEY_KEEP_SCREEN = "keep_screen_on"
+        private const val KEY_SPEAK = "speak_names"
+        private const val KEY_HINT_BUTTON = "hint_button"
         private const val KEY_HIDDEN = "hidden_items"
+        private const val KEY_HIDDEN_TOPICS = "hidden_topics"
 
         /** The device language when the app supports it, otherwise English. */
         fun systemLanguage(): String =
             Locale.getDefault().language.takeIf { it in Catalog.LANGUAGES } ?: "en"
     }
 }
+
+/** The ways the player can answer a question. */
+enum class AnswerMode { TYPE, NAMES, PICTURES }
+
+/**
+ * The answer mode. Installs from before [AnswerMode] existed have no stored mode: they read the
+ * old reverse and choose-from-four switches instead (reverse took precedence, as it did in the game).
+ */
+fun answerModeFrom(stored: String?, legacyReverse: Boolean, legacyChoice: Boolean): AnswerMode =
+    AnswerMode.entries.firstOrNull { it.name == stored }
+        ?: when {
+            legacyReverse -> AnswerMode.PICTURES
+            legacyChoice -> AnswerMode.NAMES
+            else -> AnswerMode.TYPE
+        }

@@ -6,6 +6,40 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
+### Added
+
+- Advanced mode, "Edit my items": add your own topics and items, with an emoji for each topic, and up to
+  four pictures per item, taken with the camera or chosen from the gallery. Each item can also have
+  other names or plurals, which count as correct answers. Your own topics and items can be edited and
+  deleted, and deleting removes their pictures.
+- Advanced mode, "Choose items": hide a single item, or a whole section with its switch. Built-in topics
+  and items can only be hidden, not deleted.
+- Speech: a 🔊 button reads names aloud in the app language, in the choose-from-four modes. Each option
+  has its own speaker, and "Speak the names aloud" in Options turns them off. Tapping it after a success
+  or reveal adds one second to automatic next.
+- How to answer has three choices: type the name, choose from four names, or choose from four pictures
+  (the name is shown and the player taps the picture).
+- Options: automatic next (moves on four seconds after each success or reveal), an always-visible hint
+  button, and keep the screen on during a game (on by default).
+- Blueberries (arándanos) and raspberries (frambuesas).
+
+### Changed
+
+- Credits sits in the top row of Options, beside "Back to start", at the same height. Back buttons on
+  every screen are at the same height.
+- Own topics show a notice while they have fewer than four items, because a game needs four choices.
+- Tapping the picture shows the next picture (and starts again after the last one).
+- Hints appear in a clear box in the middle of the screen.
+- Success and the Next button are an overlay in the middle of the screen.
+- Automatic next moves on four seconds after each success or reveal.
+- Saving an own item shows a message and returns to its topic.
+
+### Removed
+
+- The vibration option.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
