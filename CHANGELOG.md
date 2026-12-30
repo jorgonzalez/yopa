@@ -6,6 +6,11 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation only: the README has a Download section that points to the Releases page,
+  and the screenshots show version 0.5.0.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added
