@@ -24,6 +24,17 @@ instead of penalties.
 
 Status: version 0.5.0. See [CHANGELOG.md](CHANGELOG.md).
 
+## Download
+
+Ready-made APKs are on the [Releases page](https://github.com/jorgonzalez/yopa/releases).
+Open the newest release and download the `yopa-<version>.apk` file attached to it.
+
+1. On the phone or tablet, open the downloaded file. Android may ask you to allow installs from
+   this source (your browser or file manager). Allow it, then install.
+2. Updates from a new release install over the old one and keep your settings and your own items.
+   A debug build made by Android Studio is signed with a different key, so it cannot be updated
+   this way: uninstall the app first, which deletes its saved data.
+
 ## Install
 
 ### Requirements
