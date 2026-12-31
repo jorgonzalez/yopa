@@ -166,6 +166,8 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        // Keeps a long label clear of the switch.
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

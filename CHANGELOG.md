@@ -6,6 +6,10 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Options: long labels no longer touch their switch.
+
 ## [0.6.0] - 2026-12-31
 
 ### Added
