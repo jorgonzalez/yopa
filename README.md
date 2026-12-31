@@ -13,7 +13,8 @@ instead of penalties.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
-  Names can be read aloud with the phone's voice.
+  Names can be read aloud with the phone's voice. With four pictures, a wrong tap names the picture that
+  was tapped; Options can turn this off.
 - **Guide:** a short guide explains the main screen and the first game each time the app is opened, or
   after 30 minutes away. Options can turn this off, and "Show the guide again" there runs the full guide.
 - **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.

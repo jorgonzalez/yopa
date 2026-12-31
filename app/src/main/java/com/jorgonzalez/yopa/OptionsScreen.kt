@@ -115,6 +115,7 @@ fun OptionsScreen(
         SwitchRow(stringResource(R.string.settings_hint_button), settings.hintButton, settings::updateHintButton)
         SwitchRow(stringResource(R.string.settings_keep_screen), settings.keepScreenOn, settings::updateKeepScreenOn)
         SwitchRow(stringResource(R.string.settings_speak), settings.speakNames, settings::updateSpeakNames)
+        SwitchRow(stringResource(R.string.settings_show_picked), settings.showPicked, settings::updateShowPicked)
         SwitchRow(stringResource(R.string.settings_repeat_tour), settings.repeatTour, settings::updateRepeatTour)
         if (settings.advancedMode) {
             OutlinedButton(

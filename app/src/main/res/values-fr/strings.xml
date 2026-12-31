@@ -30,6 +30,8 @@
     <string name="settings_hint_button">Bouton d\'indice toujours visible</string>
     <string name="settings_keep_screen">Garder l\'écran allumé pendant le jeu</string>
     <string name="settings_speak">Lire les noms à voix haute</string>
+    <string name="settings_show_picked">Indiquer l\'image choisie en cas d\'erreur</string>
+    <string name="you_picked">Tu as choisi : %1$s</string>
     <string name="reverse_question">Trouve l\'image de :</string>
     <string name="hint_button">Indice</string>
     <string name="answer_was">La réponse était : %1$s</string>

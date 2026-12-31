@@ -30,6 +30,8 @@
     <string name="settings_hint_button">Botão de dica sempre visível</string>
     <string name="settings_keep_screen">Manter o ecrã ligado durante o jogo</string>
     <string name="settings_speak">Ler os nomes em voz alta</string>
+    <string name="settings_show_picked">Mostrar que imagem foi escolhida ao errar</string>
+    <string name="you_picked">Escolheste: %1$s</string>
     <string name="reverse_question">Encontra a imagem de:</string>
     <string name="hint_button">Dica</string>
     <string name="answer_was">A resposta era: %1$s</string>

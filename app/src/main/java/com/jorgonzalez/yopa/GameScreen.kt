@@ -120,11 +120,28 @@ fun GameScreen(
         answer(correct)
     }
 
+    // Four pictures: the picture tapped by mistake, and whether its name is on screen right now.
+    var picked by remember(state.index) { mutableStateOf<Item?>(null) }
+    var pickedVisible by remember(state.index) { mutableStateOf(false) }
+    LaunchedEffect(picked) {
+        if (picked != null) {
+            pickedVisible = true
+            delay(PICKED_SHOWN_MS)
+            pickedVisible = false
+        }
+    }
+
     fun pick(option: Item) {
         if (option.id == item.id) {
             answer(true)
         } else {
             tried = tried + option.id
+            if (pictureAnswers && settings.showPicked) {
+                picked = option
+                if (settings.speakNames) {
+                    Speech.say(context.getString(R.string.you_picked, Catalog.itemName(option, lang)), lang)
+                }
+            }
             answer(false)
         }
     }
@@ -256,6 +273,13 @@ fun GameScreen(
                             textAlign = TextAlign.Center,
                         )
                     }
+                }
+            }
+
+            // Names the picture tapped by mistake. An overlay, so the pictures do not move.
+            picked?.takeIf { pickedVisible && state.phase == Phase.ASKING }?.let { option ->
+                Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+                    HintBlock(stringResource(R.string.you_picked, Catalog.itemName(option, lang)))
                 }
             }
 
@@ -402,6 +426,9 @@ fun GameScreen(
 /** Waiting time before automatic mode moves on to the next item. */
 private const val AUTO_NEXT_DELAY_MS = 4000L
 
+/** How long the name of a picture tapped by mistake stays on screen. */
+private const val PICKED_SHOWN_MS = 3000L
+
 /** Extra wait, after tapping "listen", before automatic mode moves on. */
 private const val LISTEN_EXTRA_MS = 1000L
 
@@ -465,7 +492,7 @@ private fun ReverseGrid(
     }
 }
 
-/** The hint, in a clear box in the middle of the screen. */
+/** The hint, or the name of a picture tapped by mistake, in a clear box. */
 @Composable
 private fun HintBlock(text: String) {
     Box(
