@@ -6,6 +6,12 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Statistics, opened from Options: for a week, month, quarter or year, how many questions were answered,
+  how many were right first time, and how many wrong tries each item took before the right answer. The
+  results are saved only on the device, starting with this version, and can only be viewed.
+
 ### Fixed
 
 - Choosing from four pictures: a wrong tap is now impossible to miss. A large card in the center repeats

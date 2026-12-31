@@ -83,4 +83,22 @@
     <string name="tour_answer_pictures">Apoi atinge imaginea care se potrivește cu numele.</string>
     <string name="tour_help_hints">Nu e nicio grabă. Dacă greșești, poți încerca din nou și vei primi indicii.</string>
     <string name="tour_help">Nu e nicio grabă. Dacă greșești, poți încerca din nou.</string>
+    <string name="stats_title">Statistici</string>
+    <string name="stats_week">Săptămână</string>
+    <string name="stats_month">Lună</string>
+    <string name="stats_quarter">Trimestru</string>
+    <string name="stats_year">An</string>
+    <string name="stats_earlier">Anterior</string>
+    <string name="stats_later">Următor</string>
+    <string name="stats_empty">Niciun joc în această perioadă.</string>
+    <string name="stats_days">Zile jucate: %1$d</string>
+    <string name="stats_questions">Întrebări: %1$d</string>
+    <string name="stats_first_count">Corecte din prima: %1$d (%2$d%%)</string>
+    <string name="stats_failed_count">Cu greșeli: %1$d</string>
+    <string name="stats_average">Greșeli pe întrebare: %1$s</string>
+    <string name="stats_first">Corecte din prima</string>
+    <string name="stats_failed">Cu greșeli</string>
+    <string name="stats_tap_hint">Atinge o bară pentru a-i vedea datele.</string>
+    <string name="stats_items">Pe element</string>
+    <string name="stats_item_line">Întrebat: %1$d · Cu greșeli: %2$d · Media greșelilor: %3$s</string>
 </resources>

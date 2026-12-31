@@ -76,6 +76,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDate
 import kotlin.random.Random
 
 @Composable
@@ -116,7 +117,11 @@ fun GameScreen(
     var tried by remember(state.index) { mutableStateOf(emptySet<String>()) }
 
     fun answer(correct: Boolean) {
+        val asking = state.phase == Phase.ASKING
         state = state.attempt(correct)
+        if (asking && state.phase != Phase.ASKING) {
+            StatsLog.add(Answered(LocalDate.now(), item.id, settings.answerMode, state.wrong, state.phase == Phase.SOLVED))
+        }
         if (correct) {
             if (settings.sound) GameSounds.playSuccess()
         }

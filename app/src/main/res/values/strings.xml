@@ -83,4 +83,22 @@
     <string name="tour_answer_pictures">Then tap the picture that matches the name.</string>
     <string name="tour_help_hints">There is no hurry. If you get it wrong, you can try again, and you will get hints.</string>
     <string name="tour_help">There is no hurry. If you get it wrong, you can try again.</string>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_week">Week</string>
+    <string name="stats_month">Month</string>
+    <string name="stats_quarter">Quarter</string>
+    <string name="stats_year">Year</string>
+    <string name="stats_earlier">Earlier</string>
+    <string name="stats_later">Later</string>
+    <string name="stats_empty">No games in this period.</string>
+    <string name="stats_days">Days played: %1$d</string>
+    <string name="stats_questions">Questions: %1$d</string>
+    <string name="stats_first_count">Right first time: %1$d (%2$d%%)</string>
+    <string name="stats_failed_count">With mistakes: %1$d</string>
+    <string name="stats_average">Wrong tries per question: %1$s</string>
+    <string name="stats_first">Right first time</string>
+    <string name="stats_failed">With mistakes</string>
+    <string name="stats_tap_hint">Tap a bar to see its numbers.</string>
+    <string name="stats_items">By item</string>
+    <string name="stats_item_line">Asked: %1$d · With mistakes: %2$d · Wrong tries on average: %3$s</string>
 </resources>

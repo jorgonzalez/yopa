@@ -83,4 +83,22 @@
     <string name="tour_answer_pictures">Poi tocca l\'immagine che corrisponde al nome.</string>
     <string name="tour_help_hints">Non c\'è fretta. Se sbagli, puoi riprovare e avrai dei suggerimenti.</string>
     <string name="tour_help">Non c\'è fretta. Se sbagli, puoi riprovare.</string>
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_week">Settimana</string>
+    <string name="stats_month">Mese</string>
+    <string name="stats_quarter">Trimestre</string>
+    <string name="stats_year">Anno</string>
+    <string name="stats_earlier">Precedente</string>
+    <string name="stats_later">Successivo</string>
+    <string name="stats_empty">Nessuna partita in questo periodo.</string>
+    <string name="stats_days">Giorni di gioco: %1$d</string>
+    <string name="stats_questions">Domande: %1$d</string>
+    <string name="stats_first_count">Giuste al primo colpo: %1$d (%2$d%%)</string>
+    <string name="stats_failed_count">Con errori: %1$d</string>
+    <string name="stats_average">Errori per domanda: %1$s</string>
+    <string name="stats_first">Giuste al primo colpo</string>
+    <string name="stats_failed">Con errori</string>
+    <string name="stats_tap_hint">Tocca una barra per vedere i suoi dati.</string>
+    <string name="stats_items">Per elemento</string>
+    <string name="stats_item_line">Chiesto: %1$d · Con errori: %2$d · Media errori: %3$s</string>
 </resources>
