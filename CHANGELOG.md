@@ -9,6 +9,7 @@ All notable changes to yopa are recorded here. The format follows
 ### Changed
 
 - "Automatic next" moves on after three seconds instead of four.
+- Choosing from four pictures: the card after a wrong tap stays for five seconds instead of four.
 
 ## [0.8.0] - 2026-12-31
 
