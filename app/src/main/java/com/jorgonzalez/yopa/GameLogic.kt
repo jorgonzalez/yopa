@@ -9,7 +9,7 @@ enum class Phase { ASKING, SOLVED, REVEALED, FINISHED }
 
 /**
  * One run. [items] is the list of targets, [index] the current one.
- * Hints: 3 wrong -> first letter; 4 wrong -> first and last letter; 5 wrong -> answer shown.
+ * Hints: 3 wrong -> first letter; 4 wrong -> first and last letter; [revealAfter] wrong -> answer shown.
  */
 data class GameState(
     val items: List<Item>,
@@ -17,6 +17,7 @@ data class GameState(
     val wrong: Int = 0,
     val phase: Phase = Phase.ASKING,
     val correct: Int = 0,
+    val revealAfter: Int = REVEAL_AFTER_WRONG,
 ) {
     val current: Item get() = items[index]
 
@@ -32,7 +33,7 @@ data class GameState(
     fun attempt(isCorrect: Boolean): GameState = when {
         phase != Phase.ASKING -> this
         isCorrect -> copy(phase = Phase.SOLVED, correct = correct + 1)
-        wrong + 1 >= REVEAL_AFTER_WRONG -> copy(wrong = wrong + 1, phase = Phase.REVEALED)
+        wrong + 1 >= revealAfter -> copy(wrong = wrong + 1, phase = Phase.REVEALED)
         else -> copy(wrong = wrong + 1)
     }
 

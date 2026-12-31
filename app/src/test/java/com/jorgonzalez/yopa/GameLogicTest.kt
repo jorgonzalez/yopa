@@ -8,6 +8,15 @@ import kotlin.random.Random
 
 class GameStateTest {
 
+    @Test
+    fun withoutARevealEveryWrongTryCountsUntilTheRightOne() {
+        var state = GameState(Catalog.itemsIn("fruits").take(2), revealAfter = Int.MAX_VALUE)
+        repeat(12) { state = state.attempt(false) }
+        assertEquals(Phase.ASKING, state.phase)
+        assertEquals(12, state.wrong)
+        assertEquals(Phase.SOLVED, state.attempt(true).phase)
+    }
+
     private val items = Catalog.itemsIn("fruits").take(3)
 
     @Test

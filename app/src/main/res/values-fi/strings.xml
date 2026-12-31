@@ -31,6 +31,7 @@
     <string name="settings_keep_screen">Pidä näyttö päällä pelin aikana</string>
     <string name="settings_speak">Lue nimet ääneen</string>
     <string name="settings_show_picked">Näytä väärin valitun kuvan nimi</string>
+    <string name="looking_for">Etsimme:</string>
     <string name="you_picked">Valitsit: %1$s</string>
     <string name="reverse_question">Etsi kuva:</string>
     <string name="hint_button">Vihje</string>

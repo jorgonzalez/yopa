@@ -31,6 +31,7 @@
     <string name="settings_keep_screen">Mantener la pantalla encendida al jugar</string>
     <string name="settings_speak">Leer los nombres en voz alta</string>
     <string name="settings_show_picked">Mostrar qué imagen se ha elegido al fallar</string>
+    <string name="looking_for">Buscamos:</string>
     <string name="you_picked">Has elegido: %1$s</string>
     <string name="reverse_question">Busca la imagen de:</string>
     <string name="hint_button">Pista</string>
