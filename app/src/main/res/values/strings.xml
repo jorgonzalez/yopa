@@ -30,6 +30,8 @@
     <string name="settings_hint_button">Always show a hint button</string>
     <string name="settings_keep_screen">Keep the screen on during play</string>
     <string name="settings_speak">Speak the names aloud</string>
+    <string name="settings_show_picked">Show which picture was chosen by mistake</string>
+    <string name="you_picked">You chose: %1$s</string>
     <string name="reverse_question">Find the picture of:</string>
     <string name="hint_button">Hint</string>
     <string name="answer_was">The answer was: %1$s</string>

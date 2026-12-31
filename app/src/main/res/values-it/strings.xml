@@ -30,6 +30,8 @@
     <string name="settings_hint_button">Mostra sempre il pulsante suggerimento</string>
     <string name="settings_keep_screen">Tieni lo schermo acceso durante il gioco</string>
     <string name="settings_speak">Leggi i nomi ad alta voce</string>
+    <string name="settings_show_picked">Mostra quale immagine è stata scelta per errore</string>
+    <string name="you_picked">Hai scelto: %1$s</string>
     <string name="reverse_question">Trova l\'immagine di:</string>
     <string name="hint_button">Suggerimento</string>
     <string name="answer_was">La risposta era: %1$s</string>
