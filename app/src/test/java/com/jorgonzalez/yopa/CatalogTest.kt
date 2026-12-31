@@ -7,6 +7,15 @@ import org.junit.Test
 class CatalogTest {
 
     @Test
+    fun spanishFridgeIsFrigorificoAndNeveraIsAccepted() {
+        val fridge = Catalog.items.first { it.id == "fridge" }
+        assertEquals("frigorífico", Catalog.itemName(fridge, "es"))
+        listOf("frigorifico", "nevera", "la nevera").forEach { typed ->
+            assertTrue(typed, Answers.matches(typed, Catalog.acceptedAnswers(fridge, "es"), "es"))
+        }
+    }
+
+    @Test
     fun everyItemHasANameInEveryLanguage() {
         Catalog.items.forEach { item ->
             Catalog.LANGUAGES.forEach { lang ->
@@ -36,15 +45,6 @@ class CatalogTest {
     fun everyTopicHasItems() {
         Catalog.categories.filter { it.id != Catalog.MIX }.forEach { category ->
             assertTrue(category.id, Catalog.itemsIn(category.id).isNotEmpty())
-        }
-    }
-
-    @Test
-    fun spanishFridgeIsFrigorificoAndNeveraIsAccepted() {
-        val fridge = Catalog.items.first { it.id == "fridge" }
-        assertEquals("frigorífico", Catalog.itemName(fridge, "es"))
-        listOf("frigorifico", "nevera", "la nevera").forEach { typed ->
-            assertTrue(typed, Answers.matches(typed, Catalog.acceptedAnswers(fridge, "es"), "es"))
         }
     }
 
