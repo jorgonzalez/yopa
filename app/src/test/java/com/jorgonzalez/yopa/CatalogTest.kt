@@ -40,6 +40,15 @@ class CatalogTest {
     }
 
     @Test
+    fun spanishFridgeIsFrigorificoAndNeveraIsAccepted() {
+        val fridge = Catalog.items.first { it.id == "fridge" }
+        assertEquals("frigorífico", Catalog.itemName(fridge, "es"))
+        listOf("frigorifico", "nevera", "la nevera").forEach { typed ->
+            assertTrue(typed, Answers.matches(typed, Catalog.acceptedAnswers(fridge, "es"), "es"))
+        }
+    }
+
+    @Test
     fun itemNamesAreUniquePerLanguage() {
         Catalog.LANGUAGES.forEach { lang ->
             val names = Catalog.items.map { Catalog.itemName(it, lang).lowercase() }
