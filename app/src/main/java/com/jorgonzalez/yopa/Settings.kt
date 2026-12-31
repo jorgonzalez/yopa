@@ -61,6 +61,14 @@ class Settings(context: Context) {
     var hintButton by mutableStateOf(prefs.getBoolean(KEY_HINT_BUTTON, false))
         private set
 
+    /** The guide of the main screen has been finished or skipped. */
+    var mainTourSeen by mutableStateOf(prefs.getBoolean(KEY_TOUR_MAIN, false))
+        private set
+
+    /** The guide of the game screen has been finished or skipped. */
+    var gameTourSeen by mutableStateOf(prefs.getBoolean(KEY_TOUR_GAME, false))
+        private set
+
     /** Ids of topics the player has hidden as a whole. Their items never appear in a game. */
     var hiddenTopics by mutableStateOf(prefs.getStringSet(KEY_HIDDEN_TOPICS, emptySet()).orEmpty().toSet())
         private set
@@ -119,6 +127,16 @@ class Settings(context: Context) {
         advancedMode = enabled
     }
 
+    fun updateMainTourSeen(seen: Boolean) {
+        prefs.edit { putBoolean(KEY_TOUR_MAIN, seen) }
+        mainTourSeen = seen
+    }
+
+    fun updateGameTourSeen(seen: Boolean) {
+        prefs.edit { putBoolean(KEY_TOUR_GAME, seen) }
+        gameTourSeen = seen
+    }
+
     fun updateTopicHidden(topicId: String, hidden: Boolean) {
         val next = if (hidden) hiddenTopics + topicId else hiddenTopics - topicId
         prefs.edit { putStringSet(KEY_HIDDEN_TOPICS, next) }
@@ -151,6 +169,8 @@ class Settings(context: Context) {
         private const val KEY_KEEP_SCREEN = "keep_screen_on"
         private const val KEY_SPEAK = "speak_names"
         private const val KEY_HINT_BUTTON = "hint_button"
+        private const val KEY_TOUR_MAIN = "tour_main_seen"
+        private const val KEY_TOUR_GAME = "tour_game_seen"
         private const val KEY_HIDDEN = "hidden_items"
         private const val KEY_HIDDEN_TOPICS = "hidden_topics"
 

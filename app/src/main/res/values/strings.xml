@@ -67,4 +67,16 @@
     <string name="own_name_needed">Type a name first</string>
     <string name="settings_show_section">Show this section</string>
     <string name="own_min_items">Items per topic (minimum %1$d): %2$d</string>
+    <string name="tour_replay">Show the guide again</string>
+    <string name="tour_skip">Skip the guide</string>
+    <string name="tour_done">Got it</string>
+    <string name="tour_topic">Tap a topic to start playing.</string>
+    <string name="tour_options">Here you can change the language, how to answer and more.</string>
+    <string name="tour_picture">Look at the picture. If there are more, tap it to see the next one.</string>
+    <string name="tour_answer_type">Type the name here. Then tap “Check”.</string>
+    <string name="tour_answer_names">Tap the right name.</string>
+    <string name="tour_name">Read this name.</string>
+    <string name="tour_answer_pictures">Then tap the picture that matches the name.</string>
+    <string name="tour_help_hints">There is no hurry. If you get it wrong, you can try again, and you will get hints.</string>
+    <string name="tour_help">There is no hurry. If you get it wrong, you can try again.</string>
 </resources>

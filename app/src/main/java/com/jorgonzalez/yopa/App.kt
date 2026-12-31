@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -53,7 +54,18 @@ sealed interface Screen {
 fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
     YopaTheme(dark = settings.darkMode) {
         var screen by remember { mutableStateOf<Screen>(Screen.Main) }
-        Surface(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), color = MaterialTheme.colorScheme.background) {
+        // The guide runs the first time each screen opens, and again when asked for in Options.
+        val tour = when {
+            screen == Screen.Main && !settings.mainTourSeen -> Tour.main
+            screen is Screen.Game && !settings.gameTourSeen -> remember(settings.answerMode) { Tour.game(settings.answerMode) }
+            else -> null
+        }
+        // While the guide is open, screen readers must not reach the screen below it.
+        val covered = if (tour != null) Modifier.clearAndSetSemantics { } else Modifier
+        Surface(
+            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).then(covered),
+            color = MaterialTheme.colorScheme.background,
+        ) {
             when (val current = screen) {
                 Screen.Main -> MainScreen(
                     settings = settings,
@@ -67,6 +79,11 @@ fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
                     onChooseItems = { screen = Screen.ItemPicker },
                     onEditOwn = { screen = Screen.OwnContent },
                     onCredits = { screen = Screen.Credits },
+                    onReplayTour = {
+                        settings.updateMainTourSeen(false)
+                        settings.updateGameTourSeen(false)
+                        screen = Screen.Main
+                    },
                 )
                 Screen.Credits -> CreditsScreen(onBack = { screen = Screen.Options })
                 Screen.OwnContent -> OwnContentScreen(onBack = { screen = Screen.Options })
@@ -89,6 +106,16 @@ fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
                     onBack = { screen = Screen.Main },
                 )
             }
+        }
+        if (tour != null) {
+            TourOverlay(
+                steps = tour,
+                lang = settings.language,
+                speak = settings.speakNames,
+                onDone = {
+                    if (screen == Screen.Main) settings.updateMainTourSeen(true) else settings.updateGameTourSeen(true)
+                },
+            )
         }
     }
 }

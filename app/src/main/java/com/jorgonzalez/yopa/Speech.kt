@@ -34,6 +34,12 @@ object Speech {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text)
     }
 
+    /** Stops reading, and forgets a text still waiting for the voice to start. */
+    fun stop() {
+        pending = null
+        engine?.stop()
+    }
+
     /** Spanish is Spain Spanish and Portuguese is European Portuguese, as in the rest of the app. */
     internal fun localeFor(lang: String): Locale = when (lang) {
         "es" -> Locale("es", "ES")

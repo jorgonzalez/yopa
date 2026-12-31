@@ -6,6 +6,12 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Guide: the first time the main screen and a game open, a short guide darkens the screen, highlights
+  one part at a time and explains it. It can be read aloud or skipped, and never moves on by itself.
+  "Show the guide again" in Options runs it again.
+
 ### Changed
 
 - Documentation only: the README has a Download section that points to the Releases page,
