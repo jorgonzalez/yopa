@@ -14,6 +14,7 @@ All notable changes to yopa are recorded here. The format follows
 
 ### Fixed
 
+- The blender has a new first picture; the earlier one is now its last picture.
 - Options: long labels no longer touch their switch.
 
 ## [0.6.0] - 2026-12-31
