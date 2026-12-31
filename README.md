@@ -13,8 +13,8 @@ instead of penalties.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
-  Names can be read aloud with the phone's voice. With four pictures, a wrong tap names the picture that
-  was tapped; Options can turn this off.
+  Names can be read aloud with the phone's voice. With four pictures, every wrong tap repeats the
+  name we are looking for and names the picture that was tapped; Options can turn this off.
 - **Guide:** a short guide explains the main screen and the first game each time the app is opened, or
   after 30 minutes away. Options can turn this off, and "Show the guide again" there runs the full guide.
 - **Statistics:** for caretakers, Options shows progress by week, month, quarter or year, and the items that
@@ -23,11 +23,11 @@ instead of penalties.
 
 ## Screenshots
 
-| Main screen | Game | Options |
-| --- | --- | --- |
-| ![Main screen](docs/screenshots/main.png) | ![Game](docs/screenshots/game.png) | ![Options](docs/screenshots/options.png) |
+| Main screen | Game | Options | Statistics (sample data) |
+| --- | --- | --- | --- |
+| ![Main screen](docs/screenshots/main.png) | ![Game](docs/screenshots/game.png) | ![Options](docs/screenshots/options.png) | ![Statistics](docs/screenshots/stats.png) |
 
-Status: version 0.7.0. See [CHANGELOG.md](CHANGELOG.md).
+Status: version 0.8.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Download
 
