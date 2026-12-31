@@ -6,6 +6,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
 ### Added
 
 - New topic, Colors: red, blue, yellow, green, orange, pink, purple, brown, black, white and grey, each
@@ -19,6 +21,7 @@ All notable changes to yopa are recorded here. The format follows
   remember it. After the first time, the main screen only explains how to start. It never interrupts a
   game in progress. "Show the guide each time the app opens" in Options turns it off.
 - Spanish: the fridge is now called "frigorífico". "Nevera" is still accepted.
+- Documentation only: the main screen screenshot shows the new topic.
 
 ### Fixed
 

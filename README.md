@@ -25,7 +25,7 @@ instead of penalties.
 | --- | --- | --- |
 | ![Main screen](docs/screenshots/main.png) | ![Game](docs/screenshots/game.png) | ![Options](docs/screenshots/options.png) |
 
-Status: version 0.6.0. See [CHANGELOG.md](CHANGELOG.md).
+Status: version 0.7.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Download
 
