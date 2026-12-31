@@ -82,7 +82,7 @@ class RunBuilderTest {
     fun mixDrawsFromEveryCategory() {
         val mix = Catalog.itemsIn(Catalog.MIX)
         assertEquals(Catalog.items.size, mix.size)
-        assertEquals(9, mix.map { it.category }.toSet().size)
+        assertEquals(Catalog.categories.map { it.id }.toSet() - Catalog.MIX, mix.map { it.category }.toSet())
     }
 }
 

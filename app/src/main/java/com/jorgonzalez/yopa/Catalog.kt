@@ -41,6 +41,17 @@ object Catalog {
         "raincoat" to mapOf("es" to listOf("chubasquero")),
         "sweater" to mapOf("es" to listOf("suéter")),
         "broccoli" to mapOf("es" to listOf("brocoli")),
+        "color_red" to mapOf("es" to listOf("roja", "colorado"), "it" to listOf("rossa"), "pt" to listOf("vermelha", "encarnado"), "ro" to listOf("roșie")),
+        "color_blue" to mapOf("fr" to listOf("bleue"), "it" to listOf("azzurro"), "ro" to listOf("albastră")),
+        "color_yellow" to mapOf("es" to listOf("amarilla"), "it" to listOf("gialla"), "pt" to listOf("amarela"), "ro" to listOf("galbenă")),
+        "color_green" to mapOf("fr" to listOf("verte")),
+        "color_orange" to mapOf("es" to listOf("anaranjado"), "pt" to listOf("cor de laranja"), "ro" to listOf("portocalie")),
+        "color_pink" to mapOf("es" to listOf("rosado"), "fi" to listOf("pinkki"), "de" to listOf("pink"), "pt" to listOf("cor-de-rosa")),
+        "color_purple" to mapOf("es" to listOf("morada", "violeta", "púrpura", "lila"), "en" to listOf("violet"), "fr" to listOf("violette", "mauve"), "de" to listOf("violett"), "fi" to listOf("lila", "purppura"), "pt" to listOf("roxa", "violeta", "lilás"), "ro" to listOf("violet")),
+        "color_brown" to mapOf("es" to listOf("café", "castaño"), "fr" to listOf("brun"), "pt" to listOf("marrom")),
+        "color_black" to mapOf("es" to listOf("negra"), "fr" to listOf("noire"), "it" to listOf("nera"), "pt" to listOf("preta", "negro"), "ro" to listOf("neagră")),
+        "color_white" to mapOf("es" to listOf("blanca"), "fr" to listOf("blanche"), "de" to listOf("weiss"), "it" to listOf("bianca"), "pt" to listOf("branca"), "ro" to listOf("albă")),
+        "color_gray" to mapOf("en" to listOf("gray"), "fr" to listOf("grise"), "it" to listOf("grigia"), "pt" to listOf("cinza")),
     )
 
     private val builtinCategories: List<Category> = listOf(
@@ -53,6 +64,7 @@ object Catalog {
         Category("appliances", "🍳", names("Electrodomésticos", "Kitchen appliances", "Électroménager", "Küchengeräte", "Keittiökoneet", "Elettrodomestici", "Eletrodomésticos", "Electrocasnice")),
         Category("transport", "🚗", names("Medios de transporte", "Means of transport", "Moyens de transport", "Verkehrsmittel", "Kulkuneuvot", "Mezzi di trasporto", "Meios de transporte", "Mijloace de transport")),
         Category("animals", "🐄", names("Animales", "Animals", "Animaux", "Tiere", "Eläimet", "Animali", "Animais", "Animale")),
+        Category("colors", "🎨", names("Colores", "Colors", "Couleurs", "Farben", "Värit", "Colori", "Cores", "Culori")),
         Category(MIX, "🎲", names("Mezcla", "Mix", "Mélange", "Mix", "Sekoitus", "Misto", "Mistura", "Amestec")),
     )
 
@@ -210,6 +222,19 @@ object Catalog {
         item("goat", "animals", "cabra", "goat", "chèvre", "Ziege", "vuohi", "capra", "cabra", "capră"),
         item("turkey", "animals", "pavo", "turkey", "dinde", "Truthahn", "kalkkuna", "tacchino", "peru", "curcan"),
         item("goose", "animals", "ganso", "goose", "oie", "Gans", "hanhi", "oca", "ganso", "gâscă"),
+
+        // Colors: ids start with "color_" because "orange" is also a fruit. Drawn by Pictures, no files.
+        item("color_red", "colors", "rojo", "red", "rouge", "rot", "punainen", "rosso", "vermelho", "roșu"),
+        item("color_blue", "colors", "azul", "blue", "bleu", "blau", "sininen", "blu", "azul", "albastru"),
+        item("color_yellow", "colors", "amarillo", "yellow", "jaune", "gelb", "keltainen", "giallo", "amarelo", "galben"),
+        item("color_green", "colors", "verde", "green", "vert", "grün", "vihreä", "verde", "verde", "verde"),
+        item("color_orange", "colors", "naranja", "orange", "orange", "orange", "oranssi", "arancione", "laranja", "portocaliu"),
+        item("color_pink", "colors", "rosa", "pink", "rose", "rosa", "vaaleanpunainen", "rosa", "rosa", "roz"),
+        item("color_purple", "colors", "morado", "purple", "violet", "lila", "violetti", "viola", "roxo", "mov"),
+        item("color_brown", "colors", "marrón", "brown", "marron", "braun", "ruskea", "marrone", "castanho", "maro"),
+        item("color_black", "colors", "negro", "black", "noir", "schwarz", "musta", "nero", "preto", "negru"),
+        item("color_white", "colors", "blanco", "white", "blanc", "weiß", "valkoinen", "bianco", "branco", "alb"),
+        item("color_gray", "colors", "gris", "grey", "gris", "grau", "harmaa", "grigio", "cinzento", "gri"),
     )
 
     /** Built-in topics, then the topics the player made. */

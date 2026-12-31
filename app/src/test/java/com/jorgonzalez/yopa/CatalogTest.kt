@@ -49,10 +49,40 @@ class CatalogTest {
     }
 
     @Test
-    fun itemNamesAreUniquePerLanguage() {
+    fun itemNamesAreUniquePerTopicAndLanguage() {
+        // Across topics a name may repeat: "orange" is a fruit and a color. Choices never offers both.
         Catalog.LANGUAGES.forEach { lang ->
-            val names = Catalog.items.map { Catalog.itemName(it, lang).lowercase() }
-            assertEquals("duplicate name in $lang", names.size, names.toSet().size)
+            Catalog.items.groupBy { it.category }.forEach { (topic, items) ->
+                val names = items.map { Catalog.itemName(it, lang).lowercase() }
+                assertEquals("duplicate name in $topic, $lang", names.size, names.toSet().size)
+            }
         }
+    }
+
+    @Test
+    fun everyColorHasItsOwnSwatch() {
+        assertEquals(Catalog.itemsIn("colors").map { it.id }.toSet(), Pictures.SWATCHES.keys)
+        assertEquals(Pictures.SWATCHES.size, Pictures.SWATCHES.values.toSet().size)
+    }
+
+    @Test
+    fun noAnswerIsAcceptedForTwoColors() {
+        val colors = Catalog.itemsIn("colors")
+        Catalog.LANGUAGES.forEach { lang ->
+            colors.forEach { color ->
+                Catalog.acceptedAnswers(color, lang).forEach { answer ->
+                    val matching = colors.filter { Answers.matches(answer, Catalog.acceptedAnswers(it, lang), lang) }
+                    assertEquals("$answer in $lang", listOf(color), matching)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theFruitAndTheColorOrangeAreNeverOfferedTogether() {
+        val color = Catalog.items.first { it.id == "color_orange" }
+        val fruit = Catalog.items.first { it.id == "orange" }
+        val options = Choices.build(color, listOf(color, fruit), "es")
+        assertEquals(listOf(color), options)
     }
 }
