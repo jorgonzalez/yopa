@@ -8,7 +8,7 @@ impairment: large text and buttons, high contrast, no timers, and gentle hints
 instead of penalties.
 
 - **Topics:** men's and women's clothing, fruits, vegetables, legumes, liquids,
-  kitchen appliances, means of transport, animals, and a mixed run. In advanced mode you can also
+  kitchen appliances, means of transport, animals, colors, and a mixed run. In advanced mode you can also
   add your own topics and items, with up to four pictures each.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
@@ -118,6 +118,7 @@ Run the tests before each commit that changes code.
   `{category}_{item}_{index}.webp`, for example `fruits_apple_1.webp` (up to four per
   item, index 1 to 4). Category thumbnails go in `app/src/main/assets/images/categories/`
   as `{category}.webp`. Missing files show a placeholder.
+- The colors topic has no picture files: its patches are drawn from `Pictures.SWATCHES`.
 - The user-interface text is in `app/src/main/res/values*/strings.xml`.
 
 ### Code map

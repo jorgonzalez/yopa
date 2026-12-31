@@ -6,6 +6,11 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- New topic, Colors: red, blue, yellow, green, orange, pink, purple, brown, black, white and grey, each
+  shown as a plain patch of color. They also appear in the mixed run.
+
 ### Changed
 
 - Guide: it now runs each time the app is opened, or after 30 minutes away, for players who do not
