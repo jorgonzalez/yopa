@@ -6,6 +6,10 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- "Automatic next" moves on after three seconds instead of four.
+
 ## [0.8.0] - 2026-12-31
 
 ### Added

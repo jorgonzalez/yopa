@@ -439,7 +439,7 @@ fun GameScreen(
 }
 
 /** Waiting time before automatic mode moves on to the next item. */
-private const val AUTO_NEXT_DELAY_MS = 4000L
+private const val AUTO_NEXT_DELAY_MS = 3000L
 
 /** How long the message about a picture tapped by mistake stays on screen. */
 private const val PICKED_SHOWN_MS = 4000L
