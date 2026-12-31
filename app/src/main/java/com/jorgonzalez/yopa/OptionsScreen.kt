@@ -37,6 +37,7 @@ fun OptionsScreen(
     onChooseItems: () -> Unit,
     onEditOwn: () -> Unit,
     onCredits: () -> Unit,
+    onReplayTour: () -> Unit,
 ) {
     val lang = settings.language
     Column(
@@ -127,6 +128,13 @@ fun OptionsScreen(
             ) {
                 Text(stringResource(R.string.settings_edit_own), style = MaterialTheme.typography.bodyLarge)
             }
+        }
+
+        OutlinedButton(
+            onClick = onReplayTour,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+        ) {
+            Text(stringResource(R.string.tour_replay), style = MaterialTheme.typography.bodyLarge)
         }
 
         Spacer(Modifier.height(24.dp))

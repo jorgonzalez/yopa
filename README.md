@@ -14,6 +14,8 @@ instead of penalties.
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
   Names can be read aloud with the phone's voice.
+- **Guide:** a short guide explains the main screen and the first game. To see it again, use
+  "Show the guide again" in Options.
 - **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.
 
 ## Screenshots
@@ -100,7 +102,7 @@ properties file out of the repository.
 ### Build and test
 
 ```sh
-./gradlew testDebugUnitTest   # unit tests (answer checking, hints, game logic, catalogue)
+./gradlew testDebugUnitTest   # unit tests (answer checking, hints, game logic, catalogue, guide)
 ./gradlew assembleDebug       # debug APK
 ./gradlew lintDebug           # Android lint
 ```
@@ -128,6 +130,7 @@ Run the tests before each commit that changes code.
 | `ItemPickerScreen.kt` | Advanced mode: switch items and whole sections off (opened from Options) |
 | `OwnContentScreen.kt` | Advanced mode: add and edit your own topics, items and pictures |
 | `CustomContent.kt` | Saves your own topics, items and pictures in the app's private storage |
+| `Tour.kt` | The guide: its steps, the highlight and the text card |
 | `Speech.kt` | Reads names aloud with the phone's text-to-speech voice |
 | `GameLogic.kt` | Run state, hint levels, run building, four-choice options |
 | `Answers.kt` | Answer checking and hint text |

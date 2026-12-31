@@ -214,6 +214,7 @@ fun GameScreen(
                         style = MaterialTheme.typography.displaySmall,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
+                        modifier = Modifier.tourTarget(TourTarget.NAME),
                     )
                     if (state.phase == Phase.ASKING && settings.speakNames) SpeakButton(displayName, lang, onTap = { listened++ })
                     if (state.phase == Phase.ASKING) {
@@ -221,6 +222,7 @@ fun GameScreen(
                             tiles = reverseTiles,
                             isEnabled = { it.id !in tried },
                             onPick = { pick(it) },
+                            modifier = Modifier.tourTarget(TourTarget.ANSWER),
                         )
                     }
                 } else {
@@ -230,6 +232,7 @@ fun GameScreen(
                         onPage = { page = it },
                         // Tapping the picture shows the next one, and goes back to the first after the last.
                         onTap = { page = if (page + 1 < slots) page + 1 else 0 },
+                        modifier = Modifier.tourTarget(TourTarget.PICTURE),
                     )
                 }
 
@@ -307,7 +310,7 @@ fun GameScreen(
         // The answer panel at the bottom: typing or the four names. Reverse mode answers are in the middle.
         if (state.phase == Phase.ASKING && !pictureAnswers) {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().tourTarget(TourTarget.ANSWER),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -437,8 +440,13 @@ private fun ImageTile(path: String?, enabled: Boolean, modifier: Modifier, onCli
 
 /** Reverse mode: four small square pictures, two per row, in the middle of the screen. */
 @Composable
-private fun ReverseGrid(tiles: List<Pair<Item, String?>>, isEnabled: (Item) -> Boolean, onPick: (Item) -> Unit) {
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+private fun ReverseGrid(
+    tiles: List<Pair<Item, String?>>,
+    isEnabled: (Item) -> Boolean,
+    onPick: (Item) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val size = ((maxWidth - 16.dp) / 2).coerceAtMost(160.dp)
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             tiles.chunked(2).forEach { pair ->
@@ -478,12 +486,18 @@ private fun HintBlock(text: String) {
 }
 
 @Composable
-private fun PictureViewer(paths: List<String>, page: Int, onPage: (Int) -> Unit, onTap: () -> Unit) {
+private fun PictureViewer(
+    paths: List<String>,
+    page: Int,
+    onPage: (Int) -> Unit,
+    onTap: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val slots = paths.size.coerceAtLeast(1)
     val bitmap = rememberAsset(paths.getOrNull(page)).value
     var dragged by remember { mutableFloatStateOf(0f) }
 
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(
                 onClick = { onPage(page - 1) },
