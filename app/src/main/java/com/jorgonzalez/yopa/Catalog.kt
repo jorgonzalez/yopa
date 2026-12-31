@@ -33,7 +33,7 @@ object Catalog {
         "car" to mapOf("en" to listOf("automobile")),
         "airplane" to mapOf("en" to listOf("plane")),
         "bicycle" to mapOf("en" to listOf("bike"), "es" to listOf("bici")),
-        "fridge" to mapOf("en" to listOf("refrigerator"), "es" to listOf("frigorífico")),
+        "fridge" to mapOf("en" to listOf("refrigerator"), "es" to listOf("nevera")),
         "pig" to mapOf("es" to listOf("puerco")),
         "bird" to mapOf("es" to listOf("ave")),
         "goose" to mapOf("es" to listOf("oca")),
@@ -159,7 +159,7 @@ object Catalog {
         item("lemonade", "liquids", "limonada", "lemonade", "limonade", "Limonade", "limonadi", "limonata", "limonada", "limonadă"),
 
         // Kitchen appliances
-        item("fridge", "appliances", "nevera", "fridge", "réfrigérateur", "Kühlschrank", "jääkaappi", "frigorifero", "frigorífico", "frigider"),
+        item("fridge", "appliances", "frigorífico", "fridge", "réfrigérateur", "Kühlschrank", "jääkaappi", "frigorifero", "frigorífico", "frigider"),
         item("oven", "appliances", "horno", "oven", "four", "Backofen", "uuni", "forno", "forno", "cuptor"),
         item("microwave", "appliances", "microondas", "microwave", "micro-ondes", "Mikrowelle", "mikroaaltouuni", "microonde", "micro-ondas", "cuptor cu microunde"),
         item("stove", "appliances", "cocina", "stove", "cuisinière", "Herd", "liesi", "fornello", "fogão", "aragaz"),
