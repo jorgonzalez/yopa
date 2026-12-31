@@ -67,4 +67,16 @@
     <string name="own_name_needed">Scrie mai întâi un nume</string>
     <string name="settings_show_section">Arată această secțiune</string>
     <string name="own_min_items">Elemente pe subiect (minim %1$d): %2$d</string>
+    <string name="tour_replay">Arată ghidul din nou</string>
+    <string name="tour_skip">Sari peste ghid</string>
+    <string name="tour_done">Am înțeles</string>
+    <string name="tour_topic">Atinge o temă ca să începi jocul.</string>
+    <string name="tour_options">Aici poți schimba limba, modul de răspuns și altele.</string>
+    <string name="tour_picture">Privește poza. Dacă sunt mai multe, atinge-o ca să o vezi pe următoarea.</string>
+    <string name="tour_answer_type">Scrie numele aici. Apoi atinge „Verifică”.</string>
+    <string name="tour_answer_names">Atinge numele corect.</string>
+    <string name="tour_name">Citește acest nume.</string>
+    <string name="tour_answer_pictures">Apoi atinge imaginea care se potrivește cu numele.</string>
+    <string name="tour_help_hints">Nu e nicio grabă. Dacă greșești, poți încerca din nou și vei primi indicii.</string>
+    <string name="tour_help">Nu e nicio grabă. Dacă greșești, poți încerca din nou.</string>
 </resources>

@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +47,7 @@ fun MainScreen(settings: Settings, onCategory: (String) -> Unit, onOptions: () -
             )
             TextButton(
                 onClick = onOptions,
-                modifier = Modifier.heightIn(min = 64.dp),
+                modifier = Modifier.heightIn(min = 64.dp).tourTarget(TourTarget.OPTIONS),
             ) {
                 Text(
                     text = "⚙ " + stringResource(R.string.options),
@@ -62,21 +62,28 @@ fun MainScreen(settings: Settings, onCategory: (String) -> Unit, onOptions: () -
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(Catalog.categories.filter { settings.visibleItems(it.id).isNotEmpty() }, key = { it.id }) { category ->
-                CategoryCard(category = category, lang = lang, onClick = { onCategory(category.id) })
+            val topics = Catalog.categories.filter { settings.visibleItems(it.id).isNotEmpty() }
+            itemsIndexed(topics, key = { _, it -> it.id }) { index, category ->
+                CategoryCard(
+                    category = category,
+                    lang = lang,
+                    onClick = { onCategory(category.id) },
+                    // The guide shows the first topic as the example to tap.
+                    modifier = if (index == 0) Modifier.tourTarget(TourTarget.TOPIC) else Modifier,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun CategoryCard(category: Category, lang: String, onClick: () -> Unit) {
+private fun CategoryCard(category: Category, lang: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val path = remember(category.id) { Pictures.categoryPath(context, category.id) }
     val picture = rememberAsset(path).value
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 160.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
     ) {

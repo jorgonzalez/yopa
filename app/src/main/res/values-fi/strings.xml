@@ -67,4 +67,16 @@
     <string name="own_name_needed">Kirjoita ensin nimi</string>
     <string name="settings_show_section">Näytä tämä osio</string>
     <string name="own_min_items">Kohteita aiheessa (vähintään %1$d): %2$d</string>
+    <string name="tour_replay">Näytä opas uudelleen</string>
+    <string name="tour_skip">Ohita opas</string>
+    <string name="tour_done">Selvä</string>
+    <string name="tour_topic">Aloita peli napauttamalla aihetta.</string>
+    <string name="tour_options">Täällä voit vaihtaa kielen, vastaustavan ja muita asetuksia.</string>
+    <string name="tour_picture">Katso kuvaa. Jos kuvia on useita, näet seuraavan napauttamalla kuvaa.</string>
+    <string name="tour_answer_type">Kirjoita nimi tähän. Napauta sitten ”Tarkista”.</string>
+    <string name="tour_answer_names">Napauta oikeaa nimeä.</string>
+    <string name="tour_name">Lue tämä nimi.</string>
+    <string name="tour_answer_pictures">Napauta sitten kuvaa, joka vastaa nimeä.</string>
+    <string name="tour_help_hints">Ei ole kiirettä. Jos vastaat väärin, voit yrittää uudelleen ja saat vihjeitä.</string>
+    <string name="tour_help">Ei ole kiirettä. Jos vastaat väärin, voit yrittää uudelleen.</string>
 </resources>

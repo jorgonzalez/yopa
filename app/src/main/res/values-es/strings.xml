@@ -67,4 +67,16 @@
     <string name="own_name_needed">Escribe primero un nombre</string>
     <string name="settings_show_section">Mostrar esta sección</string>
     <string name="own_min_items">Elementos por tema (mínimo %1$d): %2$d</string>
+    <string name="tour_replay">Ver la guía otra vez</string>
+    <string name="tour_skip">Saltar la guía</string>
+    <string name="tour_done">Entendido</string>
+    <string name="tour_topic">Toca un tema para empezar a jugar.</string>
+    <string name="tour_options">Aquí puedes cambiar el idioma, la forma de responder y más cosas.</string>
+    <string name="tour_picture">Mira la foto. Si hay más, tócala para ver la siguiente.</string>
+    <string name="tour_answer_type">Escribe el nombre aquí. Después toca «Comprobar».</string>
+    <string name="tour_answer_names">Toca el nombre correcto.</string>
+    <string name="tour_name">Lee este nombre.</string>
+    <string name="tour_answer_pictures">Después toca la imagen que corresponde al nombre.</string>
+    <string name="tour_help_hints">No hay prisa. Si te equivocas, puedes intentarlo otra vez y tendrás pistas.</string>
+    <string name="tour_help">No hay prisa. Si te equivocas, puedes intentarlo otra vez.</string>
 </resources>
