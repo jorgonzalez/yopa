@@ -6,6 +6,13 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Choosing from four pictures: a wrong tap is now impossible to miss. A large card in the center repeats
+  the name we are looking for, and shows and names the tapped picture. Both are read aloud when "Speak
+  the names aloud" is on. The card stays for four seconds and appears after every wrong tap, also when
+  the same picture is tapped again; before, a second tap on it did nothing.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added

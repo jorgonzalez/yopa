@@ -31,6 +31,7 @@
     <string name="settings_keep_screen">Ține ecranul aprins în timpul jocului</string>
     <string name="settings_speak">Citește numele cu voce tare</string>
     <string name="settings_show_picked">Arată ce imagine a fost aleasă greșit</string>
+    <string name="looking_for">Căutăm:</string>
     <string name="you_picked">Ai ales: %1$s</string>
     <string name="reverse_question">Găsește imaginea pentru:</string>
     <string name="hint_button">Indiciu</string>

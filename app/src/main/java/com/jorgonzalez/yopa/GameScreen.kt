@@ -15,6 +15,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -87,7 +89,13 @@ fun GameScreen(
     val lang = settings.language
 
     var state by remember(categoryId) {
-        mutableStateOf(GameState(RunBuilder.pick(settings.visibleItems(categoryId), settings.itemsPerGame)))
+        mutableStateOf(
+            GameState(
+                items = RunBuilder.pick(settings.visibleItems(categoryId), settings.itemsPerGame),
+                // Four pictures: the same wrong picture can be tapped again and again, and the answer is never given away.
+                revealAfter = if (settings.answerMode == AnswerMode.PICTURES) Int.MAX_VALUE else REVEAL_AFTER_WRONG,
+            ),
+        )
     }
     var askLeave by remember { mutableStateOf(false) }
     BackHandler { askLeave = true }
@@ -120,18 +128,18 @@ fun GameScreen(
         answer(correct)
     }
 
-    // Four pictures: the picture tapped by mistake, and whether its name is on screen right now.
+    // Four pictures: the picture tapped by mistake, while the message about it is on screen.
     var picked by remember(state.index) { mutableStateOf<Item?>(null) }
-    var pickedVisible by remember(state.index) { mutableStateOf(false) }
     LaunchedEffect(picked) {
         if (picked != null) {
-            pickedVisible = true
             delay(PICKED_SHOWN_MS)
-            pickedVisible = false
+            picked = null
         }
     }
 
     fun pick(option: Item) {
+        // A second tap in quick succession is not a new answer.
+        if (picked != null) return
         if (option.id == item.id) {
             answer(true)
         } else {
@@ -139,7 +147,8 @@ fun GameScreen(
             if (pictureAnswers && settings.showPicked) {
                 picked = option
                 if (settings.speakNames) {
-                    Speech.say(context.getString(R.string.you_picked, Catalog.itemName(option, lang)), lang)
+                    val wanted = context.getString(R.string.looking_for) + " " + displayName
+                    Speech.say(wanted + ". " + context.getString(R.string.you_picked, Catalog.itemName(option, lang)), lang)
                 }
             }
             answer(false)
@@ -237,7 +246,6 @@ fun GameScreen(
                     if (state.phase == Phase.ASKING) {
                         ReverseGrid(
                             tiles = reverseTiles,
-                            isEnabled = { it.id !in tried },
                             onPick = { pick(it) },
                             modifier = Modifier.tourTarget(TourTarget.ANSWER),
                         )
@@ -276,11 +284,13 @@ fun GameScreen(
                 }
             }
 
-            // Names the picture tapped by mistake. An overlay, so the pictures do not move.
-            picked?.takeIf { pickedVisible && state.phase == Phase.ASKING }?.let { option ->
-                Box(modifier = Modifier.align(Alignment.BottomCenter)) {
-                    HintBlock(stringResource(R.string.you_picked, Catalog.itemName(option, lang)))
-                }
+            // Every wrong tap, also on the same picture again, shows this in front of the pictures.
+            picked?.let { option ->
+                WrongPickCard(
+                    wanted = displayName,
+                    name = Catalog.itemName(option, lang),
+                    path = reverseTiles.firstOrNull { it.first.id == option.id }?.second,
+                )
             }
 
             // Overlay on top of the picture: the success message or the answer, and the Next button.
@@ -426,8 +436,8 @@ fun GameScreen(
 /** Waiting time before automatic mode moves on to the next item. */
 private const val AUTO_NEXT_DELAY_MS = 4000L
 
-/** How long the name of a picture tapped by mistake stays on screen. */
-private const val PICKED_SHOWN_MS = 3000L
+/** How long the message about a picture tapped by mistake stays on screen. */
+private const val PICKED_SHOWN_MS = 4000L
 
 /** Extra wait, after tapping "listen", before automatic mode moves on. */
 private const val LISTEN_EXTRA_MS = 1000L
@@ -448,14 +458,14 @@ private fun SpeakButton(text: String, lang: String, onTap: () -> Unit = {}) {
 
 /** A picture the player can tap in reverse mode. */
 @Composable
-private fun ImageTile(path: String?, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun ImageTile(path: String?, modifier: Modifier, onClick: () -> Unit) {
     val bitmap = rememberAsset(path).value
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(Color.White)
             .border(3.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(onClick = onClick)
             .padding(8.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -469,7 +479,6 @@ private fun ImageTile(path: String?, enabled: Boolean, modifier: Modifier, onCli
 @Composable
 private fun ReverseGrid(
     tiles: List<Pair<Item, String?>>,
-    isEnabled: (Item) -> Boolean,
     onPick: (Item) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -481,7 +490,6 @@ private fun ReverseGrid(
                     pair.forEach { (option, path) ->
                         ImageTile(
                             path = path,
-                            enabled = isEnabled(option),
                             modifier = Modifier.size(size),
                             onClick = { onPick(option) },
                         )
@@ -492,7 +500,61 @@ private fun ReverseGrid(
     }
 }
 
-/** The hint, or the name of a picture tapped by mistake, in a clear box. */
+/**
+ * Four pictures: after a wrong tap, repeats what we are looking for and names the tapped picture, in the
+ * center over the dimmed pictures. The tapped name stays right under its picture. No cross and no red, so that a mistake does not feel like a failure. It takes the taps
+ * while it is shown, so nothing below reacts until it is gone.
+ */
+@Composable
+private fun WrongPickCard(wanted: String, name: String, path: String?) {
+    val bitmap = rememberAsset(path).value
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.6f))
+            .pointerInput(Unit) { detectTapGestures { } },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.92f)
+                .clip(RoundedCornerShape(24.dp))
+                .background(MaterialTheme.colorScheme.surface)
+                .border(4.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(24.dp))
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.looking_for),
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = wanted,
+                style = MaterialTheme.typography.displayMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = null,
+                    modifier = Modifier.size(160.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(8.dp),
+                )
+            }
+            Text(
+                text = stringResource(R.string.you_picked, name),
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** The hint, in a clear box in the middle of the screen. */
 @Composable
 private fun HintBlock(text: String) {
     Box(
