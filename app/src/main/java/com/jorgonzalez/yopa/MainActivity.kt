@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
         GameSounds.init(applicationContext)
         Speech.init(applicationContext)
         CustomContent.init(applicationContext)
+        StatsLog.init(applicationContext)
         val settings = Settings(this)
         setContent {
             YopaApp(settings = settings, session = TourSession.current, onLanguageChanged = { recreate() })

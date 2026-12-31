@@ -82,4 +82,22 @@
     <string name="tour_answer_pictures">Touchez ensuite l\'image qui correspond au nom.</string>
     <string name="tour_help_hints">Rien ne presse. En cas d\'erreur, vous pouvez réessayer et vous aurez des indices.</string>
     <string name="tour_help">Rien ne presse. En cas d\'erreur, vous pouvez réessayer.</string>
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_week">Semaine</string>
+    <string name="stats_month">Mois</string>
+    <string name="stats_quarter">Trimestre</string>
+    <string name="stats_year">Année</string>
+    <string name="stats_earlier">Précédent</string>
+    <string name="stats_later">Suivant</string>
+    <string name="stats_empty">Aucune partie sur cette période.</string>
+    <string name="stats_days">Jours joués : %1$d</string>
+    <string name="stats_questions">Questions : %1$d</string>
+    <string name="stats_first_count">Réussies du premier coup : %1$d (%2$d %%)</string>
+    <string name="stats_failed_count">Avec erreurs : %1$d</string>
+    <string name="stats_average">Erreurs par question : %1$s</string>
+    <string name="stats_first">Réussies du premier coup</string>
+    <string name="stats_failed">Avec erreurs</string>
+    <string name="stats_tap_hint">Touche une barre pour voir ses chiffres.</string>
+    <string name="stats_items">Par élément</string>
+    <string name="stats_item_line">Posée : %1$d · Avec erreurs : %2$d · Erreurs en moyenne : %3$s</string>
 </resources>

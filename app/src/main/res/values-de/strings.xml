@@ -82,4 +82,22 @@
     <string name="tour_answer_pictures">Tippe dann auf das Bild, das zum Namen passt.</string>
     <string name="tour_help_hints">Du hast Zeit. Wenn es nicht stimmt, kannst du es noch einmal versuchen und bekommst Hinweise.</string>
     <string name="tour_help">Du hast Zeit. Wenn es nicht stimmt, kannst du es noch einmal versuchen.</string>
+    <string name="stats_title">Statistik</string>
+    <string name="stats_week">Woche</string>
+    <string name="stats_month">Monat</string>
+    <string name="stats_quarter">Quartal</string>
+    <string name="stats_year">Jahr</string>
+    <string name="stats_earlier">Früher</string>
+    <string name="stats_later">Später</string>
+    <string name="stats_empty">Keine Spiele in diesem Zeitraum.</string>
+    <string name="stats_days">Gespielte Tage: %1$d</string>
+    <string name="stats_questions">Fragen: %1$d</string>
+    <string name="stats_first_count">Sofort richtig: %1$d (%2$d %%)</string>
+    <string name="stats_failed_count">Mit Fehlern: %1$d</string>
+    <string name="stats_average">Fehlversuche pro Frage: %1$s</string>
+    <string name="stats_first">Sofort richtig</string>
+    <string name="stats_failed">Mit Fehlern</string>
+    <string name="stats_tap_hint">Tippe auf einen Balken, um die Zahlen zu sehen.</string>
+    <string name="stats_items">Nach Objekt</string>
+    <string name="stats_item_line">Gefragt: %1$d · Mit Fehlern: %2$d · Fehlversuche im Schnitt: %3$s</string>
 </resources>

@@ -82,4 +82,22 @@
     <string name="tour_answer_pictures">Napauta sitten kuvaa, joka vastaa nimeä.</string>
     <string name="tour_help_hints">Ei ole kiirettä. Jos vastaat väärin, voit yrittää uudelleen ja saat vihjeitä.</string>
     <string name="tour_help">Ei ole kiirettä. Jos vastaat väärin, voit yrittää uudelleen.</string>
+    <string name="stats_title">Tilastot</string>
+    <string name="stats_week">Viikko</string>
+    <string name="stats_month">Kuukausi</string>
+    <string name="stats_quarter">Neljännes</string>
+    <string name="stats_year">Vuosi</string>
+    <string name="stats_earlier">Aiempi</string>
+    <string name="stats_later">Myöhempi</string>
+    <string name="stats_empty">Ei pelejä tällä jaksolla.</string>
+    <string name="stats_days">Pelipäiviä: %1$d</string>
+    <string name="stats_questions">Kysymyksiä: %1$d</string>
+    <string name="stats_first_count">Heti oikein: %1$d (%2$d %%)</string>
+    <string name="stats_failed_count">Virheitä sisältäneet: %1$d</string>
+    <string name="stats_average">Vääriä yrityksiä kysymystä kohti: %1$s</string>
+    <string name="stats_first">Heti oikein</string>
+    <string name="stats_failed">Virheitä sisältäneet</string>
+    <string name="stats_tap_hint">Napauta palkkia nähdäksesi sen luvut.</string>
+    <string name="stats_items">Kohteittain</string>
+    <string name="stats_item_line">Kysytty: %1$d · Virheitä: %2$d · Vääriä yrityksiä keskimäärin: %3$s</string>
 </resources>

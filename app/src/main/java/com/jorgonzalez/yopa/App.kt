@@ -46,6 +46,7 @@ sealed interface Screen {
     data object ItemPicker : Screen
     data object OwnContent : Screen
     data object Credits : Screen
+    data object Stats : Screen
     data class Game(val categoryId: String) : Screen
     data class Summary(val categoryId: String, val correct: Int, val total: Int) : Screen
 }
@@ -87,6 +88,7 @@ fun YopaApp(settings: Settings, session: TourSession, onLanguageChanged: () -> U
                     onChooseItems = { screen = Screen.ItemPicker },
                     onEditOwn = { screen = Screen.OwnContent },
                     onCredits = { screen = Screen.Credits },
+                    onStats = { screen = Screen.Stats },
                     onReplayTour = {
                         settings.updateMainTourSeen(false)
                         settings.updateGameTourSeen(false)
@@ -94,6 +96,7 @@ fun YopaApp(settings: Settings, session: TourSession, onLanguageChanged: () -> U
                     },
                 )
                 Screen.Credits -> CreditsScreen(onBack = { screen = Screen.Options })
+                Screen.Stats -> StatsScreen(settings = settings, onBack = { screen = Screen.Options })
                 Screen.OwnContent -> OwnContentScreen(onBack = { screen = Screen.Options })
                 Screen.ItemPicker -> ItemPickerScreen(
                     settings = settings,
