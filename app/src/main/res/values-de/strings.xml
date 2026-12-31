@@ -31,6 +31,7 @@
     <string name="settings_keep_screen">Bildschirm während des Spiels anlassen</string>
     <string name="settings_speak">Namen vorlesen</string>
     <string name="settings_show_picked">Bei Fehlern das gewählte Bild nennen</string>
+    <string name="looking_for">Wir suchen:</string>
     <string name="you_picked">Du hast gewählt: %1$s</string>
     <string name="reverse_question">Finde das Bild von:</string>
     <string name="hint_button">Hinweis</string>
