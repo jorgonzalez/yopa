@@ -22,6 +22,7 @@ All notable changes to yopa are recorded here. The format follows
 
 ### Fixed
 
+- The blender has a new first picture; the earlier one is now its last picture.
 - Options: long labels no longer touch their switch.
 - The first flat cap picture fills its frame, so it no longer looks small among four pictures.
 

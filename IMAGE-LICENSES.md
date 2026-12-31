@@ -36,7 +36,7 @@ Changes: each pictogram was placed on a white background and resized to 1024 pix
 | `animals_rabbit_1.webp` | <https://arasaac.org/pictograms/2351> |
 | `animals_sheep_1.webp` | <https://arasaac.org/pictograms/2489> |
 | `animals_turkey_1.webp` | <https://arasaac.org/pictograms/2509> |
-| `appliances_blender_1.webp` | <https://arasaac.org/pictograms/17175> |
+| `appliances_blender_4.webp` | <https://arasaac.org/pictograms/17175> |
 | `appliances_blender_2.webp` | <https://arasaac.org/pictograms/25688> |
 | `appliances_coffee_maker_1.webp` | <https://arasaac.org/pictograms/2297> |
 | `appliances_coffee_maker_2.webp` | <https://arasaac.org/pictograms/8052> |
@@ -202,6 +202,7 @@ Not ARASAAC and not GPL-3.0. Attribution required.
 |---|---|
 | `arasaac/fruits_orange_1.webp` | <https://arasaac.org/pictograms/2483> |
 | `icons/fruits_orange_2.webp` | CC0 illustration "Orange fruit illustration vector", rawpixel, via Openverse (https://www.rawpixel.com/image/7714859/vector-plant-people-logo). No attribution required. |
+| `icons/appliances_blender_1.webp` | CC0 silhouette from SVG Silh, https://svgsilh.com/image/2872602.html, placed on a white square. No attribution required. |
 | `icons/vegetables_zucchini_1.webp` | Icon by max.icons on Flaticon, https://www.flaticon.com/free-icon/zucchini_3944047 (Flaticon free licence, attribution required) |
 
 | `male_coat_2.webp` | <https://arasaac.org/pictograms/9197> |
