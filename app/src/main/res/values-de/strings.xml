@@ -67,6 +67,7 @@
     <string name="own_name_needed">Bitte zuerst einen Namen eingeben</string>
     <string name="settings_show_section">Diesen Abschnitt anzeigen</string>
     <string name="own_min_items">Elemente pro Thema (mindestens %1$d): %2$d</string>
+    <string name="settings_repeat_tour">Anleitung bei jedem Öffnen der App zeigen</string>
     <string name="tour_replay">Anleitung noch einmal zeigen</string>
     <string name="tour_skip">Anleitung überspringen</string>
     <string name="tour_done">Verstanden</string>

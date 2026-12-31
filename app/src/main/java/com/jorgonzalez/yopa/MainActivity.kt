@@ -3,6 +3,7 @@ package com.jorgonzalez.yopa
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import java.util.Locale
@@ -25,7 +26,23 @@ class MainActivity : ComponentActivity() {
         CustomContent.init(applicationContext)
         val settings = Settings(this)
         setContent {
-            YopaApp(settings = settings, onLanguageChanged = { recreate() })
+            YopaApp(settings = settings, session = TourSession.current, onLanguageChanged = { recreate() })
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        TourSession.current.onReturn(SystemClock.elapsedRealtime())
+    }
+
+    override fun onStop() {
+        super.onStop()
+        TourSession.current.onLeave(SystemClock.elapsedRealtime())
+    }
+
+    override fun onDestroy() {
+        // Closed by the user, not recreated for a language change: the next opening is a new session.
+        if (isFinishing) TourSession.current.reset()
+        super.onDestroy()
     }
 }

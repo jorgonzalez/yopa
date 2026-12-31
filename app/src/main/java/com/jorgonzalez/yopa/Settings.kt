@@ -69,6 +69,10 @@ class Settings(context: Context) {
     var gameTourSeen by mutableStateOf(prefs.getBoolean(KEY_TOUR_GAME, false))
         private set
 
+    /** Show the guide once each time the app is opened, for players who do not remember it. */
+    var repeatTour by mutableStateOf(prefs.getBoolean(KEY_REPEAT_TOUR, true))
+        private set
+
     /** Ids of topics the player has hidden as a whole. Their items never appear in a game. */
     var hiddenTopics by mutableStateOf(prefs.getStringSet(KEY_HIDDEN_TOPICS, emptySet()).orEmpty().toSet())
         private set
@@ -137,6 +141,11 @@ class Settings(context: Context) {
         gameTourSeen = seen
     }
 
+    fun updateRepeatTour(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_REPEAT_TOUR, enabled) }
+        repeatTour = enabled
+    }
+
     fun updateTopicHidden(topicId: String, hidden: Boolean) {
         val next = if (hidden) hiddenTopics + topicId else hiddenTopics - topicId
         prefs.edit { putStringSet(KEY_HIDDEN_TOPICS, next) }
@@ -171,6 +180,7 @@ class Settings(context: Context) {
         private const val KEY_HINT_BUTTON = "hint_button"
         private const val KEY_TOUR_MAIN = "tour_main_seen"
         private const val KEY_TOUR_GAME = "tour_game_seen"
+        private const val KEY_REPEAT_TOUR = "repeat_tour"
         private const val KEY_HIDDEN = "hidden_items"
         private const val KEY_HIDDEN_TOPICS = "hidden_topics"
 

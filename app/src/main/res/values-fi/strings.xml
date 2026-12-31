@@ -67,6 +67,7 @@
     <string name="own_name_needed">Kirjoita ensin nimi</string>
     <string name="settings_show_section">Näytä tämä osio</string>
     <string name="own_min_items">Kohteita aiheessa (vähintään %1$d): %2$d</string>
+    <string name="settings_repeat_tour">Näytä opas aina, kun sovellus avataan</string>
     <string name="tour_replay">Näytä opas uudelleen</string>
     <string name="tour_skip">Ohita opas</string>
     <string name="tour_done">Selvä</string>

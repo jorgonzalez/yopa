@@ -67,6 +67,7 @@
     <string name="own_name_needed">Scrie mai întâi un nume</string>
     <string name="settings_show_section">Arată această secțiune</string>
     <string name="own_min_items">Elemente pe subiect (minim %1$d): %2$d</string>
+    <string name="settings_repeat_tour">Arată ghidul la fiecare deschidere a aplicației</string>
     <string name="tour_replay">Arată ghidul din nou</string>
     <string name="tour_skip">Sari peste ghid</string>
     <string name="tour_done">Am înțeles</string>

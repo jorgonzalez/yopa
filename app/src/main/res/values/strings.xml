@@ -67,6 +67,7 @@
     <string name="own_name_needed">Type a name first</string>
     <string name="settings_show_section">Show this section</string>
     <string name="own_min_items">Items per topic (minimum %1$d): %2$d</string>
+    <string name="settings_repeat_tour">Show the guide each time the app opens</string>
     <string name="tour_replay">Show the guide again</string>
     <string name="tour_skip">Skip the guide</string>
     <string name="tour_done">Got it</string>

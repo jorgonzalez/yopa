@@ -6,6 +6,12 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Guide: it now runs each time the app is opened, or after 30 minutes away, for players who do not
+  remember it. After the first time, the main screen only explains how to start. It never interrupts a
+  game in progress. "Show the guide each time the app opens" in Options turns it off.
+
 ### Fixed
 
 - Options: long labels no longer touch their switch.

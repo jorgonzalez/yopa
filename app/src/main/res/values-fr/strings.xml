@@ -67,6 +67,7 @@
     <string name="own_name_needed">Écris d\'abord un nom</string>
     <string name="settings_show_section">Afficher cette section</string>
     <string name="own_min_items">Éléments par thème (minimum %1$d) : %2$d</string>
+    <string name="settings_repeat_tour">Afficher le guide à chaque ouverture de l\'application</string>
     <string name="tour_replay">Revoir le guide</string>
     <string name="tour_skip">Passer le guide</string>
     <string name="tour_done">Compris</string>

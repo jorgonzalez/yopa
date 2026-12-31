@@ -1,6 +1,7 @@
 package com.jorgonzalez.yopa
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -28,6 +29,40 @@ class TourTest {
         AnswerMode.entries.forEach { mode ->
             assertTrue(mode.name, Tour.game(mode).any { it.target == TourTarget.ANSWER })
         }
+    }
+
+    @Test
+    fun theGuideRunsTheFirstTimeEvenWhenRepeatIsOff() =
+        assertTrue(Tour.due(seenBefore = false, repeat = false, shownThisSession = false))
+
+    @Test
+    fun theGuideRepeatsOncePerSessionOnlyWhenRepeatIsOn() {
+        assertTrue(Tour.due(seenBefore = true, repeat = true, shownThisSession = false))
+        assertFalse(Tour.due(seenBefore = true, repeat = true, shownThisSession = true))
+        assertFalse(Tour.due(seenBefore = true, repeat = false, shownThisSession = false))
+    }
+
+    @Test
+    fun theRepeatedMainGuideOnlyExplainsHowToStart() =
+        assertEquals(listOf(TourTarget.TOPIC), Tour.mainRepeat.map { it.target })
+
+    private fun sessionAfterAway(millis: Long) = TourSession().apply {
+        mainShown = true
+        gameShown = true
+        onLeave(1_000)
+        onReturn(1_000 + millis)
+    }
+
+    @Test
+    fun aShortBreakKeepsTheSession() {
+        val session = sessionAfterAway(TourSession.NEW_SESSION_AFTER_MS - 1)
+        assertTrue(session.mainShown && session.gameShown)
+    }
+
+    @Test
+    fun aLongBreakStartsANewSession() {
+        val session = sessionAfterAway(TourSession.NEW_SESSION_AFTER_MS)
+        assertFalse(session.mainShown || session.gameShown)
     }
 
     @Test
