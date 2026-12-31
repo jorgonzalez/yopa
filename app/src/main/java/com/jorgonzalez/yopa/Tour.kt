@@ -28,6 +28,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -68,6 +69,13 @@ object Tour {
         TourStep(TourTarget.OPTIONS, R.string.tour_options),
     )
 
+    /** The main screen's guide after the first time: only how to start, without the step about Options. */
+    val mainRepeat = main.filter { it.target == TourTarget.TOPIC }
+
+    /** Whether a screen's guide should run: always the first time, then once per session if [repeat] is on. */
+    fun due(seenBefore: Boolean, repeat: Boolean, shownThisSession: Boolean): Boolean =
+        !seenBefore || (repeat && !shownThisSession)
+
     fun game(mode: AnswerMode): List<TourStep> = when (mode) {
         AnswerMode.TYPE -> listOf(
             TourStep(TourTarget.PICTURE, R.string.tour_picture),
@@ -101,6 +109,41 @@ object Tour {
             below >= above -> lowest
             else -> areaTop
         }.coerceIn(areaTop, lowest)
+    }
+}
+
+/**
+ * Which guides have been shown since the app was opened. It lives as long as the process, so changing the
+ * language (which recreates the activity) does not start a new session. Android can keep the process for
+ * days, so being away for [NEW_SESSION_AFTER_MS] starts a new session too.
+ */
+class TourSession {
+    var mainShown by mutableStateOf(false)
+    var gameShown by mutableStateOf(false)
+    private var leftAt: Long? = null
+
+    /** The app went out of view. [now] is time since boot, in milliseconds. */
+    fun onLeave(now: Long) {
+        leftAt = now
+    }
+
+    /** The app came into view. */
+    fun onReturn(now: Long) {
+        val left = leftAt ?: return
+        leftAt = null
+        if (now - left >= NEW_SESSION_AFTER_MS) reset()
+    }
+
+    fun reset() {
+        mainShown = false
+        gameShown = false
+    }
+
+    companion object {
+        const val NEW_SESSION_AFTER_MS = 30 * 60 * 1000L
+
+        /** The session of the running app. */
+        val current = TourSession()
     }
 }
 
@@ -150,7 +193,7 @@ fun TourOverlay(steps: List<TourStep>, lang: String, speak: Boolean, onDone: () 
             content = {
                 TourCard(
                     text = stringResource(step.text),
-                    position = "${index + 1} / ${steps.size}",
+                    position = if (steps.size > 1) "${index + 1} / ${steps.size}" else null,
                     last = last,
                     lang = lang,
                     speak = speak,
@@ -186,7 +229,7 @@ fun TourOverlay(steps: List<TourStep>, lang: String, speak: Boolean, onDone: () 
 @Composable
 private fun TourCard(
     text: String,
-    position: String,
+    position: String?,
     last: Boolean,
     lang: String,
     speak: Boolean,
@@ -205,7 +248,9 @@ private fun TourCard(
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(position, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                if (position != null) {
+                    Text(position, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                }
                 Text(
                     text = text,
                     style = MaterialTheme.typography.titleMedium,

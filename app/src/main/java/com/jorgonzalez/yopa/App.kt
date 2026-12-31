@@ -51,13 +51,21 @@ sealed interface Screen {
 }
 
 @Composable
-fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
+fun YopaApp(settings: Settings, session: TourSession, onLanguageChanged: () -> Unit) {
     YopaTheme(dark = settings.darkMode) {
         var screen by remember { mutableStateOf<Screen>(Screen.Main) }
-        // The guide runs the first time each screen opens, and again when asked for in Options.
+        // The guide runs the first time each screen opens, then once per session unless switched off in
+        // Options, and again when asked for there. The game's guide is decided when the game opens, so a
+        // new session never interrupts a game that is already going.
+        var gameTourOpen by remember(screen) {
+            mutableStateOf(
+                screen is Screen.Game && Tour.due(settings.gameTourSeen, settings.repeatTour, session.gameShown),
+            )
+        }
         val tour = when {
-            screen == Screen.Main && !settings.mainTourSeen -> Tour.main
-            screen is Screen.Game && !settings.gameTourSeen -> remember(settings.answerMode) { Tour.game(settings.answerMode) }
+            screen == Screen.Main && Tour.due(settings.mainTourSeen, settings.repeatTour, session.mainShown) ->
+                if (settings.mainTourSeen) Tour.mainRepeat else Tour.main
+            gameTourOpen -> remember(settings.answerMode) { Tour.game(settings.answerMode) }
             else -> null
         }
         // While the guide is open, screen readers must not reach the screen below it.
@@ -113,7 +121,14 @@ fun YopaApp(settings: Settings, onLanguageChanged: () -> Unit) {
                 lang = settings.language,
                 speak = settings.speakNames,
                 onDone = {
-                    if (screen == Screen.Main) settings.updateMainTourSeen(true) else settings.updateGameTourSeen(true)
+                    if (screen == Screen.Main) {
+                        session.mainShown = true
+                        settings.updateMainTourSeen(true)
+                    } else {
+                        gameTourOpen = false
+                        session.gameShown = true
+                        settings.updateGameTourSeen(true)
+                    }
                 },
             )
         }

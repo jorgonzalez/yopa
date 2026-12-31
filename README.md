@@ -14,8 +14,8 @@ instead of penalties.
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
   Names can be read aloud with the phone's voice.
-- **Guide:** a short guide explains the main screen and the first game. To see it again, use
-  "Show the guide again" in Options.
+- **Guide:** a short guide explains the main screen and the first game each time the app is opened, or
+  after 30 minutes away. Options can turn this off, and "Show the guide again" there runs the full guide.
 - **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.
 
 ## Screenshots
