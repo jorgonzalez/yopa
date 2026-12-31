@@ -325,7 +325,7 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/fruits_apple_3.webp` | pexels-joolsmagools-39309054_apple | Pexels contributor | Pexels licence (no attribution required) | pexels.com |
 | `photos/fruits_pear_3.webp` | pexels-kate-l-2149358429-31024474_pear | Pexels contributor | Pexels licence (no attribution required) | pexels.com |
 | `photos/male_cap_3.webp` | pexels-man-1867009_1920_cap_gorro | Pexels contributor | Pexels licence (no attribution required) | pexels.com |
-| `photos/male_gorra_1.webp` | signal-2026-12-28-12-32-42-131_002_picto | project owner (own photograph, cut out) | own work, supplied by the project owner | not published |
+| `photos/male_gorra_1.webp` | signal-2026-12-28-12-32-42-131_002_picto | project owner (own photograph, cut out and cropped) | own work, supplied by the project owner | not published |
 | `photos/male_gorra_4.webp` | signal-2026-12-28-12-32-42-131_003 | project owner (own photograph) | own work, supplied by the project owner | not published |
 | `photos/fruits_lemon_3.webp` | pexels-natalia-kurt-1835324-4090363_lemon | Pexels contributor | Pexels licence (no attribution required) | pexels.com |
 | `photos/fruits_orange_3.webp` | pexels-ndaarsa-38516693_orange | Pexels contributor | Pexels licence (no attribution required) | pexels.com |

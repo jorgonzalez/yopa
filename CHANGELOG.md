@@ -15,6 +15,7 @@ All notable changes to yopa are recorded here. The format follows
 ### Fixed
 
 - Options: long labels no longer touch their switch.
+- The first flat cap picture fills its frame, so it no longer looks small among four pictures.
 
 ## [0.6.0] - 2026-12-31
 
