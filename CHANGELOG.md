@@ -8,7 +8,7 @@ All notable changes to yopa are recorded here. The format follows
 
 ### Changed
 
-- Choosing from four pictures: the button on the card after a wrong tap says "OK" ("De acuerdo" in Spanish)
+- Choosing from four pictures: the button on the card after a wrong tap says "OK" ("Aceptar" in Spanish)
   instead of "Continue", which sounded like going to the next item.
 
 ## [0.9.0] - 2027-01-01

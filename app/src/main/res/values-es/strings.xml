@@ -33,7 +33,7 @@
     <string name="settings_show_picked">Mostrar qué imagen se ha elegido al fallar</string>
     <string name="looking_for">Buscamos:</string>
     <string name="you_picked">Has elegido: %1$s</string>
-    <string name="wrong_pick_ok">De acuerdo</string>
+    <string name="wrong_pick_ok">Aceptar</string>
     <string name="reverse_question">Busca la imagen de:</string>
     <string name="hint_button">Pista</string>
     <string name="answer_was">La respuesta era: %1$s</string>
