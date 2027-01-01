@@ -6,6 +6,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.9.1] - 2027-01-01
+
 ### Changed
 
 - Choosing from four pictures: the button on the card after a wrong tap says "OK" ("Aceptar" in Spanish)
