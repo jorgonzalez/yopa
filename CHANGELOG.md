@@ -10,6 +10,8 @@ All notable changes to yopa are recorded here. The format follows
 
 - New topic, Nuts: walnut, almond, hazelnut, pistachio, chestnut and sunflower seeds, each with a drawing
   and a photo. They also appear in the mixed run.
+- Choosing from four pictures: the card after a wrong tap has a "Continue" button, to try again without
+  waiting. Without it, the card still closes by itself after five seconds.
 
 ### Changed
 

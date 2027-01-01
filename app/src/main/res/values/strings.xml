@@ -33,6 +33,7 @@
     <string name="settings_show_picked">Show which picture was chosen by mistake</string>
     <string name="looking_for">We are looking for:</string>
     <string name="you_picked">You chose: %1$s</string>
+    <string name="keep_going">Continue</string>
     <string name="reverse_question">Find the picture of:</string>
     <string name="hint_button">Hint</string>
     <string name="answer_was">The answer was: %1$s</string>

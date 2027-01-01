@@ -295,6 +295,10 @@ fun GameScreen(
                     wanted = displayName,
                     name = Catalog.itemName(option, lang),
                     path = reverseTiles.firstOrNull { it.first.id == option.id }?.second,
+                    onContinue = {
+                        Speech.stop()
+                        picked = null
+                    },
                 )
             }
 
@@ -444,6 +448,9 @@ private const val AUTO_NEXT_DELAY_MS = 3000L
 /** How long the message about a picture tapped by mistake stays on screen. */
 private const val PICKED_SHOWN_MS = 5000L
 
+/** How long that message stays at least, before its button reacts. */
+private const val PICKED_MIN_SHOWN_MS = 600L
+
 /** Extra wait, after tapping "listen", before automatic mode moves on. */
 private const val LISTEN_EXTRA_MS = 1000L
 
@@ -508,11 +515,17 @@ private fun ReverseGrid(
 /**
  * Four pictures: after a wrong tap, repeats what we are looking for and names the tapped picture, in the
  * center over the dimmed pictures. The tapped name stays right under its picture. No cross and no red, so that a mistake does not feel like a failure. It takes the taps
- * while it is shown, so nothing below reacts until it is gone.
+ * while it is shown, so nothing below reacts until it is gone: by itself, or with the button.
  */
 @Composable
-private fun WrongPickCard(wanted: String, name: String, path: String?) {
+private fun WrongPickCard(wanted: String, name: String, path: String?, onContinue: () -> Unit) {
     val bitmap = rememberAsset(path).value
+    // A quick second tap on the pictures may land on the button: it must not close the card unread.
+    var canContinue by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(PICKED_MIN_SHOWN_MS)
+        canContinue = true
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -526,6 +539,7 @@ private fun WrongPickCard(wanted: String, name: String, path: String?) {
                 .clip(RoundedCornerShape(24.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .border(4.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(24.dp))
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -555,6 +569,7 @@ private fun WrongPickCard(wanted: String, name: String, path: String?) {
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
+            BigButton(text = stringResource(R.string.keep_going), onClick = { if (canContinue) onContinue() })
         }
     }
 }
