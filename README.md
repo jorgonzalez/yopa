@@ -14,7 +14,8 @@ instead of penalties.
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
   Names can be read aloud with the phone's voice. With four pictures, every wrong tap repeats the
-  name we are looking for and names the picture that was tapped; Options can turn this off.
+  name we are looking for and names the picture that was tapped, and a button goes
+  back to the pictures; Options can turn this off.
 - **Guide:** a short guide explains the main screen and the first game each time the app is opened, or
   after 30 minutes away. Options can turn this off, and "Show the guide again" there runs the full guide.
 - **Statistics:** for caretakers, Options shows progress by week, month, quarter or year, and the items that

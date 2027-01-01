@@ -33,6 +33,7 @@
     <string name="settings_show_picked">Näytä väärin valitun kuvan nimi</string>
     <string name="looking_for">Etsimme:</string>
     <string name="you_picked">Valitsit: %1$s</string>
+    <string name="keep_going">Jatka</string>
     <string name="reverse_question">Etsi kuva:</string>
     <string name="hint_button">Vihje</string>
     <string name="answer_was">Oikea vastaus oli: %1$s</string>
