@@ -295,7 +295,7 @@ fun GameScreen(
                     wanted = displayName,
                     name = Catalog.itemName(option, lang),
                     path = reverseTiles.firstOrNull { it.first.id == option.id }?.second,
-                    onContinue = {
+                    onOk = {
                         Speech.stop()
                         picked = null
                     },
@@ -518,13 +518,13 @@ private fun ReverseGrid(
  * while it is shown, so nothing below reacts until it is gone: by itself, or with the button.
  */
 @Composable
-private fun WrongPickCard(wanted: String, name: String, path: String?, onContinue: () -> Unit) {
+private fun WrongPickCard(wanted: String, name: String, path: String?, onOk: () -> Unit) {
     val bitmap = rememberAsset(path).value
     // A quick second tap on the pictures may land on the button: it must not close the card unread.
-    var canContinue by remember { mutableStateOf(false) }
+    var canClose by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(PICKED_MIN_SHOWN_MS)
-        canContinue = true
+        canClose = true
     }
     Box(
         modifier = Modifier
@@ -569,7 +569,7 @@ private fun WrongPickCard(wanted: String, name: String, path: String?, onContinu
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
-            BigButton(text = stringResource(R.string.keep_going), onClick = { if (canContinue) onContinue() })
+            BigButton(text = stringResource(R.string.wrong_pick_ok), onClick = { if (canClose) onOk() })
         }
     }
 }

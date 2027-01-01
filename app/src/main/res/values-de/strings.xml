@@ -33,7 +33,7 @@
     <string name="settings_show_picked">Bei Fehlern das gewählte Bild nennen</string>
     <string name="looking_for">Wir suchen:</string>
     <string name="you_picked">Du hast gewählt: %1$s</string>
-    <string name="keep_going">Weiter</string>
+    <string name="wrong_pick_ok">OK</string>
     <string name="reverse_question">Finde das Bild von:</string>
     <string name="hint_button">Hinweis</string>
     <string name="answer_was">Die Antwort war: %1$s</string>

@@ -33,7 +33,7 @@
     <string name="settings_show_picked">Arată ce imagine a fost aleasă greșit</string>
     <string name="looking_for">Căutăm:</string>
     <string name="you_picked">Ai ales: %1$s</string>
-    <string name="keep_going">Continuă</string>
+    <string name="wrong_pick_ok">OK</string>
     <string name="reverse_question">Găsește imaginea pentru:</string>
     <string name="hint_button">Indiciu</string>
     <string name="answer_was">Răspunsul era: %1$s</string>
