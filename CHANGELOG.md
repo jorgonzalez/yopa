@@ -12,11 +12,19 @@ All notable changes to yopa are recorded here. The format follows
   and a photo. They also appear in the mixed run.
 - Choosing from four pictures: the card after a wrong tap has a "Continue" button, to try again without
   waiting. Without it, the card still closes by itself after five seconds.
+- My items: the pictures of an item can be put in another order, with large up and down buttons. The first
+  one is used when choosing from four pictures.
 
 ### Changed
 
 - Peanuts moved from Legumes to Nuts. Their statistics are kept, and they stay hidden if they were hidden
   one by one. If the whole Legumes topic was hidden, peanuts now appear under Nuts.
+
+### Fixed
+
+- My items: deleting a picture was hard. Its button was small, hidden on dark pictures, and off the screen for
+  the fourth picture on a phone. It is now large, beside the picture, and asks first.
+- My items: a new picture always goes last. Before, it took the place of a deleted one.
 
 ## [0.8.1] - 2026-12-31
 

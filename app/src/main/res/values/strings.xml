@@ -63,6 +63,10 @@
     <string name="own_take_photo">Take photo</string>
     <string name="own_from_gallery">From gallery</string>
     <string name="own_photos">Pictures (up to 4)</string>
+    <string name="own_photos_hint">The first picture is the one used in “Choose from 4 pictures”.</string>
+    <string name="own_photo_up">Move up: picture %1$d</string>
+    <string name="own_photo_down">Move down: picture %1$d</string>
+    <string name="own_photo_delete">Delete picture %1$d</string>
     <string name="own_empty">Nothing here yet.</string>
     <string name="own_back">Back</string>
     <string name="settings_edit_own">Edit my items</string>
