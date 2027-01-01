@@ -6,6 +6,16 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- New topic, Nuts: walnut, almond, hazelnut, pistachio, chestnut and sunflower seeds, each with a drawing
+  and a photo. They also appear in the mixed run.
+
+### Changed
+
+- Peanuts moved from Legumes to Nuts. Their statistics are kept, and they stay hidden if they were hidden
+  one by one. If the whole Legumes topic was hidden, peanuts now appear under Nuts.
+
 ## [0.8.1] - 2026-12-31
 
 ### Changed

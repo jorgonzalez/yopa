@@ -7,7 +7,7 @@ animal and names it. It is designed for older people and people with cognitive
 impairment: large text and buttons, high contrast, no timers, and gentle hints
 instead of penalties.
 
-- **Topics:** men's and women's clothing, fruits, vegetables, legumes, liquids,
+- **Topics:** men's and women's clothing, fruits, vegetables, legumes, nuts, liquids,
   kitchen appliances, means of transport, animals, colors, and a mixed run. In advanced mode you can also
   add your own topics and items, with up to four pictures each.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,

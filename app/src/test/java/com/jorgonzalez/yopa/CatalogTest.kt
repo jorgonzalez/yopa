@@ -85,4 +85,28 @@ class CatalogTest {
         val options = Choices.build(color, listOf(color, fruit), "es")
         assertEquals(listOf(color), options)
     }
+
+    @Test
+    fun peanutsAreNutsAndNotLegumes() {
+        assertEquals("nuts", Catalog.items.single { it.id == "peanuts" }.category)
+    }
+
+    @Test
+    fun noAnswerIsAcceptedForTwoNuts() {
+        val nuts = Catalog.itemsIn("nuts")
+        Catalog.LANGUAGES.forEach { lang ->
+            nuts.forEach { nut ->
+                Catalog.acceptedAnswers(nut, lang).forEach { answer ->
+                    val matching = nuts.filter { Answers.matches(answer, Catalog.acceptedAnswers(it, lang), lang) }
+                    assertEquals("$answer in $lang", listOf(nut), matching)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun spanishPluralOfNuezIsAccepted() {
+        val walnut = Catalog.items.first { it.id == "walnut" }
+        assertTrue(Answers.matches("las nueces", Catalog.acceptedAnswers(walnut, "es"), "es"))
+    }
 }

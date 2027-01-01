@@ -97,7 +97,6 @@ Changes: each pictogram was placed on a white background and resized to 1024 pix
 | `legumes_chickpeas_2.webp` | <https://arasaac.org/pictograms/38594> |
 | `legumes_lentils_1.webp` | <https://arasaac.org/pictograms/2448> |
 | `legumes_lentils_2.webp` | <https://arasaac.org/pictograms/38593> |
-| `legumes_peanuts_1.webp` | <https://arasaac.org/pictograms/2674> |
 | `legumes_peas_1.webp` | <https://arasaac.org/pictograms/7182> |
 | `legumes_peas_2.webp` | <https://arasaac.org/pictograms/23847> |
 | `legumes_white_beans_1.webp` | <https://arasaac.org/pictograms/38595> |
@@ -143,6 +142,14 @@ Changes: each pictogram was placed on a white background and resized to 1024 pix
 | `male_trousers_2.webp` | <https://arasaac.org/pictograms/7193> |
 | `male_vest_1.webp` | <https://arasaac.org/pictograms/2698> |
 | `male_vest_2.webp` | <https://arasaac.org/pictograms/2310> |
+| `nuts_almond_1.webp` | <https://arasaac.org/pictograms/35143> |
+| `nuts_almond_2.webp` | <https://arasaac.org/pictograms/8292> |
+| `nuts_chestnut_1.webp` | <https://arasaac.org/pictograms/8302> |
+| `nuts_hazelnut_1.webp` | <https://arasaac.org/pictograms/2988> |
+| `nuts_peanuts_1.webp` | <https://arasaac.org/pictograms/2674> |
+| `nuts_pistachio_1.webp` | <https://arasaac.org/pictograms/8322> |
+| `nuts_sunflower_seeds_1.webp` | <https://arasaac.org/pictograms/3371> |
+| `nuts_walnut_1.webp` | <https://arasaac.org/pictograms/2880> |
 | `transport_airplane_1.webp` | <https://arasaac.org/pictograms/6924> |
 | `transport_airplane_2.webp` | <https://arasaac.org/pictograms/9205> |
 | `transport_ambulance_1.webp` | <https://arasaac.org/pictograms/6899> |
@@ -310,7 +317,7 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/vegetables_spinach_3.webp` | kost9n4-spinach-1248955_1920_spinach | kost9n4 | Pixabay licence (no attribution required) | pixabay.com |
 | `photos/liquids_sparkling_water_3.webp` | pexels-artempodrez-4612341_sparkling_water | Pexels contributor (Artem Podrez) | Pexels licence (no attribution required) | pexels.com |
 | `photos/legumes_peas_3.webp` | pexels-gunshe-5125097_peas | Pexels contributor (gunshe) | Pexels licence (no attribution required) | pexels.com |
-| `photos/legumes_peanuts_3.webp` | pexels-l-lum-2158594693-35614009_peanuts | Pexels contributor (L. Lum) | Pexels licence (no attribution required) | pexels.com |
+| `photos/nuts_peanuts_3.webp` | pexels-l-lum-2158594693-35614009_peanuts | Pexels contributor (L. Lum) | Pexels licence (no attribution required) | pexels.com |
 | `photos/vegetables_broccoli_3.webp` | pexels-l-lum-2158594693-38948397_broccoli | Pexels contributor (L. Lum) | Pexels licence (no attribution required) | pexels.com |
 | `photos/vegetables_leek_3.webp` | pexels-larisa-p-3274072-4965038_leek | Pexels contributor (Larisa P) | Pexels licence (no attribution required) | pexels.com |
 | `photos/legumes_chickpeas_3.webp` | pexels-mahmoud-yahyaoui-27867129_chickpeas | Pexels contributor (Mahmoud Yahyaoui) | Pexels licence (no attribution required) | pexels.com |
@@ -377,6 +384,12 @@ Photos with their own licences, listed below. Pexels and Pixabay photos are unde
 | `photos/male_camiseta_interior_3.webp` | pexels-sharon-snider-2339082-15072827_underwear_shirt | Pexels contributor (Sharon Snider) | Pexels licence (no attribution required) | pexels.com |
 | `fruits_blueberry_3.webp` | Blueberries | Oven Fresh, USDA Agricultural Research Service | Public domain | <https://commons.wikimedia.org/wiki/File:Blueberries.jpg> |
 | `fruits_raspberry_3.webp` | Raspberry - whole (Rubus idaeus) | Ivar Leidus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:Raspberry_-_whole_(Rubus_idaeus).jpg> |
+| `photos/nuts_walnut_3.webp` | Noces Walnuts Nueces | Lmbuga (Luis Miguel Bugallo Sánchez) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:Noces_Walnuts_Nueces.jpg> |
+| `photos/nuts_almond_3.webp` | Almonds02 | Danielle Keller (Danielle_dk) | Public domain, cropped and resized | <https://commons.wikimedia.org/wiki/File:Almonds02.jpg> |
+| `photos/nuts_hazelnut_3.webp` | Hazelnuts | Fir0002 at English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:Hazelnuts.jpg> |
+| `photos/nuts_pistachio_3.webp` | 20170530 Pistazie stacked | Granada | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:20170530_Pistazie_stacked.jpg> |
+| `photos/nuts_chestnut_3.webp` | 2006-11-16Castanea sativa01 | Wildfeuer | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:2006-11-16Castanea_sativa01.jpg> |
+| `photos/nuts_sunflower_seeds_3.webp` | 9248Cuisine Foods Seeds Snack Baliuag Bulacan 15 | Judgefloro | [CC0](https://creativecommons.org/publicdomain/zero/1.0/), cropped and resized | <https://commons.wikimedia.org/wiki/File:9248Cuisine_Foods_Seeds_Snack_Baliuag_Bulacan_15.jpg> |
 
 
 ## Illustrations (`images/`)
