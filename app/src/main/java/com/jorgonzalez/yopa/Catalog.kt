@@ -41,6 +41,14 @@ object Catalog {
         "raincoat" to mapOf("es" to listOf("chubasquero")),
         "sweater" to mapOf("es" to listOf("suéter")),
         "broccoli" to mapOf("es" to listOf("brocoli")),
+        // Nuts: plurals that are not just an added "s" or "es", and other common names.
+        "peanuts" to mapOf("es" to listOf("maní")),
+        "walnut" to mapOf("es" to listOf("nueces"), "de" to listOf("Walnüsse"), "fi" to listOf("saksanpähkinät"), "it" to listOf("noci"), "ro" to listOf("nuci")),
+        "almond" to mapOf("de" to listOf("Mandeln"), "fi" to listOf("mantelit"), "it" to listOf("mandorle"), "ro" to listOf("migdale")),
+        "hazelnut" to mapOf("de" to listOf("Haselnüsse"), "fi" to listOf("hasselpähkinät"), "it" to listOf("nocciole"), "ro" to listOf("alune")),
+        "pistachio" to mapOf("de" to listOf("Pistazien"), "fi" to listOf("pistaasipähkinät", "pistaasi"), "it" to listOf("pistacchi")),
+        "chestnut" to mapOf("fr" to listOf("marron"), "de" to listOf("Kastanien", "Marone", "Maronen"), "fi" to listOf("kastanjat"), "it" to listOf("castagne"), "ro" to listOf("castane")),
+        "sunflower_seeds" to mapOf("es" to listOf("pipas de girasol"), "pt" to listOf("pevides")),
         "color_red" to mapOf("es" to listOf("roja", "colorado"), "it" to listOf("rossa"), "pt" to listOf("vermelha", "encarnado"), "ro" to listOf("roșie")),
         "color_blue" to mapOf("fr" to listOf("bleue"), "it" to listOf("azzurro"), "ro" to listOf("albastră")),
         "color_yellow" to mapOf("es" to listOf("amarilla"), "it" to listOf("gialla"), "pt" to listOf("amarela"), "ro" to listOf("galbenă")),
@@ -60,6 +68,7 @@ object Catalog {
         Category("fruits", "🍎", names("Frutas", "Fruits", "Fruits", "Obst", "Hedelmät", "Frutta", "Frutas", "Fructe")),
         Category("vegetables", "🥕", names("Verduras", "Vegetables", "Légumes", "Gemüse", "Vihannekset", "Verdure", "Legumes", "Legume")),
         Category("legumes", "🫘", names("Legumbres", "Legumes", "Légumineuses", "Hülsenfrüchte", "Palkokasvit", "Legumi", "Leguminosas", "Leguminoase")),
+        Category("nuts", "🥜", names("Frutos secos", "Nuts", "Fruits à coque", "Nüsse", "Pähkinät", "Frutta secca", "Frutos secos", "Nuci și alune")),
         Category("liquids", "💧", names("Líquidos", "Liquids", "Liquides", "Flüssigkeiten", "Nesteet", "Liquidi", "Líquidos", "Lichide")),
         Category("appliances", "🍳", names("Electrodomésticos", "Kitchen appliances", "Électroménager", "Küchengeräte", "Keittiökoneet", "Elettrodomestici", "Eletrodomésticos", "Electrocasnice")),
         Category("transport", "🚗", names("Medios de transporte", "Means of transport", "Moyens de transport", "Verkehrsmittel", "Kulkuneuvot", "Mezzi di trasporto", "Meios de transporte", "Mijloace de transport")),
@@ -150,7 +159,14 @@ object Catalog {
         item("white_beans", "legumes", "alubias blancas", "white beans", "haricots blancs", "weiße Bohnen", "valkoiset pavut", "fagioli bianchi", "feijão-branco", "fasole albă"),
         item("peas", "legumes", "guisantes", "peas", "petits pois", "Erbsen", "herneet", "piselli", "ervilhas", "mazăre"),
 
-        item("peanuts", "legumes", "cacahuete", "peanuts", "cacahuète", "Erdnüsse", "maapähkinä", "arachidi", "amendoim", "arahide"),
+        // Nuts, and the seeds eaten like them
+        item("peanuts", "nuts", "cacahuete", "peanuts", "cacahuète", "Erdnüsse", "maapähkinä", "arachidi", "amendoim", "arahide"),
+        item("walnut", "nuts", "nuez", "walnut", "noix", "Walnuss", "saksanpähkinä", "noce", "noz", "nucă"),
+        item("almond", "nuts", "almendra", "almond", "amande", "Mandel", "manteli", "mandorla", "amêndoa", "migdală"),
+        item("hazelnut", "nuts", "avellana", "hazelnut", "noisette", "Haselnuss", "hasselpähkinä", "nocciola", "avelã", "alună"),
+        item("pistachio", "nuts", "pistacho", "pistachio", "pistache", "Pistazie", "pistaasipähkinä", "pistacchio", "pistácio", "fistic"),
+        item("chestnut", "nuts", "castaña", "chestnut", "châtaigne", "Kastanie", "kastanja", "castagna", "castanha", "castană"),
+        item("sunflower_seeds", "nuts", "pipas", "sunflower seeds", "graines de tournesol", "Sonnenblumenkerne", "auringonkukansiemenet", "semi di girasole", "sementes de girassol", "semințe de floarea-soarelui"),
 
         // Liquids
         item("olive_oil", "liquids", "aceite de oliva", "olive oil", "huile d'olive", "Olivenöl", "oliiviöljy", "olio d'oliva", "azeite", "ulei de măsline"),
