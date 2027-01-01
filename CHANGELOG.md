@@ -6,6 +6,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2027-01-01
+
 ### Added
 
 - New topic, Nuts: walnut, almond, hazelnut, pistachio, chestnut and sunflower seeds, each with a drawing
