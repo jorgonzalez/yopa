@@ -113,23 +113,21 @@ object CustomContent {
 
     /** The photos of an item that exist, as paths the picture loader understands, in slot order. */
     fun photoPaths(category: String, itemId: String): List<String> =
-        (1..PHOTO_SLOTS).mapNotNull { slot ->
-            photoFile(category, itemId, slot).takeIf { it.exists() }?.let { FILE_PREFIX + it.path }
-        }
+        photoFiles(category, itemId).existing().map { FILE_PREFIX + it.path }
 
     fun photoCount(category: String, itemId: String): Int = photoPaths(category, itemId).size
 
-    /** Saves a photo in the first free slot. [open] is called once per pass, so it must be able to reopen the source. */
+    /** Saves a photo after the ones there are. [open] is called once per pass, so it must be able to reopen the source. */
     fun addPhoto(topic: String, itemId: String, open: () -> InputStream?): Boolean {
-        val slot = (1..PHOTO_SLOTS).firstOrNull { !photoFile(topic, itemId, it).exists() } ?: return false
-        return savePhoto(open, photoFile(topic, itemId, slot))
+        val dest = photoFiles(topic, itemId).nextFree() ?: return false
+        return savePhoto(open, dest)
     }
 
     /** Removes the photo at [index] (0-based, in the order shown). */
-    fun removePhoto(topic: String, itemId: String, index: Int) {
-        val existing = (1..PHOTO_SLOTS).map { photoFile(topic, itemId, it) }.filter { it.exists() }
-        existing.getOrNull(index)?.delete()
-    }
+    fun removePhoto(topic: String, itemId: String, index: Int) = photoFiles(topic, itemId).remove(index)
+
+    /** Swaps two photos of an item (0-based, in the order shown). The first one is used when choosing from four pictures. */
+    fun swapPhotos(topic: String, itemId: String, a: Int, b: Int) = photoFiles(topic, itemId).swap(a, b)
 
     /** Where the camera writes its full-size photo before it is cropped and saved. */
     fun cameraFile(): File = File(folder ?: error("CustomContent not initialised"), "camera.jpg")
@@ -153,8 +151,8 @@ object CustomContent {
             ?.forEach { it.delete() }
     }
 
-    private fun photoFile(topic: String, itemId: String, slot: Int): File =
-        File(folder ?: error("CustomContent not initialised"), "${topic}_${itemId}_$slot.webp")
+    private fun photoFiles(topic: String, itemId: String) =
+        PhotoFiles(folder ?: error("CustomContent not initialised"), "${topic}_${itemId}_", PHOTO_SLOTS)
 
     /** Decodes, turns upright, crops to a centred square and saves as a WebP picture. */
     private fun savePhoto(open: () -> InputStream?, dest: File): Boolean {

@@ -63,6 +63,10 @@
     <string name="own_take_photo">Fă o poză</string>
     <string name="own_from_gallery">Din galerie</string>
     <string name="own_photos">Imagini (până la 4)</string>
+    <string name="own_photos_hint">Prima poză este cea folosită la „Alege din 4 imagini”.</string>
+    <string name="own_photo_up">Mută poza %1$d mai sus</string>
+    <string name="own_photo_down">Mută poza %1$d mai jos</string>
+    <string name="own_photo_delete">Șterge poza %1$d</string>
     <string name="own_empty">Încă nimic aici.</string>
     <string name="own_back">Înapoi</string>
     <string name="settings_edit_own">Editează elementele mele</string>

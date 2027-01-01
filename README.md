@@ -9,7 +9,7 @@ instead of penalties.
 
 - **Topics:** men's and women's clothing, fruits, vegetables, legumes, nuts, liquids,
   kitchen appliances, means of transport, animals, colors, and a mixed run. In advanced mode you can also
-  add your own topics and items, with up to four pictures each.
+  add your own topics and items, with up to four pictures each, in the order you choose.
 - **Languages:** Spanish (Spain), English, French, German, Finnish, Italian,
   Portuguese, Romanian.
 - **Answering:** type the name, pick it from four names, or pick it from four pictures.
@@ -135,6 +135,7 @@ Run the tests before each commit that changes code.
 | `ItemPickerScreen.kt` | Advanced mode: switch items and whole sections off (opened from Options) |
 | `OwnContentScreen.kt` | Advanced mode: add and edit your own topics, items and pictures |
 | `CustomContent.kt` | Saves your own topics, items and pictures in the app's private storage |
+| `PhotoFiles.kt` | The order of the pictures of one own item: move, delete, add last |
 | `Tour.kt` | The guide: its steps, the highlight and the text card |
 | `Speech.kt` | Reads names aloud with the phone's text-to-speech voice |
 | `GameLogic.kt` | Run state, hint levels, run building, four-choice options |

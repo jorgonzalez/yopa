@@ -12,17 +12,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -30,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,11 +46,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 
@@ -199,7 +209,12 @@ private fun ItemEditor(topic: OwnTopic, item: OwnItem, onDone: () -> Unit) {
     var otherNames by remember(item.id) { mutableStateOf(item.synonyms.joinToString(", ")) }
     var photoVersion by remember(item.id) { mutableIntStateOf(0) }
     var confirmDelete by remember(item.id) { mutableStateOf(false) }
+    var deletePhoto by remember(item.id) { mutableStateOf<Int?>(null) }
     val photos = remember(item.id, photoVersion) { CustomContent.photoPaths(item.topic, item.id) }
+    fun swap(a: Int, b: Int) {
+        CustomContent.swapPhotos(item.topic, item.id, a, b)
+        photoVersion++
+    }
     val cameraFile = remember { CustomContent.cameraFile() }
     val cameraUri = remember {
         FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", cameraFile)
@@ -254,33 +269,29 @@ private fun ItemEditor(topic: OwnTopic, item: OwnItem, onDone: () -> Unit) {
         text = stringResource(R.string.own_photos),
         style = MaterialTheme.typography.titleMedium,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        photos.forEachIndexed { index, path ->
-            Box(
-                modifier = Modifier
-                    .size(96.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White),
-            ) {
-                val bitmap = rememberAsset(path).value
-                if (bitmap != null) {
-                    Image(
-                        bitmap = bitmap,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize().padding(6.dp),
-                    )
-                }
-                TextButton(
-                    onClick = {
-                        CustomContent.removePhoto(item.topic, item.id, index)
-                        photoVersion++
-                    },
-                    modifier = Modifier.align(Alignment.TopEnd),
-                ) {
-                    Text("✕", color = Color(0xFF111111))
-                }
-            }
+    if (photos.size > 1) Text(stringResource(R.string.own_photos_hint), style = MaterialTheme.typography.bodyLarge)
+    photos.forEachIndexed { index, path ->
+        // Moving a picture changes what a path holds, so every change loads the pictures again.
+        key(photoVersion, path) {
+            PhotoRow(
+                path = path,
+                number = index + 1,
+                onUp = if (index > 0) ({ swap(index, index - 1) }) else null,
+                onDown = if (index < photos.size - 1) ({ swap(index, index + 1) }) else null,
+                onDelete = { deletePhoto = index },
+            )
         }
+    }
+    deletePhoto?.let { index ->
+        ConfirmDialog(
+            picture = photos.getOrNull(index),
+            onConfirm = {
+                CustomContent.removePhoto(item.topic, item.id, index)
+                deletePhoto = null
+                photoVersion++
+            },
+            onDismiss = { deletePhoto = null },
+        )
     }
     if (photos.size < CustomContent.PHOTO_SLOTS) {
         OutlinedButton(onClick = { takePhoto.launch(cameraUri) }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
@@ -308,6 +319,39 @@ private fun ItemEditor(topic: OwnTopic, item: OwnItem, onDone: () -> Unit) {
             },
             onDismiss = { confirmDelete = false },
         )
+    }
+}
+
+/** One picture of an own item, with large buttons beside it to move it up or down or delete it. Null: not possible here. */
+@Composable
+private fun PhotoRow(path: String, number: Int, onUp: (() -> Unit)?, onDown: (() -> Unit)?, onDelete: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(number.toString(), style = MaterialTheme.typography.titleLarge)
+        PhotoThumb(path, 96.dp)
+        Spacer(Modifier.weight(1f))
+        PhotoButton(Icons.Filled.KeyboardArrowUp, stringResource(R.string.own_photo_up, number), onUp)
+        PhotoButton(Icons.Filled.KeyboardArrowDown, stringResource(R.string.own_photo_down, number), onDown)
+        PhotoButton(Icons.Filled.Delete, stringResource(R.string.own_photo_delete, number), onDelete)
+    }
+}
+
+@Composable
+private fun PhotoButton(icon: ImageVector, label: String, onClick: (() -> Unit)?) {
+    IconButton(onClick = { onClick?.invoke() }, enabled = onClick != null, modifier = Modifier.size(64.dp)) {
+        Icon(icon, contentDescription = label, modifier = Modifier.size(40.dp))
+    }
+}
+
+@Composable
+private fun PhotoThumb(path: String, size: Dp) {
+    Box(modifier = Modifier.size(size).clip(RoundedCornerShape(12.dp)).background(Color.White)) {
+        rememberAsset(path).value?.let {
+            Image(bitmap = it, contentDescription = null, modifier = Modifier.fillMaxSize().padding(6.dp))
+        }
     }
 }
 
@@ -383,9 +427,10 @@ private fun NameDialog(title: String, onConfirm: (String) -> Unit, onDismiss: ()
 }
 
 @Composable
-private fun ConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun ConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit, picture: String? = null) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        icon = picture?.let { { PhotoThumb(it, 160.dp) } },
         text = { Text(stringResource(R.string.own_delete_confirm), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) },
         confirmButton = {
             TextButton(onClick = onConfirm, modifier = Modifier.heightIn(min = 56.dp)) {

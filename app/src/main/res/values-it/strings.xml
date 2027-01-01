@@ -63,6 +63,10 @@
     <string name="own_take_photo">Scatta foto</string>
     <string name="own_from_gallery">Dalla galleria</string>
     <string name="own_photos">Immagini (fino a 4)</string>
+    <string name="own_photos_hint">La prima foto è quella usata in «Scegli tra 4 immagini».</string>
+    <string name="own_photo_up">Sposta su la foto %1$d</string>
+    <string name="own_photo_down">Sposta giù la foto %1$d</string>
+    <string name="own_photo_delete">Elimina la foto %1$d</string>
     <string name="own_empty">Ancora niente.</string>
     <string name="own_back">Indietro</string>
     <string name="settings_edit_own">Modifica i miei elementi</string>

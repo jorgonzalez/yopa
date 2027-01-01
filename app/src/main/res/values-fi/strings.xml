@@ -63,6 +63,10 @@
     <string name="own_take_photo">Ota kuva</string>
     <string name="own_from_gallery">Galleriasta</string>
     <string name="own_photos">Kuvat (enintään 4)</string>
+    <string name="own_photos_hint">Ensimmäistä kuvaa käytetään tilassa ”Valitse 4 kuvaa”.</string>
+    <string name="own_photo_up">Siirrä kuva %1$d ylös</string>
+    <string name="own_photo_down">Siirrä kuva %1$d alas</string>
+    <string name="own_photo_delete">Poista kuva %1$d</string>
     <string name="own_empty">Ei vielä mitään.</string>
     <string name="own_back">Takaisin</string>
     <string name="settings_edit_own">Muokkaa omia kohteita</string>
