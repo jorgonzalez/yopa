@@ -115,4 +115,29 @@ class ChoicesTest {
         assertEquals(4, options.size)
         assertNotEquals(1, options.map { it.category }.toSet().size)
     }
+
+    @Test
+    fun lookalikesAreNeverOfferedTogether() {
+        for (category in listOf("nuts", "fruits")) {
+            val pool = Catalog.itemsIn(category)
+            for (target in pool) repeat(200) { seed ->
+                val ids = Choices.build(target, pool, "es", Random(seed)).map { it.id }
+                assertEquals(4, ids.toSet().size)
+                assertTrue(target.id in ids)
+                Choices.LOOKALIKES.forEach { group -> assertTrue("$ids", ids.count { it in group } <= 1) }
+            }
+        }
+    }
+
+    @Test
+    fun lookalikesFillTheGapsWhenThereAreTooFewItems() {
+        val pool = Catalog.itemsIn("nuts").filter { it.id in setOf("chestnut", "hazelnut", "walnut", "almond") }
+        assertEquals(pool.toSet(), Choices.build(pool.first(), pool, "es", Random(1)).toSet())
+    }
+
+    @Test
+    fun lookalikesAreKnownItems() {
+        val known = Catalog.items.map { it.id }.toSet()
+        Choices.LOOKALIKES.forEach { assertTrue("$it", known.containsAll(it)) }
+    }
 }

@@ -59,9 +59,20 @@ object RunBuilder {
 }
 
 object Choices {
+    /** Item ids whose pictures are easily taken for one another. */
+    val LOOKALIKES: List<Set<String>> = listOf(
+        setOf("chestnut", "hazelnut"),
+        setOf("orange", "mandarin", "peach"),
+    )
+
+    private const val OPTIONS = 4
+
+    private fun alike(a: Item, b: Item) = LOOKALIKES.any { a.id in it && b.id in it }
+
     /**
-     * Four options for the "pick from 4" mode: the target plus three other items
-     * from [pool] whose name in [lang] differs, in random order.
+     * Four options for the "pick from 4" modes: the target plus three other items
+     * from [pool] whose name in [lang] differs, in random order. At most one item of each
+     * [LOOKALIKES] group is offered, unless the pool is too small to fill the four places.
      */
     fun build(target: Item, pool: List<Item>, lang: String, random: Random = Random.Default): List<Item> {
         val targetName = Catalog.itemName(target, lang)
@@ -69,7 +80,9 @@ object Choices {
             .filter { it.id != target.id && Catalog.itemName(it, lang) != targetName }
             .distinctBy { Catalog.itemName(it, lang) }
             .shuffled(random)
-            .take(3)
-        return (distractors + target).shuffled(random)
+        val chosen = mutableListOf(target)
+        distractors.filterTo(chosen) { item -> chosen.size < OPTIONS && chosen.none { alike(it, item) } }
+        distractors.filterTo(chosen) { item -> chosen.size < OPTIONS && item !in chosen }
+        return chosen.shuffled(random)
     }
 }
