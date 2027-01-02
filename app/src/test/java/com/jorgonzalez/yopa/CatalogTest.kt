@@ -87,6 +87,16 @@ class CatalogTest {
     }
 
     @Test
+    fun theRaincoatIsAChubasqueroAndImpermeableIsAccepted() {
+        val raincoat = Catalog.items.single { it.id == "raincoat" }
+        assertEquals("chubasquero", Catalog.itemName(raincoat, "es"))
+        val answers = Catalog.acceptedAnswers(raincoat, "es")
+        for (typed in listOf("chubasquero", "un chubasquero", "impermeable", "el impermeable")) {
+            assertTrue(typed, Answers.matches(typed, answers, "es"))
+        }
+    }
+
+    @Test
     fun peanutsAreNutsAndNotLegumes() {
         assertEquals("nuts", Catalog.items.single { it.id == "peanuts" }.category)
     }
