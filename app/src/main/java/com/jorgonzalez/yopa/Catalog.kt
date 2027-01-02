@@ -38,7 +38,7 @@ object Catalog {
         "bird" to mapOf("es" to listOf("ave")),
         "goose" to mapOf("es" to listOf("oca")),
         "coat" to mapOf("es" to listOf("anorak", "pelliza", "gabardina")),
-        "raincoat" to mapOf("es" to listOf("chubasquero")),
+        "raincoat" to mapOf("es" to listOf("impermeable")),
         "sweater" to mapOf("es" to listOf("suéter")),
         "broccoli" to mapOf("es" to listOf("brocoli")),
         // Nuts: plurals that are not just an added "s" or "es", and other common names.
@@ -94,7 +94,7 @@ object Catalog {
         item("vest", "male", "chaleco", "vest", "gilet sans manches", "Weste", "liivi", "gilet", "colete", "vestă"),
         item("calzoncillo", "male", "calzoncillo", "underpants", "caleçon", "Unterhose", "bokserit", "mutande", "cuecas", "chiloți"),
         item("camiseta_interior", "male", "camiseta interior", "undershirt", "maillot de corps", "Unterhemd", "aluspaita", "canottiera", "camisola interior", "maiou"),
-        item("raincoat", "male", "impermeable", "raincoat", "imperméable", "Regenmantel", "sadetakki", "impermeabile", "impermeável", "impermeabil"),
+        item("raincoat", "male", "chubasquero", "raincoat", "imperméable", "Regenmantel", "sadetakki", "impermeabile", "impermeável", "impermeabil"),
         item("cap", "male", "gorro", "cap", "casquette", "Mütze", "lakki", "berretto", "boné", "șapcă"),
         item("gorra", "male", "gorra", "flat cap", "casquette plate", "Schiebermütze", "lippalakki", "coppola", "boina", "bereta"),
 
