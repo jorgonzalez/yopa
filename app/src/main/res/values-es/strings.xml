@@ -55,6 +55,7 @@
     <string name="own_add_item">Añadir elemento</string>
     <string name="own_edit_topic">Editar tema</string>
     <string name="own_delete_topic">Eliminar tema</string>
+    <string name="own_delete_item">Eliminar elemento</string>
     <string name="own_delete">Eliminar</string>
     <string name="own_delete_confirm">¿Eliminarlo? No se puede deshacer.</string>
     <string name="own_name">Nombre</string>

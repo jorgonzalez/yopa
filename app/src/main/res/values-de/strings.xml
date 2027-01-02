@@ -55,6 +55,7 @@
     <string name="own_add_item">Element hinzufügen</string>
     <string name="own_edit_topic">Thema bearbeiten</string>
     <string name="own_delete_topic">Thema löschen</string>
+    <string name="own_delete_item">Begriff löschen</string>
     <string name="own_delete">Löschen</string>
     <string name="own_delete_confirm">Löschen? Das kann nicht rückgängig gemacht werden.</string>
     <string name="own_name">Name</string>
