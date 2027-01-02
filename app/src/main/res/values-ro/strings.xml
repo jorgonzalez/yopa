@@ -54,6 +54,7 @@
     <string name="own_add_topic">Adaugă tema</string>
     <string name="own_add_item">Adaugă element</string>
     <string name="own_edit_topic">Modifică tema</string>
+    <string name="own_delete_topic">Șterge tema</string>
     <string name="own_delete">Șterge</string>
     <string name="own_delete_confirm">Ștergi? Nu se poate anula.</string>
     <string name="own_name">Nume</string>

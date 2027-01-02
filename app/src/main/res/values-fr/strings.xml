@@ -54,6 +54,7 @@
     <string name="own_add_topic">Ajouter un thème</string>
     <string name="own_add_item">Ajouter un élément</string>
     <string name="own_edit_topic">Modifier le thème</string>
+    <string name="own_delete_topic">Supprimer le thème</string>
     <string name="own_delete">Supprimer</string>
     <string name="own_delete_confirm">Le supprimer ? C\'est irréversible.</string>
     <string name="own_name">Nom</string>

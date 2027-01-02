@@ -54,6 +54,7 @@
     <string name="own_add_topic">Lisää aihe</string>
     <string name="own_add_item">Lisää kohde</string>
     <string name="own_edit_topic">Muokkaa aihetta</string>
+    <string name="own_delete_topic">Poista aihe</string>
     <string name="own_delete">Poista</string>
     <string name="own_delete_confirm">Poistetaanko? Tätä ei voi perua.</string>
     <string name="own_name">Nimi</string>

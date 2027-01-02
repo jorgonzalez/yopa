@@ -12,6 +12,7 @@ All notable changes to yopa are recorded here. The format follows
   The row shows how many of its items appear in the games.
 - Spanish: the raincoat is now called "chubasquero". "Impermeable" is still accepted.
 - Options: the version and build number are always visible, in a small bar at the bottom.
+- My items: the button that deletes a whole topic says "Delete topic" ("Eliminar tema") instead of "Delete".
 
 ## [0.10.0] - 2027-01-02
 
