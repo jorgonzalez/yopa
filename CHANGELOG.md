@@ -6,6 +6,8 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.11.0] - 2027-01-02
+
 ### Changed
 
 - Choose items (advanced mode): each topic is now a closed row that opens when tapped, so the list is short.
