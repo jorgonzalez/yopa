@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -83,6 +84,12 @@ fun StatsScreen(settings: Settings, onBack: () -> Unit) {
         val known = Catalog.items.associateBy { it.id }
         Stats.byItem(shown).mapNotNull { (id, totals) -> known[id]?.let { it to totals } }
     }
+    val mostWrong = itemRows.maxOfOrNull { it.second.wrong } ?: 0
+    val labelEvery = when (period) {
+        Period.WEEK, Period.YEAR -> 1
+        Period.MONTH -> 7
+        Period.QUARTER -> 4
+    }
     val hasEarlier = log.orEmpty().any { it.day < span.start }
 
     LazyColumn(
@@ -147,13 +154,10 @@ fun StatsScreen(settings: Settings, onBack: () -> Unit) {
                 Legend()
                 BarChart(
                     bars = bars,
+                    share = false,
                     axisLabel = { dates.axis(period, it) },
                     barName = { dates.bar(period, it) },
-                    labelEvery = when (period) {
-                        Period.WEEK, Period.YEAR -> 1
-                        Period.MONTH -> 7
-                        Period.QUARTER -> 4
-                    },
+                    labelEvery = labelEvery,
                     selected = selected,
                     onSelect = { selected = if (selected == it) null else it },
                 )
@@ -166,10 +170,37 @@ fun StatsScreen(settings: Settings, onBack: () -> Unit) {
                 }
             }
         }
-        item { SectionTitle(stringResource(R.string.stats_items)) }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionTitle(stringResource(R.string.stats_share_title))
+                BarChart(
+                    bars = bars,
+                    share = true,
+                    axisLabel = { dates.axis(period, it) },
+                    barName = { dates.bar(period, it) },
+                    labelEvery = labelEvery,
+                    selected = selected,
+                    onSelect = { selected = if (selected == it) null else it },
+                )
+                val bar = selected?.let { bars[it] }
+                if (bar == null) {
+                    Text(stringResource(R.string.stats_tap_hint), style = MaterialTheme.typography.bodyLarge)
+                } else {
+                    Text(dates.bar(period, bar.first), style = MaterialTheme.typography.titleMedium)
+                    Text(shareText(bar.second), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+        item {
+            Column {
+                SectionTitle(stringResource(R.string.stats_items))
+                Text(stringResource(R.string.stats_items_hint), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
         items(itemRows, key = { it.first.id }) { (item, totals) ->
             Column {
                 Text(Catalog.itemName(item, lang), style = MaterialTheme.typography.titleMedium)
+                if (totals.wrong > 0) WrongBar(totals.wrong, mostWrong)
                 Text(
                     stringResource(R.string.stats_item_line, totals.questions, totals.failed, decimal(totals.averageWrong)),
                     style = MaterialTheme.typography.bodyLarge,
@@ -226,10 +257,44 @@ private fun Legend() {
     }
 }
 
-/** Questions per bar: right first time at the bottom, with mistakes on top. Tapping a bar selects it. */
+@Composable
+private fun shareText(totals: Totals): String =
+    stringResource(R.string.stats_share_line, totals.failed, totals.questions, totals.failedPercent)
+
+/** The wrong tries of one item, as a bar next to its number. The item with [most] fills the row. */
+@Composable
+private fun WrongBar(wrong: Int, most: Int) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.padding(vertical = 6.dp),
+    ) {
+        Box(Modifier.weight(1f)) {
+            Box(
+                Modifier
+                    .fillMaxWidth(wrong.toFloat() / most)
+                    .height(18.dp)
+                    .clip(RoundedCornerShape(topEnd = 4.dp, bottomEnd = 4.dp))
+                    .background(chartColors().failed),
+            )
+        }
+        Text(
+            wrong.toString(),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.End,
+            modifier = Modifier.widthIn(min = 48.dp),
+        )
+    }
+}
+
+/**
+ * Questions per bar: right first time at the bottom, with mistakes on top. With [share], the percentage
+ * with mistakes instead; a thin line then marks a day that was played without any. Tapping a bar selects it.
+ */
 @Composable
 private fun BarChart(
     bars: List<Pair<Span, Totals>>,
+    share: Boolean,
     axisLabel: (Span) -> String,
     barName: (Span) -> String,
     labelEvery: Int,
@@ -240,12 +305,14 @@ private fun BarChart(
     val scheme = MaterialTheme.colorScheme
     val measurer = rememberTextMeasurer()
     val labelStyle = TextStyle(fontSize = 16.sp, color = scheme.onBackground)
-    val top = Stats.axisTop(bars.maxOf { it.second.questions })
-    val topLabel = measurer.measure(top.toString(), labelStyle)
+    val top = if (share) 100 else Stats.axisTop(bars.maxOf { it.second.questions })
+    fun tickText(value: Int) = if (share) "$value%" else value.toString()
+    val topLabel = measurer.measure(tickText(top), labelStyle)
     val firstLabel = stringResource(R.string.stats_first)
     val failedLabel = stringResource(R.string.stats_failed)
     val description = bars.filter { it.second.questions > 0 }.joinToString(". ") { (span, totals) ->
-        "${barName(span)}: $firstLabel ${totals.firstTime}, $failedLabel ${totals.failed}"
+        if (share) "${barName(span)}: $failedLabel ${totals.failedPercent}%"
+        else "${barName(span)}: $firstLabel ${totals.firstTime}, $failedLabel ${totals.failed}"
     }
     val gutter = topLabel.size.width
     Canvas(
@@ -272,7 +339,7 @@ private fun BarChart(
 
         listOf(0, top).forEach { tick ->
             drawLine(scheme.outline.copy(alpha = 0.5f), Offset(left, y(tick)), Offset(size.width, y(tick)), 1.dp.toPx())
-            val text = measurer.measure(tick.toString(), labelStyle)
+            val text = measurer.measure(tickText(tick), labelStyle)
             drawText(text, topLeft = Offset(gutter - text.size.width.toFloat(), y(tick) - textHeight / 2f))
         }
         bars.forEachIndexed { i, (span, totals) ->
@@ -289,10 +356,18 @@ private fun BarChart(
                     color,
                 )
             }
-            val middle = y(totals.firstTime)
-            if (totals.firstTime > 0) segment(colors.firstTime, plotBottom, middle, rounded = totals.failed == 0)
-            if (totals.failed > 0) {
-                segment(colors.failed, if (totals.firstTime > 0) middle - gap else plotBottom, y(totals.questions), rounded = true)
+            if (share) {
+                if (totals.failed > 0) {
+                    segment(colors.failed, plotBottom, y(totals.failedPercent), rounded = true)
+                } else if (totals.questions > 0) {
+                    drawRect(scheme.onBackground, Offset(x, plotBottom - 3.dp.toPx()), Size(width, 3.dp.toPx()))
+                }
+            } else {
+                val middle = y(totals.firstTime)
+                if (totals.firstTime > 0) segment(colors.firstTime, plotBottom, middle, rounded = totals.failed == 0)
+                if (totals.failed > 0) {
+                    segment(colors.failed, if (totals.firstTime > 0) middle - gap else plotBottom, y(totals.questions), rounded = true)
+                }
             }
             if (i % labelEvery == 0) {
                 val text = measurer.measure(axisLabel(span), labelStyle)

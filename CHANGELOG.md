@@ -6,6 +6,11 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Statistics: a second chart shows the percentage of questions with mistakes, so that days with many and
+  with few questions can be compared. In the list by item, a bar shows the wrong tries of each item.
+
 ### Changed
 
 - Choosing from four names or pictures: items that look alike are no longer offered in the same question.

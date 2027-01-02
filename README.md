@@ -18,8 +18,8 @@ instead of penalties.
   back to the pictures; Options can turn this off.
 - **Guide:** a short guide explains the main screen and the first game each time the app is opened, or
   after 30 minutes away. Options can turn this off, and "Show the guide again" there runs the full guide.
-- **Statistics:** for caretakers, Options shows progress by week, month, quarter or year, and the items that
-  give most trouble. The results stay on the device.
+- **Statistics:** for caretakers, Options shows progress by week, month, quarter or year, with charts of the
+  questions answered, the share with mistakes, and the items that give most trouble. The results stay on the device.
 - **Offline:** no ads, no purchases, no network permission. The only web links are on the Credits screen.
 
 ## Screenshots

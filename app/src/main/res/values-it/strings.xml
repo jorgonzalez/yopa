@@ -104,6 +104,9 @@
     <string name="stats_first">Giuste al primo colpo</string>
     <string name="stats_failed">Con errori</string>
     <string name="stats_tap_hint">Tocca una barra per vedere i suoi dati.</string>
+    <string name="stats_share_title" formatted="false">Domande con errori (%)</string>
+    <string name="stats_share_line">Con errori: %1$d su %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">La barra mostra il totale degli errori.</string>
     <string name="stats_items">Per elemento</string>
     <string name="stats_item_line">Chiesto: %1$d · Con errori: %2$d · Media errori: %3$s</string>
 </resources>
