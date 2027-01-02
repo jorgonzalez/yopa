@@ -6,6 +6,11 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Choose items (advanced mode): each topic is now a closed row that opens when tapped, so the list is short.
+  The row shows how many of its items appear in the games.
+
 ## [0.10.0] - 2027-01-02
 
 ### Added
