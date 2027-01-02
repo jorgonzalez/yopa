@@ -163,7 +163,7 @@ private fun TopicView(topic: OwnTopic, onOpenItem: (String) -> Unit, onDeleted: 
         Text(stringResource(R.string.own_edit_topic), style = MaterialTheme.typography.labelLarge)
     }
     OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
-        Text(stringResource(R.string.own_delete), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.own_delete_topic), style = MaterialTheme.typography.labelLarge)
     }
 
     if (editing) {
@@ -308,7 +308,7 @@ private fun ItemEditor(topic: OwnTopic, item: OwnItem, onDone: () -> Unit) {
     }
 
     OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
-        Text(stringResource(R.string.own_delete), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.own_delete_item), style = MaterialTheme.typography.labelLarge)
     }
     if (confirmDelete) {
         ConfirmDialog(

@@ -54,6 +54,8 @@
     <string name="own_add_topic">Adicionar tema</string>
     <string name="own_add_item">Adicionar item</string>
     <string name="own_edit_topic">Editar tema</string>
+    <string name="own_delete_topic">Apagar tema</string>
+    <string name="own_delete_item">Apagar item</string>
     <string name="own_delete">Apagar</string>
     <string name="own_delete_confirm">Apagar? Não é possível desfazer.</string>
     <string name="own_name">Nome</string>

@@ -54,6 +54,8 @@
     <string name="own_add_topic">Add topic</string>
     <string name="own_add_item">Add item</string>
     <string name="own_edit_topic">Edit topic</string>
+    <string name="own_delete_topic">Delete topic</string>
+    <string name="own_delete_item">Delete item</string>
     <string name="own_delete">Delete</string>
     <string name="own_delete_confirm">Delete it? This cannot be undone.</string>
     <string name="own_name">Name</string>

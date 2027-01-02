@@ -54,6 +54,8 @@
     <string name="own_add_topic">Aggiungi tema</string>
     <string name="own_add_item">Aggiungi elemento</string>
     <string name="own_edit_topic">Modifica tema</string>
+    <string name="own_delete_topic">Elimina tema</string>
+    <string name="own_delete_item">Elimina elemento</string>
     <string name="own_delete">Elimina</string>
     <string name="own_delete_confirm">Eliminarlo? Non si può annullare.</string>
     <string name="own_name">Nome</string>
