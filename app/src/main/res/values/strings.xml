@@ -104,6 +104,9 @@
     <string name="stats_first">Right first time</string>
     <string name="stats_failed">With mistakes</string>
     <string name="stats_tap_hint">Tap a bar to see its numbers.</string>
+    <string name="stats_share_title" formatted="false">Questions with mistakes (%)</string>
+    <string name="stats_share_line">With mistakes: %1$d of %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">The bar shows all the wrong tries.</string>
     <string name="stats_items">By item</string>
     <string name="stats_item_line">Asked: %1$d · With mistakes: %2$d · Wrong tries on average: %3$s</string>
 </resources>

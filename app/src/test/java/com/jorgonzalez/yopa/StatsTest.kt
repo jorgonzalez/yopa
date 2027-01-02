@@ -59,6 +59,10 @@ class StatsTest {
         assertEquals(50, totals.firstTimePercent)
         assertEquals(1.0, totals.averageWrong, 0.0)
         assertEquals(0, Stats.totals(emptyList()).firstTimePercent)
+        assertEquals(50, totals.failedPercent)
+        assertEquals(0, Stats.totals(emptyList()).failedPercent)
+        // The two percentages always add up to 100.
+        assertEquals(33, Stats.totals(listOf(answered("a", 0), answered("b", 0), answered("c", 1))).failedPercent)
     }
 
     @Test

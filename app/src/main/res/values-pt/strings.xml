@@ -104,6 +104,9 @@
     <string name="stats_first">Certas à primeira</string>
     <string name="stats_failed">Com erros</string>
     <string name="stats_tap_hint">Toca numa barra para ver os seus dados.</string>
+    <string name="stats_share_title" formatted="false">Perguntas com erros (%)</string>
+    <string name="stats_share_line">Com erros: %1$d de %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">A barra mostra o total de erros.</string>
     <string name="stats_items">Por item</string>
     <string name="stats_item_line">Vezes: %1$d · Com erros: %2$d · Média de erros: %3$s</string>
 </resources>

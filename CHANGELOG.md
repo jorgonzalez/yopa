@@ -6,6 +6,17 @@ All notable changes to yopa are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Statistics: a second chart shows the percentage of questions with mistakes, so that days with many and
+  with few questions can be compared. In the list by item, a bar shows the wrong tries of each item.
+
+### Changed
+
+- Choosing from four names or pictures: items that look alike are no longer offered in the same question.
+  For now these are chestnut and hazelnut, and orange, mandarin and peach. They can still meet when too
+  few items of the topic are shown to fill the four places.
+
 ## [0.9.1] - 2027-01-01
 
 ### Changed

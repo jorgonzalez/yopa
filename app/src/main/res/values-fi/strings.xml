@@ -104,6 +104,9 @@
     <string name="stats_first">Heti oikein</string>
     <string name="stats_failed">Virheitä sisältäneet</string>
     <string name="stats_tap_hint">Napauta palkkia nähdäksesi sen luvut.</string>
+    <string name="stats_share_title" formatted="false">Virheitä sisältäneet kysymykset (%)</string>
+    <string name="stats_share_line">Virheitä sisältäneet: %1$d / %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">Palkki näyttää kaikki väärät yritykset.</string>
     <string name="stats_items">Kohteittain</string>
     <string name="stats_item_line">Kysytty: %1$d · Virheitä: %2$d · Vääriä yrityksiä keskimäärin: %3$s</string>
 </resources>

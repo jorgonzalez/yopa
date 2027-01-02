@@ -56,6 +56,7 @@ data class Span(val start: LocalDate, val end: LocalDate) {
 data class Totals(val questions: Int, val failed: Int, val wrong: Int, val days: Int) {
     val firstTime: Int get() = questions - failed
     val firstTimePercent: Int get() = if (questions == 0) 0 else Math.round(firstTime * 100f / questions)
+    val failedPercent: Int get() = if (questions == 0) 0 else 100 - firstTimePercent
     val averageWrong: Double get() = if (questions == 0) 0.0 else wrong.toDouble() / questions
 }
 

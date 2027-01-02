@@ -104,6 +104,9 @@
     <string name="stats_first">Réussies du premier coup</string>
     <string name="stats_failed">Avec erreurs</string>
     <string name="stats_tap_hint">Touche une barre pour voir ses chiffres.</string>
+    <string name="stats_share_title" formatted="false">Questions avec erreurs (%)</string>
+    <string name="stats_share_line">Avec erreurs : %1$d sur %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">La barre montre le total des erreurs.</string>
     <string name="stats_items">Par élément</string>
     <string name="stats_item_line">Posée : %1$d · Avec erreurs : %2$d · Erreurs en moyenne : %3$s</string>
 </resources>

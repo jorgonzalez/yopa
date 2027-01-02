@@ -104,6 +104,9 @@
     <string name="stats_first">Sofort richtig</string>
     <string name="stats_failed">Mit Fehlern</string>
     <string name="stats_tap_hint">Tippe auf einen Balken, um die Zahlen zu sehen.</string>
+    <string name="stats_share_title" formatted="false">Fragen mit Fehlern (%)</string>
+    <string name="stats_share_line">Mit Fehlern: %1$d von %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">Der Balken zeigt alle Fehlversuche.</string>
     <string name="stats_items">Nach Objekt</string>
     <string name="stats_item_line">Gefragt: %1$d · Mit Fehlern: %2$d · Fehlversuche im Schnitt: %3$s</string>
 </resources>

@@ -104,6 +104,9 @@
     <string name="stats_first">Acertadas a la primera</string>
     <string name="stats_failed">Con fallos</string>
     <string name="stats_tap_hint">Toca una barra para ver sus datos.</string>
+    <string name="stats_share_title" formatted="false">Preguntas con fallos (%)</string>
+    <string name="stats_share_line">Con fallos: %1$d de %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">La barra muestra el total de fallos.</string>
     <string name="stats_items">Por elemento</string>
     <string name="stats_item_line">Veces: %1$d · Con fallos: %2$d · Media de fallos: %3$s</string>
 </resources>

@@ -104,6 +104,9 @@
     <string name="stats_first">Corecte din prima</string>
     <string name="stats_failed">Cu greșeli</string>
     <string name="stats_tap_hint">Atinge o bară pentru a-i vedea datele.</string>
+    <string name="stats_share_title" formatted="false">Întrebări cu greșeli (%)</string>
+    <string name="stats_share_line">Cu greșeli: %1$d din %2$d (%3$d%%)</string>
+    <string name="stats_items_hint">Bara arată totalul greșelilor.</string>
     <string name="stats_items">Pe element</string>
     <string name="stats_item_line">Întrebat: %1$d · Cu greșeli: %2$d · Media greșelilor: %3$s</string>
 </resources>
