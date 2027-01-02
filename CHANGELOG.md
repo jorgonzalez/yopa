@@ -11,6 +11,7 @@ All notable changes to yopa are recorded here. The format follows
 - Choose items (advanced mode): each topic is now a closed row that opens when tapped, so the list is short.
   The row shows how many of its items appear in the games.
 - Spanish: the raincoat is now called "chubasquero". "Impermeable" is still accepted.
+- Options: the version and build number are always visible, in a small bar at the bottom.
 
 ## [0.10.0] - 2027-01-02
 
